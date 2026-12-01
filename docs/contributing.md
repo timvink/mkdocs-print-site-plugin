@@ -17,10 +17,10 @@ uv run pytest --cov=mkdocs_print_site_plugin --cov-report term-missing tests/
 
 If it makes sense, writing tests for your PRs is always appreciated and will help get them merged.
 
-You can also apply formatting using:
+Lint with:
 
 ```bash
-uv run --with ruff ruff format src/
+uv run ruff check src/ tests/
 ```
 
 ## Manual testing
@@ -28,7 +28,7 @@ uv run --with ruff ruff format src/
 To quickly serve a website with your latest changes to the plugin use the sites in our tests suite. For example:
 
 ```bash
-uv run mkdocs serve -f tests/fixutures/basic/mkdocs.yml
+uv run mkdocs serve -f tests/fixtures/projects/basic/mkdocs.yml
 ```
 
 Tip: If you use google chrome, you can also view the print version of a page inside the browser [by setting the renderer](https://www.smashingmagazine.com/2018/05/print-stylesheets-in-2018/).

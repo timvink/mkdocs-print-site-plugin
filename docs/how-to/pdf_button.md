@@ -4,10 +4,10 @@ Having users create a PDF of your website requires them to navigate to the print
 
 MkDocs supports [theme extension](https://www.mkdocs.org/user-guide/styling-your-docs/#using-the-theme-custom_dir), an easy way to override parts of a theme. That will allow you to add a button to the top of every page.
 
-This plugin adds to the context a `page.url_to_print_page` which contains the relative link from a page to the print page. You can use `page.url_to_print_page` when customizing a theme:
+When you set the `path_to_pdf` option, this plugin adds `page.url_to_pdf` to the context of every page, which contains the link from that page to the PDF. You can use `page.url_to_pdf` when customizing a theme:
 
 !!! info "Exporting to PDF is a separate step"
-    While it might be easier for your users, using this option means you need to re-create the PDF everytime you make a change to your website. See [how to export to PDF](pdf_button.md).
+    While it might be easier for your users, using this option means you need to re-create the PDF everytime you make a change to your website. See [how to export to PDF](export-PDF.md).
 
     If you use this option and you are using version control like git, you might want to also [gitignore](https://git-scm.com/docs/gitignore) the PDF file.
 
@@ -21,8 +21,8 @@ _Example_:
 
     ```yaml
     theme:
-    name: material
-    custom_dir: docs/overrides
+        name: material
+        custom_dir: docs/overrides
 
     plugins:
         - print-site:
@@ -47,7 +47,7 @@ _Example_:
     ```
 
 
-## Adding a print button to mkdocs theme
+## Adding a PDF button to mkdocs theme
 
 You can also [customize](https://www.mkdocs.org/user-guide/custom-themes/#creating-a-custom-theme) the base mkdocs theme, by overriding `main.html`.
 
