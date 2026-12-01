@@ -1,13 +1,6 @@
 /* print styles for mkdocs material theme 
 https://github.com/squidfunk/mkdocs-material */
 
-
-/* Table of Contents styling */
-#print-site-page ul.toc-section-line-border { 
-    border-left: 5px solid var(--md-default-fg-color--lightest);
-}
-
-
 /* Box shadows don't do well in PDFs.
 Only data tables: code blocks with line numbers are tables with a class */
 #print-site-page table:not([class]) {

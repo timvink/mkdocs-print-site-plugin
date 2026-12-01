@@ -51,3 +51,15 @@ def test_no_mkdocs_material_runtime_dependency():
     dependencies = re.search(r"^dependencies\s*=\s*\[(.*?)\]", pyproject, flags=re.DOTALL | re.MULTILINE)
     assert dependencies is not None, "Could not find 'dependencies' in pyproject.toml"
     assert "mkdocs-material" not in dependencies.group(1)
+
+
+def test_list_styles_only_apply_to_the_toc():
+    """
+    The table of contents removes list indentation and bullets, lists in the page content keep them.
+    """
+    with open("src/mkdocs_print_site_plugin/css/print-site.css", encoding="utf-8") as f:
+        css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.DOTALL)
+    for selectors in re.findall(r"([^{}]+)\{", css):
+        for selector in selectors.split(","):
+            if re.search(r"\b(ul|ol|li)\b", selector):
+                assert "#print-page-toc" in selector, selector

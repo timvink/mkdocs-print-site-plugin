@@ -41,8 +41,6 @@ These are the default values.
 `add_table_of_contents`
 :   Default is `true`. Adds a table of contents section at the beginning of the print page (in print version, the HTML version has a different sidebar ToC).
 
-    When you use the [mkdocs-material](https://squidfunk.github.io/mkdocs-material) [`toc.integrate`](https://squidfunk.github.io/mkdocs-material/setup/setting-up-navigation/#navigation-integration) feature, also set `add_to_navigation: true`. Material renders an integrated table of contents only for pages in the navigation, so without it the table of contents on the print page is empty.
-
     The table of contents follows the structure of your `nav`: each page appears as one entry, nested under its sections. Headings inside a page are not added as entries. If you need them as entries, split the content into separate pages grouped under sections in `nav`, or pin `mkdocs-print-site-plugin<2.7` (see [#134](https://github.com/timvink/mkdocs-print-site-plugin/issues/134)).
 
 `toc_title`
