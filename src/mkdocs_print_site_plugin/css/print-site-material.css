@@ -44,10 +44,6 @@ Only data tables: code blocks with line numbers are tables with a class */
     counter-increment: page;
 
     /* Page margins inherit the text color of the root element, which is light with the dark 'slate' scheme */
-    @bottom-center {
-        content: string(chapter);
-        color: #000;
-    }
     @bottom-right {
         content: 'Page ' counter(page);
         color: #000;
