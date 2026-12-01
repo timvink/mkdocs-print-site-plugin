@@ -7,14 +7,21 @@ Copy the table of contents from the sidebar's.
 Only called when print-site-plugin option 'add_table_of_contents' is set to true
 */
 function generate_toc() {
-  const sidebar = document.body.getElementsByClassName("md-sidebar--secondary")[0] ??
-    document.getElementById("toc-collapse");
-
-  const sidebarToc = sidebar.getElementsByTagName("ul")[0];
+  // The page TOC lives in the right sidebar by default, but in the left sidebar
+  // when mkdocs-material's `toc.integrate` feature is enabled.
+  const sidebarToc =
+    document.querySelector(".md-sidebar--secondary ul") ??
+    document.querySelector(".md-sidebar--primary .md-nav--secondary > ul") ??
+    document.querySelector("#toc-collapse ul");
+  const printToc = document.querySelector("#print-page-toc nav");
+  if (!sidebarToc || !printToc) {
+    return;
+  }
 
   var clonedToc = sidebarToc.cloneNode(true);
   clonedToc.removeAttribute("data-md-component");
-  document.querySelectorAll("#print-page-toc nav")[0].insertAdjacentHTML("beforeend", clonedToc.outerHTML);
+  clonedToc.removeAttribute("data-md-scrollfix");
+  printToc.insertAdjacentHTML("beforeend", clonedToc.outerHTML);
 }
 
 
