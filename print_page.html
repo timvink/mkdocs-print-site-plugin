@@ -1,0 +1,2231 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="MkDocs Plugin allowing your site visitors to *File > Print > Save as PDF* the entire site.">
+      
+      
+        <meta name="author" content="Tim Vink">
+      
+      
+        <link rel="canonical" href="https://timvink.github.io/mkdocs-print-site-plugin/print_page.html">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Print Site - Documentation mkdocs-print-site-plugin</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3C%21--%21%20Font%20Awesome%20Free%207.1.0%20by%20%40fontawesome%20-%20https%3A//fontawesome.com%20License%20-%20https%3A//fontawesome.com/license/free%20%28Icons%3A%20CC%20BY%204.0%2C%20Fonts%3A%20SIL%20OFL%201.1%2C%20Code%3A%20MIT%20License%29%20Copyright%202025%20Fonticons%2C%20Inc.--%3E%3Cpath%20d%3D%22M288%200H128c-17.7%200-32%2014.3-32%2032s14.3%2032%2032%2032v151.5L7.5%20426.3C2.6%20435%200%20444.7%200%20454.7%200%20486.4%2025.6%20512%2057.3%20512h333.4c31.6%200%2057.3-25.6%2057.3-57.3%200-10-2.6-19.8-7.5-28.4L320%20215.5V64c17.7%200%2032-14.3%2032-32S337.7%200%20320%200zm-96%20215.5V64h64v151.5c0%2011.1%202.9%2022.1%208.4%2031.8L306%20320H142l41.6-72.7c5.5-9.7%208.4-20.6%208.4-31.8%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="css/print-site.css">
+    
+      <link rel="stylesheet" href="css/print-site-material.css">
+    
+      <link rel="stylesheet" href="css/timeago.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#index" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Documentation mkdocs-print-site-plugin" class="md-header__button md-logo" aria-label="Documentation mkdocs-print-site-plugin" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation mkdocs-print-site-plugin
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Print Site
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/timvink/mkdocs-print-site-plugin" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Documentation mkdocs-print-site-plugin" class="md-nav__button md-logo" aria-label="Documentation mkdocs-print-site-plugin" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentation mkdocs-print-site-plugin
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/timvink/mkdocs-print-site-plugin" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/export-PDF.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export to PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/export-HTML.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export to HTML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/print_button.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a print button
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/pdf_button.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a PDF button
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/cover_page.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a cover page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/banner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a banner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/do_not_print.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exclude content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-to/pdf_layout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customize the PDF layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="demo_content.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo Content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contributing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Print Site
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="print_page.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Print Site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Home
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 How to guides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 How to guides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-export-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Export to PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-export-html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Export to HTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-print_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Add a print button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-pdf_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Add a PDF button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-cover_page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Add a cover page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-banner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Add a banner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-do_not_print" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Exclude content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-pdf_layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Customize the PDF layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo_content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 Demo Content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Contributing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Home
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 How to guides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 How to guides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-export-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Export to PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-export-html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Export to HTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-print_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Add a print button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-pdf_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Add a PDF button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-cover_page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Add a cover page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-banner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Add a banner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-do_not_print" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Exclude content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-pdf_layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Customize the PDF layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo_content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 Demo Content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Contributing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+
+
+                  
+
+
+
+<div id="print-site-page" class="print-site-enumerate-headings print-site-enumerate-figures"><section id="print-site-cover-page">
+<div>
+
+    
+        <h1>Documentation mkdocs-print-site-plugin</h1>
+    
+
+</div>
+
+
+<table>
+
+    
+    <tr>
+        <td>Description</td>
+        <td>MkDocs Plugin allowing your site visitors to *File > Print > Save as PDF* the entire site.</td>
+    </tr>
+    
+
+    
+    <tr>
+        <td>Author(s)</td>
+        <td>Tim Vink</td>
+    </tr>
+    
+
+    
+    <tr>
+        <td>Repository</td>
+        <td><a href="https://github.com/timvink/mkdocs-print-site-plugin">https://github.com/timvink/mkdocs-print-site-plugin</a></td>
+    </tr>
+    
+
+    
+    <tr>
+        <td>Copyright</td>
+        <td>Copyright &copy; 2024 Maintained by <a href="https://github.com/timvink">Tim Vink</a>.</td>
+    </tr>
+    
+
+</table>
+
+
+
+
+</section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">1 Home</a></li><li><a href="#options">2 Options</a></li><li><a href="#section-3">3 How to guides</a><ul><li><a href="#how-to-export-pdf">3.1 Export to PDF</a></li><li><a href="#how-to-export-html">3.2 Export to HTML</a></li><li><a href="#how-to-print_button">3.3 Add a print button</a></li><li><a href="#how-to-pdf_button">3.4 Add a PDF button</a></li><li><a href="#how-to-cover_page">3.5 Add a cover page</a></li><li><a href="#how-to-banner">3.6 Add a banner</a></li><li><a href="#how-to-do_not_print">3.7 Exclude content</a></li><li><a href="#how-to-pdf_layout">3.8 Customize the PDF layout</a></li></ul></li><li><a href="#demo_content">4 Demo Content</a></li><li><a href="#contributing">5 Contributing</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><p><a href="https://github.com/timvink/mkdocs-print-site-plugin/actions"><img alt="Actions Status" src="https://github.com/timvink/mkdocs-print-site-plugin/workflows/pytest/badge.svg" /></a>
+<img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/mkdocs-print-site-plugin" />
+<img alt="PyPI" src="https://img.shields.io/pypi/v/mkdocs-print-site-plugin" />
+<img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/mkdocs-print-site-plugin" />
+<a href="https://codecov.io/gh/timvink/mkdocs-print-site-plugin"><img alt="codecov" src="https://codecov.io/gh/timvink/mkdocs-print-site-plugin/branch/master/graph/badge.svg" /></a>
+<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/timvink/mkdocs-print-site-plugin" />
+<img alt="PyPI - License" src="https://img.shields.io/pypi/l/mkdocs-print-site-plugin" /></p>
+<h1 id="index-mkdocs-print-site-plugin">mkdocs-print-site-plugin<a class="headerlink" href="#index-mkdocs-print-site-plugin" title="Permanent link">↵</a></h1>
+<p><a href="https://www.mkdocs.org/">MkDocs</a> plugin that adds a page to your site combining all pages, allowing your site visitors to <em>File &gt; Print &gt; Save as PDF</em> the entire site.</p>
+<h2 id="index-installation">Installation<a class="headerlink" href="#index-installation" title="Permanent link">↵</a></h2>
+<p>Install the plugin using <code>pip3</code>:</p>
+<div class="highlight" id="index-__highlight_1"><pre><span></span><code>pip3<span class="w"> </span>install<span class="w"> </span>mkdocs-print-site-plugin
+</code></pre></div>
+<p>Next, add the following lines to your <code>mkdocs.yml</code>:</p>
+<div class="highlight" id="index-__highlight_2"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">print-site</span>
+</code></pre></div>
+<blockquote>
+<p><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> Make sure to put <code>print-site</code> to the <strong>bottom</strong> of the plugin list. This is because other plugins might alter your site (like the navigation), and you want these changes included in the print page.</p>
+<p>If you have no <code>plugins</code> entry in your config file yet, you'll likely also want to add the <code>search</code> plugin. MkDocs enables it by default if there is no <code>plugins</code> entry set.</p>
+</blockquote>
+<h2 id="index-supported-themes">Supported themes<a class="headerlink" href="#index-supported-themes" title="Permanent link">↵</a></h2>
+<p>The plugin ships print stylesheets (margins, page breaks, hiding navigation) for the
+<a href="https://github.com/squidfunk/mkdocs-material">mkdocs-material</a>,
+<a href="https://github.com/jaywhj/mkdocs-materialx">mkdocs-materialx</a>,
+<a href="https://www.mkdocs.org/user-guide/choosing-your-theme/#mkdocs">mkdocs</a> and
+<a href="https://www.mkdocs.org/user-guide/choosing-your-theme/#readthedocs">readthedocs</a> themes.</p>
+<p>Other themes will still get a print page, but you'll see a warning that print margins and
+page breaks might be off. Feel free to
+<a href="https://github.com/timvink/mkdocs-print-site-plugin/issues">open an issue</a> to request support
+for your theme, or write your own stylesheet using the <a href="#options"><code>include_css</code></a> option.</p>
+<h2 id="index-mkdocs-material-plugins">mkdocs-material plugins<a class="headerlink" href="#index-mkdocs-material-plugins" title="Permanent link">↵</a></h2>
+<p>The print page works with the built-in <a href="https://squidfunk.github.io/mkdocs-material/plugins/">mkdocs-material plugins</a>, except the <a href="https://squidfunk.github.io/mkdocs-material/plugins/social/">social</a> plugin, which does not add social cards to the print page. With the <a href="https://squidfunk.github.io/mkdocs-material/plugins/blog/">blog</a> plugin, the posts follow the blog page, newest first, like on the blog. The archive and category pages are left out, because they only list posts.</p>
+<h2 id="index-usage">Usage<a class="headerlink" href="#index-usage" title="Permanent link">↵</a></h2>
+<ul>
+<li>Navigate to <code>/print_page/</code> or <code>print_page.html</code>, or link to it from a page with <code>[print page](print_page.md)</code>, like any other page. With <a href="#options"><code>enabled: false</code></a>, there is no print page, and MkDocs warns about the link.</li>
+<li>Export to standalone HTML (see <a href="#how-to-export-html">export to HTML</a>)</li>
+<li>Export to PDF using your browser using <em>File &gt; Print &gt; Save as PDF</em>  (see <a href="#how-to-export-pdf">export to PDF</a>)</li>
+</ul>
+<h2 id="index-which-pages-are-included">Which pages are included<a class="headerlink" href="#index-which-pages-are-included" title="Permanent link">↵</a></h2>
+<p>The print page combines the Markdown pages in your navigation, in navigation order. Empty pages and pages matching the <a href="#options"><code>exclude</code></a> option are left out.
+HTML files in the navigation are left out, because they bring their own layout, styles and scripts.
+This includes API docs generated as an HTML site, such as by <a href="https://github.com/JakubAndrysek/mkdocs-typedoc">mkdocs-typedoc</a>.
+To get those into the print page, generate Markdown instead (for TypeDoc, use <a href="https://typedoc-plugin-markdown.org/">typedoc-plugin-markdown</a>) and write it to your <code>docs/</code> folder.</p>
+<h2 id="index-multiple-languages">Multiple languages<a class="headerlink" href="#index-multiple-languages" title="Permanent link">↵</a></h2>
+<p>With <a href="https://github.com/ultrabug/mkdocs-static-i18n">mkdocs-static-i18n</a>, every language gets its own print page: <code>/print_page/</code> for the default language and <code>/&lt;language&gt;/print_page/</code> for the others, such as <code>/fr/print_page/</code>. With the mkdocs-material theme, the language selector on a print page links to the print pages of the other languages.</p></section><section class="print-page" id="options" heading-number="2"><h1 id="options-options">Options<a class="headerlink" href="#options-options" title="Permanent link">↵</a></h1>
+<p>You can customize <code>mkdocs-print-site-plugin</code> in your <code>mkdocs.yml</code> with the following settings:</p>
+<div class="highlight" id="options-__highlight_1"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">add_to_navigation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">print_page_title</span><span class="p">:</span><span class="w"> </span><span class="s">'Print</span><span class="nv"> </span><span class="s">Site'</span>
+<span class="w">      </span><span class="nt">print_page_basename</span><span class="p">:</span><span class="w"> </span><span class="s">'print_page'</span>
+<span class="w">      </span><span class="nt">add_print_site_banner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">print_site_banner_template</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="c1"># Table of contents</span>
+<span class="w">      </span><span class="nt">add_table_of_contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">toc_title</span><span class="p">:</span><span class="w"> </span><span class="s">'Table</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">Contents'</span>
+<span class="w">      </span><span class="nt">toc_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">      </span><span class="c1"># Content-related</span>
+<span class="w">      </span><span class="nt">add_full_urls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">enumerate_headings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">enumerate_headings_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">      </span><span class="nt">enumerate_figures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">add_cover_page</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">cover_page_template</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="nt">path_to_pdf</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">      </span><span class="nt">include_css</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">exclude</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</code></pre></div>
+<p>These are the default values.</p>
+<dl>
+<dt><code>add_to_navigation</code></dt>
+<dd>Default is <code>false</code>. Set to <code>true</code> to add a link 'Print Site' to your site navigation. You can also add the print page to your navigation by its URL (<code>/print_page/</code> or <code>/print_page.html</code>), or link to it from a page with <code>[print page](print_page.md)</code>.</dd>
+<dt><code>print_page_title</code></dt>
+<dd>Default is <code>'Print Site'</code>. The title of the print page, also used for its entry in the site navigation when <code>add_to_navigation</code> is <code>true</code>. With <a href="https://github.com/ultrabug/mkdocs-static-i18n">mkdocs-static-i18n</a>, you can translate it with <code>nav_translations</code>.</dd>
+<dt><code>print_page_basename</code></dt>
+<dd>Default is <code>'print_page'</code>. Can be used to customize the path to the print page in the URL. Links to the print page then use <code>&lt;print_page_basename&gt;.md</code>.</dd>
+<dt><code>add_table_of_contents</code></dt>
+<dd>
+<p>Default is <code>true</code>. Adds a table of contents section at the beginning of the print page (in print version, the HTML version has a different sidebar ToC).</p>
+<p>The table of contents follows the structure of your <code>nav</code>: each page appears as one entry, nested under its sections. Headings inside a page are not added as entries. If you need them as entries, split the content into separate pages grouped under sections in <code>nav</code>, or pin <code>mkdocs-print-site-plugin&lt;2.7</code> (see <a href="https://github.com/timvink/mkdocs-print-site-plugin/issues/134">#134</a>).</p>
+</dd>
+<dt><code>toc_title</code></dt>
+<dd>Default is <code>'Table of Contents'</code>. When <code>add_table_of_contents</code> is set to <code>true</code> this setting controls the name of the table of contents of the print version of the print page. This setting is ignored when <code>add_table_of_contents</code> is set to <code>false</code>.</dd>
+<dt><code>toc_depth</code></dt>
+<dd>Default is <code>3</code>, maximum <code>6</code>. When <code>add_table_of_contents</code> is set to <code>true</code> this setting controls how many levels of your <code>nav</code> are shown in the table of contents. With the default, a page in a subsection of a section (number "1.2.3") is shown, but pages nested deeper are not. This setting is ignored when <code>add_table_of_contents</code> is set to <code>false</code>.</dd>
+<dt><code>add_full_urls</code></dt>
+<dd>
+<p>Default is <code>false</code>. When printing a page, you cannot see the target of a link. This option adds the target url in parenthesis behind a link.</p>
+<p>For example "<a href="https://www.google.com">google.com</a>" will be replaced by "<a href="https://www.google.com">google.com</a> (<a href="https://www.google.com">https://www.google.com</a>)"</p>
+</dd>
+<dt><code>enumerate_headings</code></dt>
+<dd>
+<p>Default <code>true</code>. This will add numbering (enumeration) to all headings and sections, as well as the table of contents. Note this will only enumerate the print site page; if you want to enumerate the entire site, you can use <a href="https://github.com/timvink/mkdocs-enumerate-headings-plugin">mkdocs-enumerate-headings-plugin</a>.</p>
+<p>Example "1.2 A chapter subsection".</p>
+</dd>
+<dt><code>enumerate_headings_depth</code></dt>
+<dd>Default <code>6</code>, maximum <code>6</code>. If <code>enumerate_headings</code>, the depth until which headings and sections are enumerated. The numbering continues from the <code>nav</code> into the headings inside a page: with a value of <code>3</code>, the first <code>h2</code> in page "1.2" is numbered "1.2.1", but the <code>h3</code> below it is not numbered.</dd>
+<dt><code>enumerate_figures</code></dt>
+<dd>Default <code>true</code>. This will add numbering to all figure captions (for example "Figure 1: <caption>"). Works especially well with <a href="https://github.com/stuebersystems/mkdocs-img2fig-plugin">mkdocs-img2fig-plugin</a>.</dd>
+<dt><code>add_cover_page</code></dt>
+<dd>Default <code>false</code>. When enabled, a cover page is added to the print page, displaying the <code>site_title</code> and other information from the <code>mkdocs.yml</code> file. See also <a href="#how-to-cover_page">Customizing the cover page</a></dd>
+<dt><code>cover_page_template</code></dt>
+<dd>Default <code>""</code>. The path to a custom cover page template to use. See <a href="#how-to-cover_page">Customizing the Cover Page</a> for more info.</dd>
+<dt><code>add_print_site_banner</code></dt>
+<dd>Default <code>false</code>. When enabled, a banner is added to the top of the HTML print page, explaining to users the current page contains all site pages. See <a href="#how-to-banner">Customizing the print site banner</a> for more info.</dd>
+<dt><code>print_site_banner_template</code></dt>
+<dd>Default <code>""</code>. The path to a custom print site banner template to use. See <a href="#how-to-banner">Customizing the print site banner</a> for more info.</dd>
+<dt><code>path_to_pdf</code></dt>
+<dd>Default is empty. Option to make it easier to add a link to the PDF version of the site on each page. See <a href="#how-to-pdf_button">Adding a PDF button</a> for more info.</dd>
+<dt><code>include_css</code></dt>
+<dd>Default is <code>true</code>. When disabled the <a href="https://github.com/timvink/mkdocs-print-site-plugin/tree/master/src/mkdocs_print_site_plugin/css">print-site stylesheets</a> are not included. This makes it easy to overwrite the CSS with your own stylesheets, using the <a href="https://www.mkdocs.org/user-guide/configuration/#extra_css">extra_css</a> option in your <code>mkdocs.yml</code> file. This is also recommended when using a custom theme (<code>theme.name: null</code>).</dd>
+<dt><code>enabled</code></dt>
+<dd>
+<p>Default is <code>true</code>. Enables you to deactivate this plugin. A possible use case is local development where you might want faster build times. It's recommended to use this option with an environment variable together with a default fallback (introduced in <code>mkdocs</code> v1.2.1, see <a href="https://www.mkdocs.org/user-guide/configuration/#environment-variables">docs</a>). Example:</p>
+<div class="highlight" id="options-__highlight_2"><pre><span></span><code><span class="c1"># mkdocs.yml</span>
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="kt">!ENV</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ENABLED_PRINT_SITE</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">True</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>Which enables you do disable the plugin locally using:</p>
+<div class="highlight" id="options-__highlight_3"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENABLED_PRINT_SITE</span><span class="o">=</span><span class="nb">false</span>
+mkdocs<span class="w"> </span>serve
+</code></pre></div>
+</dd>
+<dt><code>exclude</code></dt>
+<dd>Default is empty. Allows to specify a list of page source paths that should not be included in the print page. Supports <a href="https://docs.python.org/3/library/glob.html">glob</a>-like syntax such as <code>folder/</code> or <code>folder/*</code>. See <a href="#how-to-do_not_print-ignoring-an-entire-page">Do Not Print</a> for more info on excluding pages.</dd>
+</dl></section><section class='print-page md-section' id='section-3' heading-number='3'><h1>How to guides<a class='headerlink' href='#section-3' title='Permanent link'></a></h1><section class="print-page" id="how-to-export-pdf" heading-number="3.1"><h1 aria-level="2" id="how-to-export-pdf-export-to-pdf">Export to PDF<a class="headerlink" href="#how-to-export-pdf-export-to-pdf" title="Permanent link">↵</a></h1>
+<p>After enabling the <code>print-site</code> plugin in your <code>mkdocs.yml</code>, exporting to PDF is as simple as browsing to <code>/print_page</code> or <code>/print_page.html</code> (url depends on your mkdocs setting <code>use_directory_urls</code>). From your browser you can use <em>File &gt; Print &gt; Save as PDF</em>.</p>
+<p>If you want to automatically create PDFs of your mkdocs website, you can automate the process using headless chrome (see below).</p>
+<p>To change page numbers, page size or page breaks, see <a href="#how-to-pdf_layout">customize the PDF layout</a>. If you need even more control over the PDF layout, have a look at <a href="https://github.com/adrienbrignon/mkdocs-exporter">mkdocs-exporter</a> or <a href="https://github.com/domWalters/mkdocs-to-pdf">mkdocs-to-pdf</a>.</p>
+<details class="warning">
+<summary>Avoid creating PDFs with Firefox</summary>
+<p>Use Chrome or another Chromium-based browser (such as Edge) to create PDFs. Firefox has these issues:</p>
+<ul>
+<li>Print margins can cut off content, and anchor links may not work. See <a href="https://github.com/timvink/mkdocs-print-site-plugin/issues/56">mkdocs-print-site-plugin#56</a>.</li>
+<li>Firefox does not support CSS <a href="#how-to-pdf_layout-page-numbers">page margin boxes</a> (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=856371">bug 856371</a>), so the page numbers of the plugin do not show.</li>
+<li>The headers and footers of Firefox (<em>Print headers and footers</em> in the print dialog) are drawn at the edge of the paper, and CSS cannot move them. To move them inward, open <code>about:config</code> and set <code>print.print_edge_top</code>, <code>print.print_edge_bottom</code>, <code>print.print_edge_left</code> and <code>print.print_edge_right</code>. The values are in hundredths of an inch, for example <code>40</code>.</li>
+</ul>
+</details>
+<h2 aria-level="3" id="how-to-export-pdf-pdf-bookmarks">PDF bookmarks<a class="headerlink" href="#how-to-export-pdf-pdf-bookmarks" title="Permanent link">↵</a></h2>
+<p>A PDF can have bookmarks (also called an outline): a clickable table of contents that PDF viewers show in their sidebar. The print page sets the heading levels so the bookmarks follow your site navigation, with each page nested under its section.</p>
+<p>Whether the PDF gets bookmarks depends on the tool that creates it. With Chrome on the command line, add <code>--generate-pdf-document-outline</code>:</p>
+<div class="highlight" id="how-to-export-pdf-__highlight_1"><pre><span></span><code>google-chrome<span class="w"> </span>--headless<span class="w"> </span>--no-pdf-header-footer<span class="w"> </span>--generate-pdf-document-outline<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--print-to-pdf<span class="o">=</span>out.pdf<span class="w"> </span>http://localhost:8000/print_page.html
+</code></pre></div>
+<p>With puppeteer, use the <code>outline: true</code> option (see the script below).</p>
+<h2 aria-level="3" id="how-to-export-pdf-automated-export-using-nodejs-and-chrome">Automated export using nodejs and chrome<a class="headerlink" href="#how-to-export-pdf-automated-export-using-nodejs-and-chrome" title="Permanent link">↵</a></h2>
+<p>We can use <a href="https://nodejs.org/en/">nodejs</a> together with the <a href="https://github.com/puppeteer/puppeteer">puppeteer</a> headless chrome node.js package:</p>
+<ul>
+<li>Install <a href="https://nodejs.org/en/">nodejs</a> </li>
+<li>Download puppeteer in the root of your project using the node package manager: <code>npm i --save puppeteer</code></li>
+<li>Save the script <code>export_to_pdf.js</code> (see below) in the root of your project</li>
+<li>Start a webserver with your site (<code>mkdocs serve</code>)</li>
+<li>In a separate terminal window, you can now run the PDF export with <code>url</code> (to your print page), <code>pdfPath</code> (name of output file) and <code>title</code> arguments:</li>
+</ul>
+<div class="highlight" id="how-to-export-pdf-__highlight_2"><pre><span></span><code>node<span class="w"> </span>export_to_pdf.js<span class="w"> </span>http://localhost:8000/print_page.html<span class="w"> </span>out.pdf<span class="w"> </span><span class="s1">'title'</span>
+</code></pre></div>
+<details class="example">
+<summary>export_to_pdf.js</summary>
+<div class="highlight" id="how-to-export-pdf-__highlight_3"><pre><span></span><code><span class="c1">// Credits for script: https://github.com/majkinetor/mm-docs-template/blob/master/source/pdf/print.js</span>
+<span class="c1">// Requires: npm i --save puppeteer</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">puppeteer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'puppeteer'</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">argv</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">args</span><span class="p">[</span><span class="mf">0</span><span class="p">];</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">pdfPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">args</span><span class="p">[</span><span class="mf">1</span><span class="p">];</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">args</span><span class="p">[</span><span class="mf">2</span><span class="p">];</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Saving'</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="s1">'to'</span><span class="p">,</span><span class="w"> </span><span class="nx">pdfPath</span><span class="p">);</span>
+
+<span class="c1">// date –  formatted print date</span>
+<span class="c1">// title – document title</span>
+<span class="c1">// url  – document location</span>
+<span class="c1">// pageNumber – current page number</span>
+<span class="c1">// totalPages – total pages in the document</span>
+<span class="nx">headerHtml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span>
+<span class="sb">&lt;div style="font-size: 10px; padding-right: 1em; text-align: right; width: 100%;"&gt;</span>
+<span class="sb">    &lt;span&gt;</span><span class="si">${</span><span class="nx">title</span><span class="si">}</span><span class="sb">&lt;/span&gt;  &lt;span class="pageNumber"&gt;&lt;/span&gt; / &lt;span class="totalPages"&gt;&lt;/span&gt;</span>
+<span class="sb">&lt;/div&gt;`</span><span class="p">;</span>
+
+<span class="nx">footerHtml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">` `</span><span class="p">;</span>
+
+
+<span class="p">(</span><span class="k">async</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">browser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">puppeteer</span><span class="p">.</span><span class="nx">launch</span><span class="p">({</span>
+<span class="w">        </span><span class="nx">headless</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">executablePath</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">CHROME_BIN</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">'--no-sandbox'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--headless'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--disable-gpu'</span><span class="p">,</span><span class="w"> </span><span class="s1">'--disable-dev-shm-usage'</span><span class="p">]</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">browser</span><span class="p">.</span><span class="nx">newPage</span><span class="p">();</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">waitUntil</span><span class="o">:</span><span class="w"> </span><span class="s1">'networkidle2'</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">pdf</span><span class="p">({</span>
+<span class="w">        </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="nx">pdfPath</span><span class="p">,</span><span class="w"> </span><span class="c1">// path to save pdf file</span>
+<span class="w">        </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s1">'A4'</span><span class="p">,</span><span class="w"> </span><span class="c1">// page format</span>
+<span class="w">        </span><span class="nx">displayHeaderFooter</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// display header and footer (in this example, required!)</span>
+<span class="w">        </span><span class="nx">printBackground</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// print background</span>
+<span class="w">        </span><span class="nx">outline</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// add PDF bookmarks from the headings</span>
+<span class="w">        </span><span class="nx">landscape</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="c1">// use horizontal page layout</span>
+<span class="w">        </span><span class="nx">headerTemplate</span><span class="o">:</span><span class="w"> </span><span class="nx">headerHtml</span><span class="p">,</span><span class="w"> </span><span class="c1">// indicate html template for header</span>
+<span class="w">        </span><span class="nx">footerTemplate</span><span class="o">:</span><span class="w"> </span><span class="nx">footerHtml</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">scale</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="c1">//Scale amount must be between 0.1 and 2</span>
+<span class="w">        </span><span class="nx">margin</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// increase margins (in this example, required!)</span>
+<span class="w">            </span><span class="nx">top</span><span class="o">:</span><span class="w"> </span><span class="mf">80</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">bottom</span><span class="o">:</span><span class="w"> </span><span class="mf">80</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">left</span><span class="o">:</span><span class="w"> </span><span class="mf">30</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">right</span><span class="o">:</span><span class="w"> </span><span class="mf">30</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">browser</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="p">})();</span>
+</code></pre></div>
+</details></section><section class="print-page" id="how-to-export-html" heading-number="3.2"><h1 aria-level="2" id="how-to-export-html-export-to-html">Export to HTML<a class="headerlink" href="#how-to-export-html-export-to-html" title="Permanent link">↵</a></h1>
+<p>After enabling the <code>print-site</code> plugin in your <code>mkdocs.yml</code>, you will have your entire site combined into a single page. </p>
+<p>That allows you to create a standalone HTML page: a single self-contained file that has all images, styling and scripts embedded. This means you could send a site as an email attachment, a use case common within companies where deploying static sites might be more involved.
+This works because all the resources the page uses, such images, stylesheets (CSS) and interactive elements (javascript) are embedded into in a single HTML file using <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URIs">data URLs</a>.</p>
+<p>You can create a .html file export using your internet browser (f.e. save as &gt; webpage, single page). You can also do this programmatically, for example using the <a href="https://github.com/BitLooter/htmlark">htmlark</a> python package:</p>
+<div class="highlight" id="how-to-export-html-__highlight_1"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>htmlark<span class="o">[</span>http,parsers<span class="o">]</span>
+</code></pre></div>
+<p>To create the export:</p>
+<div class="highlight" id="how-to-export-html-__highlight_2"><pre><span></span><code>mkdocs<span class="w"> </span>build
+<span class="nb">cd</span><span class="w"> </span>site/
+
+<span class="c1"># when mkdocs.yml has use_directory_urls: true (the default)</span>
+htmlark<span class="w"> </span>print_page/index.html<span class="w"> </span>-o<span class="w"> </span>standalone.html
+
+<span class="c1"># when mkdocs.yml has use_directory_urls: false</span>
+htmlark<span class="w"> </span>print_page.html<span class="w"> </span>-o<span class="w"> </span>standalone.html
+</code></pre></div></section><section class="print-page" id="how-to-print_button" heading-number="3.3"><h1 aria-level="2" id="how-to-print_button-adding-a-print-button">Adding a print button<a class="headerlink" href="#how-to-print_button-adding-a-print-button" title="Permanent link">↵</a></h1>
+<p>You might want to customize your site to include a 'print' button on every page that will lead to the print page. See the example in the top right corner of this page 👆.</p>
+<p>MkDocs supports <a href="https://www.mkdocs.org/user-guide/styling-your-docs/#using-the-theme-custom_dir">theme extension</a>, an easy way to override parts of a theme. That will allow you to add a button to the top of every page.</p>
+<p>This plugin adds to the context a <code>page.url_to_print_page</code> which contains the relative link from a page to the print page. You can use <code>page.url_to_print_page</code> when customizing a theme:</p>
+<h2 aria-level="3" id="how-to-print_button-adding-a-print-button-to-mkdocs-material-theme">Adding a print button to mkdocs-material theme<a class="headerlink" href="#how-to-print_button-adding-a-print-button-to-mkdocs-material-theme" title="Permanent link">↵</a></h2>
+<p>In the <a href="https://squidfunk.github.io/mkdocs-material">mkdocs-material</a> theme you can create an override for <code>main.html</code> (see <a href="https://squidfunk.github.io/mkdocs-material/customization/#overriding-template-blocks">customization</a>).</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-print_button-__tabbed_1_1" name="how-to-print_button-__tabbed_1" type="radio" /><label for="how-to-print_button-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-print_button-__highlight_1"><pre><span></span><code><span class="nt">theme</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
+<span class="w">    </span><span class="nt">custom_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/overrides</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">print-site</span>
+</code></pre></div>
+</div>
+<input id="how-to-print_button-__tabbed_1_2" name="how-to-print_button-__tabbed_1" type="radio" /><label for="how-to-print_button-__tabbed_1_2">docs/overrides/main.html</label><div class="tabbed-content">
+<div class="highlight" id="how-to-print_button-__highlight_2"><pre><span></span><code><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"base.html"</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">block</span> <span class="nv">content</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">page.url_to_print_page</span> <span class="cp">%}</span>
+<span class="x">    &lt;a href="</span><span class="cp">{{</span> <span class="nv">page.url_to_print_page</span> <span class="cp">}}</span><span class="x">" title="Print Site" class="md-content__button md-icon"&gt;</span>
+<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">".icons/material/printer.svg"</span> <span class="cp">%}</span>
+<span class="x">    &lt;/a&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+
+<span class="cp">{{</span> <span class="nb">super</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">content</span> <span class="cp">%}</span>
+</code></pre></div>
+</div>
+</div>
+<h2 aria-level="3" id="how-to-print_button-adding-a-print-button-to-mkdocs-theme">Adding a print button to mkdocs theme<a class="headerlink" href="#how-to-print_button-adding-a-print-button-to-mkdocs-theme" title="Permanent link">↵</a></h2>
+<p>You can also <a href="https://www.mkdocs.org/user-guide/custom-themes/#creating-a-custom-theme">customize</a> the base mkdocs theme, by overriding <code>main.html</code>.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="2:2"><input checked="checked" id="how-to-print_button-__tabbed_2_1" name="how-to-print_button-__tabbed_2" type="radio" /><label for="how-to-print_button-__tabbed_2_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-print_button-__highlight_3"><pre><span></span><code><span class="nt">theme</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mkdocs</span>
+<span class="w">    </span><span class="nt">custom_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/overrides</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">print-site</span>
+</code></pre></div>
+</div>
+<input id="how-to-print_button-__tabbed_2_2" name="how-to-print_button-__tabbed_2" type="radio" /><label for="how-to-print_button-__tabbed_2_2">docs/overrides/main.html</label><div class="tabbed-content">
+<div class="highlight" id="how-to-print_button-__highlight_4"><pre><span></span><code><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"base.html"</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">block</span> <span class="nv">repo</span> <span class="cp">%}</span>
+<span class="x">    </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">page.url_to_print_page</span> <span class="cp">%}</span>
+<span class="x">        &lt;li class="nav-item"&gt;</span>
+<span class="x">            &lt;a href="</span><span class="cp">{{</span> <span class="nv">page.url_to_print_page</span> <span class="cp">}}</span><span class="x">" title="Print Site" class="nav-link"&gt;</span>
+<span class="x">                &lt;i class="fa fa-print"&gt;&lt;/i&gt; Print</span>
+<span class="x">            &lt;/a&gt;</span>
+<span class="x">        &lt;/li&gt;</span>
+<span class="x">    </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+
+<span class="cp">{{</span> <span class="nb">super</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">repo</span> <span class="cp">%}</span>
+</code></pre></div>
+</div>
+</div></section><section class="print-page" id="how-to-pdf_button" heading-number="3.4"><h1 aria-level="2" id="how-to-pdf_button-adding-a-pdf-button">Adding a PDF button<a class="headerlink" href="#how-to-pdf_button-adding-a-pdf-button" title="Permanent link">↵</a></h1>
+<p>Having users create a PDF of your website requires them to navigate to the print page and <em>File &gt; Print &gt; Save as PDF</em> (see <a href="#how-to-export-pdf">export to PDF</a>). You can make downloading a PDF version of your website even easier for your users by including a 'PDF' button on every page (like the one in the right corner of this page 👆).</p>
+<p>MkDocs supports <a href="https://www.mkdocs.org/user-guide/styling-your-docs/#using-the-theme-custom_dir">theme extension</a>, an easy way to override parts of a theme. That will allow you to add a button to the top of every page.</p>
+<p>When you set the <code>path_to_pdf</code> option, this plugin adds <code>page.url_to_pdf</code> to the context of every page, which contains the link from that page to the PDF. You can use <code>page.url_to_pdf</code> when customizing a theme:</p>
+<div class="admonition info">
+<p class="admonition-title">Exporting to PDF is a separate step</p>
+<p>While it might be easier for your users, using this option means you need to re-create the PDF everytime you make a change to your website. See <a href="#how-to-export-pdf">how to export to PDF</a>.</p>
+<p>If you use this option and you are using version control like git, you might want to also <a href="https://git-scm.com/docs/gitignore">gitignore</a> the PDF file.</p>
+</div>
+<h2 aria-level="3" id="how-to-pdf_button-adding-a-pdf-button-to-mkdocs-material-theme">Adding a PDF button to mkdocs-material theme<a class="headerlink" href="#how-to-pdf_button-adding-a-pdf-button-to-mkdocs-material-theme" title="Permanent link">↵</a></h2>
+<p>In the <a href="https://squidfunk.github.io/mkdocs-material">mkdocs-material</a> theme you can create an override for <code>main.html</code> (see <a href="https://squidfunk.github.io/mkdocs-material/customization/#overriding-template-blocks">customization</a>).</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-pdf_button-__tabbed_1_1" name="how-to-pdf_button-__tabbed_1" type="radio" /><label for="how-to-pdf_button-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_button-__highlight_1"><pre><span></span><code><span class="nt">theme</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
+<span class="w">    </span><span class="nt">custom_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/overrides</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">path_to_pdf</span><span class="p">:</span><span class="w"> </span><span class="s">"assets/the_name_of_your_file.pdf"</span>
+</code></pre></div>
+</div>
+<input id="how-to-pdf_button-__tabbed_1_2" name="how-to-pdf_button-__tabbed_1" type="radio" /><label for="how-to-pdf_button-__tabbed_1_2">docs/overrides/main.html</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_button-__highlight_2"><pre><span></span><code><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"base.html"</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">block</span> <span class="nv">content</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">page.url_to_pdf</span> <span class="cp">%}</span>
+<span class="x">    &lt;a href="</span><span class="cp">{{</span> <span class="nv">page.url_to_pdf</span> <span class="cp">}}</span><span class="x">" title="Site PDF" class="md-content__button md-icon"&gt;</span>
+<span class="x">        </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">".icons/material/file-pdf-box.svg"</span> <span class="cp">%}</span>
+<span class="x">    &lt;/a&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+
+<span class="cp">{{</span> <span class="nb">super</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">content</span> <span class="cp">%}</span>
+</code></pre></div>
+</div>
+</div>
+<h2 aria-level="3" id="how-to-pdf_button-adding-a-pdf-button-to-mkdocs-theme">Adding a PDF button to mkdocs theme<a class="headerlink" href="#how-to-pdf_button-adding-a-pdf-button-to-mkdocs-theme" title="Permanent link">↵</a></h2>
+<p>You can also <a href="https://www.mkdocs.org/user-guide/custom-themes/#creating-a-custom-theme">customize</a> the base mkdocs theme, by overriding <code>main.html</code>.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="2:2"><input checked="checked" id="how-to-pdf_button-__tabbed_2_1" name="how-to-pdf_button-__tabbed_2" type="radio" /><label for="how-to-pdf_button-__tabbed_2_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_button-__highlight_3"><pre><span></span><code><span class="nt">theme</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mkdocs</span>
+<span class="w">    </span><span class="nt">custom_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/overrides</span>
+
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">path_to_pdf</span><span class="p">:</span><span class="w"> </span><span class="s">"assets/the_name_of_your_file.pdf"</span>
+</code></pre></div>
+</div>
+<input id="how-to-pdf_button-__tabbed_2_2" name="how-to-pdf_button-__tabbed_2" type="radio" /><label for="how-to-pdf_button-__tabbed_2_2">docs/overrides/main.html</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_button-__highlight_4"><pre><span></span><code><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"base.html"</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">block</span> <span class="nv">repo</span> <span class="cp">%}</span>
+<span class="x">    </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">page.url_to_pdf</span> <span class="cp">%}</span>
+<span class="x">        &lt;li class="nav-item"&gt;</span>
+<span class="x">            &lt;a href="</span><span class="cp">{{</span> <span class="nv">page.url_to_pdf</span> <span class="cp">}}</span><span class="x">" title="Site PDF" class="nav-link"&gt;</span>
+<span class="x">                &lt;i class="fas fa-file-pdf"&gt;&lt;/i&gt; PDF</span>
+<span class="x">            &lt;/a&gt;</span>
+<span class="x">        &lt;/li&gt;</span>
+<span class="x">    </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+
+<span class="cp">{{</span> <span class="nb">super</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">repo</span> <span class="cp">%}</span>
+</code></pre></div>
+</div>
+</div></section><section class="print-page" id="how-to-cover_page" heading-number="3.5"><h1 aria-level="2" id="how-to-cover_page-customize-the-cover-page">Customize the cover page<a class="headerlink" href="#how-to-cover_page-customize-the-cover-page" title="Permanent link">↵</a></h1>
+<p>Set the <code>add_cover_page</code> option to <code>true</code> to add a cover page to the print page. You might want to customize it more to your liking.</p>
+<p>You can do that by specifying the path to a custom cover page template in the <code>mkdocs.yml</code> file. This file should be a standard <a href="https://jinja.palletsprojects.com/en/stable/templates/">jinja2 template</a> where you can combine HTML and jinja2 variables. The information specified in <code>mkdocs.yml</code> will already be available as jinja2 variables (see <a href="https://www.mkdocs.org/user-guide/configuration/#project-information">mkdocs project information</a>).</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-cover_page-__tabbed_1_1" name="how-to-cover_page-__tabbed_1" type="radio" /><label for="how-to-cover_page-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_1"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">add_cover_page</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">cover_page_template</span><span class="p">:</span><span class="w"> </span><span class="s">"docs/assets/templates/custom_cover_page.tpl"</span>
+</code></pre></div>
+</div>
+<input id="how-to-cover_page-__tabbed_1_2" name="how-to-cover_page-__tabbed_1" type="radio" /><label for="how-to-cover_page-__tabbed_1_2">docs/assets/templates/custom_cover_page.tpl</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_2"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">config.site_name</span> <span class="cp">%}</span>
+<span class="x">    &lt;h1&gt;</span><span class="cp">{{</span> <span class="nv">config.site_name</span> <span class="cp">}}</span><span class="x">&lt;/h1&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="x">&lt;h2&gt;This is my custom print cover page&lt;/h2&gt;</span>
+</code></pre></div>
+</div>
+</div>
+<p>To get you started have a look at the default <a href="https://github.com/timvink/mkdocs-print-site-plugin/blob/master/src/mkdocs_print_site_plugin/templates/cover_page.tpl">cover_page.tpl</a>.</p>
+<h2 aria-level="3" id="how-to-cover_page-adding-images">Adding images<a class="headerlink" href="#how-to-cover_page-adding-images" title="Permanent link">↵</a></h2>
+<p>When adding images to your custom cover page template, make sure to define the image source as the hosted image path. The url for the image stored in <code>docs/assets/img/example.png</code> would be <code>/assets/img/example.png</code>.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="2:1"><input checked="checked" id="how-to-cover_page-__tabbed_2_1" name="how-to-cover_page-__tabbed_2" type="radio" /><label for="how-to-cover_page-__tabbed_2_1">docs/assets/templates/custom_cover_page.tpl</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_3"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">config.site_name</span> <span class="cp">%}</span>
+<span class="x">    &lt;h1&gt;</span><span class="cp">{{</span> <span class="nv">config.site_name</span> <span class="cp">}}</span><span class="x">&lt;/h1&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="x">&lt;img src="/assets/img/example.png" /&gt;</span>
+</code></pre></div>
+</div>
+</div>
+<p>For a full working example have a look at this <a href="https://github.com/timvink/mkdocs-print-site-plugin/blob/master/tests/fixtures/projects/with_markdown_ext/other_cover_page.tpl">custom cover page with an image</a>.</p>
+<h2 aria-level="3" id="how-to-cover_page-adding-configurable-content">Adding configurable content<a class="headerlink" href="#how-to-cover_page-adding-configurable-content" title="Permanent link">↵</a></h2>
+<p>You might want to add some content to your cover page that's not yet specified in your <code>mkdocs.yml</code> file. Of course you could just hard-code it in your custom template file, but you could also make use of MkDocs's <a href="https://www.mkdocs.org/user-guide/custom-themes/#extra-context">extra context</a> feature, allowing you to use custom variables from your config file with <code>{{ config.extra.&lt;your variable&gt; }}</code>.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="3:2"><input checked="checked" id="how-to-cover_page-__tabbed_3_1" name="how-to-cover_page-__tabbed_3" type="radio" /><label for="how-to-cover_page-__tabbed_3_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_4"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">add_cover_page</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">cover_page_template</span><span class="p">:</span><span class="w"> </span><span class="s">"docs/assets/templates/custom_cover_page.tpl"</span>
+
+<span class="nt">extra</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a report about a topic</span>
+</code></pre></div>
+</div>
+<input id="how-to-cover_page-__tabbed_3_2" name="how-to-cover_page-__tabbed_3" type="radio" /><label for="how-to-cover_page-__tabbed_3_2">docs/assets/templates/custom_cover_page.tpl</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_5"><pre><span></span><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">config.site_name</span> <span class="cp">%}</span>
+<span class="x">    &lt;h1&gt;</span><span class="cp">{{</span> <span class="nv">config.site_name</span> <span class="cp">}}</span><span class="x">&lt;/h1&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="x">&lt;p&gt;</span><span class="cp">{{</span> <span class="nv">config.extra.abstract</span> <span class="cp">}}</span><span class="x">&lt;/p&gt;</span>
+</code></pre></div>
+</div>
+</div>
+<h2 aria-level="3" id="how-to-cover_page-change-the-styling">Change the styling<a class="headerlink" href="#how-to-cover_page-change-the-styling" title="Permanent link">↵</a></h2>
+<p>You'll likely also want to change the styling of the cover page to your liking. You can add your own CSS file using the <a href="https://www.mkdocs.org/user-guide/configuration/#extra_css">extra_css</a> option from MkDocs. <code>mkdocs-print-site-plugin</code> wraps the cover page in a <code>&lt;section id="print-site-cover-page"&gt;</code>. You should use this in your CSS so your styles do not affect other pages.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="4:2"><input checked="checked" id="how-to-cover_page-__tabbed_4_1" name="how-to-cover_page-__tabbed_4" type="radio" /><label for="how-to-cover_page-__tabbed_4_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_6"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">add_cover_page</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="nt">extra_css</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets/css/my_cover_page.css</span>
+</code></pre></div>
+</div>
+<input id="how-to-cover_page-__tabbed_4_2" name="how-to-cover_page-__tabbed_4" type="radio" /><label for="how-to-cover_page-__tabbed_4_2">docs/assets/css/my_cover_page.css</label><div class="tabbed-content">
+<div class="highlight" id="how-to-cover_page-__highlight_7"><pre><span></span><code><span class="p">#</span><span class="nn">print-site-cover-page</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div></section><section class="print-page" id="how-to-banner" heading-number="3.6"><h1 aria-level="2" id="how-to-banner-customize-the-print-site-banner">Customize the print site banner<a class="headerlink" href="#how-to-banner-customize-the-print-site-banner" title="Permanent link">↵</a></h1>
+<p>When a user visits the print page, it might not be immediately obvious how to use it. You can set the <code>add_print_site_banner</code> option to <code>true</code> to add a banner to the top of the HTML print page that will be hidden when printing.</p>
+<p>You might want to customize this banner, for example by translating it to your language. You can do that by specifying the path to a custom banner template in the <code>mkdocs.yml</code> file. This file should be a standard <a href="https://jinja.palletsprojects.com/en/stable/templates/">jinja2 template</a> where you can combine HTML and jinja2 variables. The information specified in <code>mkdocs.yml</code> will already be available as jinja2 variables (see <a href="https://www.mkdocs.org/user-guide/configuration/#project-information">mkdocs project information</a>).</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-banner-__tabbed_1_1" name="how-to-banner-__tabbed_1" type="radio" /><label for="how-to-banner-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-banner-__highlight_1"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">add_print_site_banner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">print_site_banner_template</span><span class="p">:</span><span class="w"> </span><span class="s">"docs/assets/templates/custom_banner.tpl"</span>
+</code></pre></div>
+</div>
+<input id="how-to-banner-__tabbed_1_2" name="how-to-banner-__tabbed_1" type="radio" /><label for="how-to-banner-__tabbed_1_2">docs/assets/templates/custom_banner.tpl</label><div class="tabbed-content">
+<div class="highlight" id="how-to-banner-__highlight_2"><pre><span></span><code><span class="x">&lt;p&gt;</span>
+<span class="x">    &lt;em&gt;This box will disappear when printing&lt;/em&gt;</span>
+<span class="x">    &lt;span style="float: right"&gt;&lt;a href="https://timvink.github.io/mkdocs-print-site-plugin/"&gt;mkdocs-print-site-plugin&lt;/a&gt;&lt;/span&gt;</span>
+<span class="x">&lt;/p&gt;</span>
+<span class="x">&lt;p&gt;This page has combined all site pages into one. You can export to PDF using &lt;b&gt;File &gt; Print &gt; Save as PDF&lt;/b&gt;.&lt;/p&gt;</span>
+<span class="x">&lt;p&gt;See also &lt;a href="https://timvink.github.io/mkdocs-print-site-plugin/how-to/export-PDF.html"&gt;export to PDF&lt;/a&gt; and &lt;a href="https://timvink.github.io/mkdocs-print-site-plugin/how-to/export-HTML.html"&gt;export to standalone HTML&lt;/a&gt;.&lt;/p&gt;</span>
+</code></pre></div>
+</div>
+</div>
+<p>As an example, have a look at the default <a href="https://github.com/timvink/mkdocs-print-site-plugin/blob/master/src/mkdocs_print_site_plugin/templates/print_site_banner.tpl">print_site_banner.tpl</a>.</p>
+<h2 aria-level="3" id="how-to-banner-adding-configurable-content">Adding configurable content<a class="headerlink" href="#how-to-banner-adding-configurable-content" title="Permanent link">↵</a></h2>
+<p>You might want to add some content to your print banner that's not yet specified in your <code>mkdocs.yml</code> file.
+Of course you could just hard-code it in your custom template file, but you could also make use of MkDocs's <a href="https://www.mkdocs.org/user-guide/custom-themes/#extra-context">extra context</a> feature, allowing you to use custom variables from your config file with <code>{{ config.extra.&lt;your variable&gt; }}</code>.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="2:2"><input checked="checked" id="how-to-banner-__tabbed_2_1" name="how-to-banner-__tabbed_2" type="radio" /><label for="how-to-banner-__tabbed_2_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-banner-__highlight_3"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">add_print_site_banner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">print_site_banner_template</span><span class="p">:</span><span class="w"> </span><span class="s">"docs/assets/templates/custom_banner.tpl"</span>
+
+<span class="nt">extra</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">banner_message</span><span class="p">:</span><span class="w"> </span><span class="s">"Save</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">page</span><span class="nv"> </span><span class="s">using</span><span class="nv"> </span><span class="s">File</span><span class="nv"> </span><span class="s">&gt;</span><span class="nv"> </span><span class="s">Print</span><span class="nv"> </span><span class="s">&gt;</span><span class="nv"> </span><span class="s">Save</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">PDF"</span>
+</code></pre></div>
+</div>
+<input id="how-to-banner-__tabbed_2_2" name="how-to-banner-__tabbed_2" type="radio" /><label for="how-to-banner-__tabbed_2_2">docs/assets/templates/custom_banner.tpl</label><div class="tabbed-content">
+<div class="highlight" id="how-to-banner-__highlight_4"><pre><span></span><code><span class="x">&lt;p&gt;</span>
+<span class="x">    &lt;em&gt;This box will disappear when printing&lt;/em&gt;</span>
+<span class="x">    &lt;span style="float: right"&gt;&lt;a href="https://timvink.github.io/mkdocs-print-site-plugin/"&gt;mkdocs-print-site-plugin&lt;/a&gt;&lt;/span&gt;</span>
+<span class="x">&lt;/p&gt;</span>
+<span class="x">&lt;p&gt;</span><span class="cp">{{</span> <span class="nv">config.extra.banner_message</span> <span class="cp">}}</span><span class="x">&lt;/p&gt;</span>
+</code></pre></div>
+</div>
+</div></section><section class="print-page" id="how-to-do_not_print" heading-number="3.7"><h1 aria-level="2" id="how-to-do_not_print-exclude-content-from-print">Exclude content from print<a class="headerlink" href="#how-to-do_not_print-exclude-content-from-print" title="Permanent link">↵</a></h1>
+<p>You might want to exclude certain parts of your website from the print site page. This can be useful when you don't want to include certain pages, large images, tables, certain <a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions">admonitions</a> or appendixes to your site exports.</p>
+<h2 aria-level="3" id="how-to-do_not_print-ignoring-elements-in-a-page">Ignoring elements in a page<a class="headerlink" href="#how-to-do_not_print-ignoring-elements-in-a-page" title="Permanent link">↵</a></h2>
+<p><code>mkdocs-print-site-plugin</code> offers the CSS class <code>.print-site-plugin-ignore</code>, that will ignore certain elements.</p>
+<p>The <a href="https://python-markdown.github.io/extensions/attr_list/">Attribute Lists</a> extension, which is part of the standard Markdown library, allows to add HTML attributes and CSS classes to Markdown elements, and needs to be enabled in your <code>mkdocs.yml</code>.</p>
+<p>To apply the <code>.print-site-plugin-ignore</code> class to an element you can use <code>{: .print-site-plugin-ignore }</code> on many different markdown elements, as explained in the <a href="https://python-markdown.github.io/extensions/attr_list/">attr_list docs</a>. <code>attr_list</code> does not support all markdown elements (see <a href="https://python-markdown.github.io/extensions/attr_list/#limitations">limitations</a>), but remember Markdown is a subset of HTML and anything which cannot be expressed in Markdown can always be expressed with raw HTML directly.</p>
+<p><em>Example</em>:</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-do_not_print-__tabbed_1_1" name="how-to-do_not_print-__tabbed_1" type="radio" /><label for="how-to-do_not_print-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-do_not_print-__highlight_1"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">print-site</span>
+
+<span class="nt">markdown_extensions</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attr_list</span>
+</code></pre></div>
+</div>
+<input id="how-to-do_not_print-__tabbed_1_2" name="how-to-do_not_print-__tabbed_1" type="radio" /><label for="how-to-do_not_print-__tabbed_1_2">docs/example.md</label><div class="tabbed-content">
+<div class="highlight" id="how-to-do_not_print-__highlight_2"><pre><span></span><code><span class="gh"># Example page</span>
+
+This paragraph will not be part of the print site page.
+{: .print-site-plugin-ignore }
+
+![<span class="nt">ignored image</span>](<span class="na">some/path/image.png</span>){: .print-site-plugin-ignore }
+
+You can also use HTML to hide things from printing:
+&lt;span class="print-site-plugin-ignore"&gt;hello&lt;/span&gt;
+</code></pre></div>
+</div>
+</div>
+<p class="print-site-plugin-ignore">As another example, this paragraph will not be printed. Go have a look at the <a href="https://timvink.github.io/mkdocs-print-site-plugin/print_page.html">print site page</a> and you'll find it missing.</p>
+<h2 aria-level="3" id="how-to-do_not_print-ignoring-admonitions">Ignoring admonitions<a class="headerlink" href="#how-to-do_not_print-ignoring-admonitions" title="Permanent link">↵</a></h2>
+<p>Adding a class to <a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions">admonitions</a> is not supported by <code>attr_list</code>. You can use the <code>.print-site-plugin-ignore</code> class directly on admonitions however.</p>
+<p><em>Example</em>:</p>
+<div class="highlight" id="how-to-do_not_print-__highlight_3"><pre><span></span><code>!!! info print-site-plugin-ignore
+
+    As an example, this admonition will not be printed. Go have a look at the [<span class="nt">print site page</span>](<span class="na">https://timvink.github.io/mkdocs-print-site-plugin/print_page.html</span>) and you'll find it missing.
+</code></pre></div>
+<p>Which renders as:</p>
+<div class="admonition info print-site-plugin-ignore">
+<p class="admonition-title">Info</p>
+<p>As an example, this admonition will not be printed. Go have a look at the <a href="https://timvink.github.io/mkdocs-print-site-plugin/print_page.html">print site page</a> and you'll find it missing.</p>
+</div>
+<h2 aria-level="3" id="how-to-do_not_print-ignoring-an-entire-page">Ignoring an entire page<a class="headerlink" href="#how-to-do_not_print-ignoring-an-entire-page" title="Permanent link">↵</a></h2>
+<p>In the plugin configuration in <code>mkdocs.yml</code> you can specify a list of page source paths (one per line) that should not be included in the print page (excluded from processing by this plugin). This can be useful for example to exclude large appendixes that you only want to display on the web version. The source path of a page is relative to your <code>docs/</code> folder. You can also use <a href="https://docs.python.org/3/library/glob.html">globs</a> instead of full source paths, and a path ending with <code>/</code> to exclude a folder. To exclude <code>docs/subfolder/page.md</code> specify in your <code>mkdocs.yml</code> a line under <code>exclude</code>: with <code>- subfolder/page.md</code>. </p>
+<p><em>Example</em>:</p>
+<div class="highlight" id="how-to-do_not_print-__highlight_4"><pre><span></span><code><span class="c1"># mkdocs.yml</span>
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">print-site</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">exclude</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subfolder/page.md</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">another_page.md</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">folder/*</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">another_folder/</span>
+</code></pre></div>
+<p>Excluded pages do not get a number, so the numbering of the other pages has no gaps.</p></section><section class="print-page" id="how-to-pdf_layout" heading-number="3.8"><h1 aria-level="2" id="how-to-pdf_layout-customize-the-pdf-layout">Customize the PDF layout<a class="headerlink" href="#how-to-pdf_layout-customize-the-pdf-layout" title="Permanent link">↵</a></h1>
+<p>The print page is a regular HTML page, so you control the printed layout with CSS. Add your own stylesheet with <a href="https://www.mkdocs.org/user-guide/configuration/#extra_css"><code>extra_css</code></a>. It loads after the plugin's CSS, so your rules take precedence.</p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="how-to-pdf_layout-__tabbed_1_1" name="how-to-pdf_layout-__tabbed_1" type="radio" /><label for="how-to-pdf_layout-__tabbed_1_1">mkdocs.yml</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_layout-__highlight_1"><pre><span></span><code><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">print-site</span>
+
+<span class="nt">extra_css</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">css/print.css</span>
+</code></pre></div>
+</div>
+<input id="how-to-pdf_layout-__tabbed_1_2" name="how-to-pdf_layout-__tabbed_1" type="radio" /><label for="how-to-pdf_layout-__tabbed_1_2">docs/css/print.css</label><div class="tabbed-content">
+<div class="highlight" id="how-to-pdf_layout-__highlight_2"><pre><span></span><code><span class="p">@</span><span class="k">page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="k">bottom-right</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">content</span><span class="o">:</span><span class="w"> </span><span class="nt">counter</span><span class="o">(</span><span class="nt">page</span><span class="o">)</span><span class="w"> </span><span class="s2">" / "</span><span class="w"> </span><span class="nt">counter</span><span class="o">(</span><span class="nt">pages</span><span class="o">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Untick <em>Headers and footers</em> in the print dialog of your browser. Otherwise the browser adds its own date, title and URL in the page margins.</p>
+</div>
+<h2 aria-level="3" id="how-to-pdf_layout-page-numbers">Page numbers<a class="headerlink" href="#how-to-pdf_layout-page-numbers" title="Permanent link">↵</a></h2>
+<p>The plugin puts <code>Page 1</code>, <code>Page 2</code>, etc. in the bottom right corner of each page. Override the <code>@bottom-right</code> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@page#page-margin_box_at-rules">page margin box</a> to change the format:</p>
+<div class="highlight" id="how-to-pdf_layout-__highlight_3"><pre><span></span><code><span class="p">@</span><span class="k">page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c">/* "3" */</span>
+<span class="w">    </span><span class="p">@</span><span class="k">bottom-right</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">content</span><span class="o">:</span><span class="w"> </span><span class="nt">counter</span><span class="o">(</span><span class="nt">page</span><span class="o">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight" id="how-to-pdf_layout-__highlight_4"><pre><span></span><code><span class="p">@</span><span class="k">page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c">/* "3 / 12" */</span>
+<span class="w">    </span><span class="p">@</span><span class="k">bottom-right</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">content</span><span class="o">:</span><span class="w"> </span><span class="nt">counter</span><span class="o">(</span><span class="nt">page</span><span class="o">)</span><span class="w"> </span><span class="s2">" / "</span><span class="w"> </span><span class="nt">counter</span><span class="o">(</span><span class="nt">pages</span><span class="o">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>To remove the page numbers, use <code>content: none</code>. To move them, set <code>content: none</code> on <code>@bottom-right</code> and use another margin box, such as <code>@bottom-center</code> or <code>@top-right</code>. Margin boxes can also show fixed text, for example a document title or a version number:</p>
+<div class="highlight" id="how-to-pdf_layout-__highlight_5"><pre><span></span><code><span class="p">@</span><span class="k">page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="k">top-left</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">content</span><span class="o">:</span><span class="w"> </span><span class="s2">"My project documentation v1.2"</span><span class="o">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 aria-level="4" id="how-to-pdf_layout-page-numbers-in-the-table-of-contents">Page numbers in the table of contents<a class="headerlink" href="#how-to-pdf_layout-page-numbers-in-the-table-of-contents" title="Permanent link">↵</a></h3>
+<p>Browsers cannot show page numbers in the table of contents of the print page. That needs the CSS function <code>target-counter()</code>, which Chrome, Firefox and Safari do not support. Instead, create the PDF with <a href="#how-to-export-pdf-pdf-bookmarks">bookmarks</a>, a clickable table of contents in the sidebar of the PDF viewer.</p>
+<p>If you need printed page numbers in the table of contents, use a tool that supports <code>target-counter()</code>, such as <a href="https://pagedjs.org/">Paged.js</a> or <a href="https://weasyprint.org/">WeasyPrint</a>, or a PDF plugin such as <a href="https://github.com/adrienbrignon/mkdocs-exporter">mkdocs-exporter</a>.</p>
+<h2 aria-level="3" id="how-to-pdf_layout-page-size-and-margins">Page size and margins<a class="headerlink" href="#how-to-pdf_layout-page-size-and-margins" title="Permanent link">↵</a></h2>
+<p>The default page size is A4 portrait. Change it with <code>size</code> and <code>margin</code>:</p>
+<div class="highlight" id="how-to-pdf_layout-__highlight_6"><pre><span></span><code><span class="p">@</span><span class="k">page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">size</span><span class="o">:</span><span class="w"> </span><span class="nt">letter</span><span class="w"> </span><span class="nt">landscape</span><span class="o">;</span>
+<span class="w">    </span><span class="nt">margin</span><span class="o">:</span><span class="w"> </span><span class="nt">20mm</span><span class="w"> </span><span class="nt">15mm</span><span class="o">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 aria-level="3" id="how-to-pdf_layout-page-breaks">Page breaks<a class="headerlink" href="#how-to-pdf_layout-page-breaks" title="Permanent link">↵</a></h2>
+<p>Each page of your site, and each section, starts on a new page in the PDF. To force a page break inside a page, use the <code>.print-site-plugin-page-break</code> class:</p>
+<div class="highlight" id="how-to-pdf_layout-__highlight_7"><pre><span></span><code>Content on the first page.
+
+&lt;div class="print-site-plugin-page-break"&gt;&lt;/div&gt;
+
+Content on the next page.
+</code></pre></div>
+<p>With the <a href="https://python-markdown.github.io/extensions/attr_list/">Attribute Lists</a> extension enabled, you can add a page break after an element:</p>
+<div class="highlight" id="how-to-pdf_layout-__highlight_8"><pre><span></span><code>This paragraph ends a page.
+{ .print-site-plugin-page-break }
+</code></pre></div>
+<p>To keep an element on one page, use <code>break-inside: avoid</code> in your CSS. The plugin already does this for paragraphs, code blocks, quotes, figures and content tabs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code>@page</code> rules apply when you print any page of your site, not only the print page.
+Chrome and Edge support page margin boxes. Firefox does not (see <a href="#how-to-export-pdf">avoid creating PDFs with Firefox</a>). See <a href="#how-to-export-pdf">export to PDF</a> for how to automate PDF creation with Chrome.</p>
+</div></section></section><section class="print-page" id="demo_content" heading-number="4"><h1 id="demo_content-demo-content">Demo Content<a class="headerlink" href="#demo_content-demo-content" title="Permanent link">↵</a></h1>
+<p>This content is here to demonstrate what it looks like while printing.</p>
+<p><img alt="👉" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f449.svg" title=":point_right:" /> Go ahead and visit the <a href="#print-site-page">print page</a> and check it out!</p>
+<h2 id="demo_content-links-to-other-pages">Links to other pages<a class="headerlink" href="#demo_content-links-to-other-pages" title="Permanent link">↵</a></h2>
+<p><code>mkdocs-print-site-plugin</code> will fix internal links when combining all the pages into one. Try navigating to other site pages using these internal links:</p>
+<ul>
+<li><a href="#index">Home</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#contributing">Contributing</a></li>
+</ul>
+<h2 id="demo_content-links-to-other-sections">Links to other sections<a class="headerlink" href="#demo_content-links-to-other-sections" title="Permanent link">↵</a></h2>
+<p>When combining all pages into one, <code>mkdocs-print-site-plugin</code> will also ensure anchor links keep working (also to anchor links on other pages). Try them out:</p>
+<ul>
+<li><a href="#demo_content-dummy-section">Dummy section</a> lower down this demo page</li>
+<li>The <a href="#contributing-manual-testing">Manual Testing</a> in the contributing guide</li>
+</ul>
+<h2 id="demo_content-charts">Charts<a class="headerlink" href="#demo_content-charts" title="Permanent link">↵</a></h2>
+<p>From the <a href="https://timvink.github.io/mkdocs-charts-plugin/">mkdocs-charts-plugin</a>:</p>
+<p><vegachart style='width: 100%'  class="vegalite">{
+  "description": "A simple bar chart with embedded data.",
+  "data": {
+    "values": [
+      {"a": "A", "b": 28}, {"a": "B", "b": 55}, {"a": "C", "b": 43},
+      {"a": "D", "b": 91}, {"a": "E", "b": 81}, {"a": "F", "b": 53},
+      {"a": "G", "b": 19}, {"a": "H", "b": 87}, {"a": "I", "b": 52}
+    ]
+  },
+  "mark": {"type": "bar", "tooltip": true},
+  "encoding": {
+    "x": {"field": "a", "type": "nominal", "axis": {"labelAngle": 0}},
+    "y": {"field": "b", "type": "quantitative"}
+  }
+}</vegachart></p>
+<h2 id="demo_content-magic-links">Magic links<a class="headerlink" href="#demo_content-magic-links" title="Permanent link">↵</a></h2>
+<p><strong>Magic links and emails:</strong> turned to links as recognized</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="http://www.google.com">http://www.google.com</a></td>
+<td><code>http://www.google.com</code></td>
+</tr>
+<tr>
+<td><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#106;&#111;&#104;&#110;&#100;&#111;&#101;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#106;&#111;&#104;&#110;&#100;&#111;&#101;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></td>
+<td><code>johndoe@gmail.com</code></td>
+</tr>
+<tr>
+<td><a href="http://www.google.com">www.google.com</a></td>
+<td><code>www.google.com</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo_content-markdown-extensions">Markdown extensions<a class="headerlink" href="#demo_content-markdown-extensions" title="Permanent link">↵</a></h2>
+<p>MkDocs has support for many markdown extensions (see <a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">mkdocs-material reference</a>). Below is a quick showcase so you can see how they print.</p>
+<div class="admonition note">
+<p class="admonition-title">Phasellus posuere in sem ut cursus</p>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+massa, nec semper lorem quam in massa.</p>
+</div>
+<div class="admonition note">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+massa, nec semper lorem quam in massa.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+massa, nec semper lorem quam in massa.</p>
+<div class="highlight" id="demo_content-__highlight_1"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</code></pre></div>
+<p>Nunc eu odio eleifend, blandit leo a, volutpat sapien. Phasellus posuere in
+sem ut cursus. Nullam sit amet tincidunt ipsum, sit amet elementum turpis.
+Etiam ipsum quam, mattis in purus vitae, lacinia fermentum enim.</p>
+</div>
+<details class="note">
+<summary>Note</summary>
+<p>This is a collapsible block, that is collapsed by default.</p>
+</details>
+<p><a class="md-button" href="#">Example of a button</a></p>
+<p><a class="md-button md-button--primary" href="#">Primary button</a></p>
+<p><a class="md-button md-button--primary" href="#">With icon <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg></span></a></p>
+<div class="highlight" id="demo_content-__highlight_2"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+</code></pre></div>
+<div class="highlight" id="demo_content-__highlight_3"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight" id="demo_content-__highlight_4"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+<span class="hll">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)):</span>
+</span><span class="hll">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span><span class="p">):</span>
+</span>            <span class="k">if</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">items</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</code></pre></div>
+<p>The <code class="highlight"><span class="nb">range</span><span class="p">()</span></code> function is used to generate a sequence of numbers.</p>
+<p><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-delete">Del</kbd></span></p>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="demo_content-__tabbed_1_1" name="demo_content-__tabbed_1" type="radio" /><label for="demo_content-__tabbed_1_1">C</label><div class="tabbed-content">
+<div class="highlight" id="demo_content-__highlight_5"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello world!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<input id="demo_content-__tabbed_1_2" name="demo_content-__tabbed_1" type="radio" /><label for="demo_content-__tabbed_1_2">C++</label><div class="tabbed-content">
+<div class="highlight" id="demo_content-__highlight_6"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello world!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<p>Another tabbed content</p>
+<div class="tabbed-set" data-tabs="2:2"><input checked="checked" id="demo_content-__tabbed_2_1" name="demo_content-__tabbed_2" type="radio" /><label for="demo_content-__tabbed_2_1">Unordered list</label><div class="tabbed-content">
+<ul>
+<li>Sed sagittis eleifend rutrum</li>
+<li>Donec vitae suscipit est</li>
+<li>Nulla tempor lobortis orci</li>
+</ul>
+</div>
+<input id="demo_content-__tabbed_2_2" name="demo_content-__tabbed_2" type="radio" /><label for="demo_content-__tabbed_2_2">Ordered list</label><div class="tabbed-content">
+<ol>
+<li>Sed sagittis eleifend rutrum</li>
+<li>Donec vitae suscipit est</li>
+<li>Nulla tempor lobortis orci</li>
+</ol>
+</div>
+</div>
+<p>Embedding content:</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set" data-tabs="3:2"><input checked="checked" id="demo_content-__tabbed_3_1" name="demo_content-__tabbed_3" type="radio" /><label for="demo_content-__tabbed_3_1">Unordered List</label><div class="tabbed-content">
+<p><em>Example</em>:</p>
+<div class="highlight" id="demo_content-__highlight_7"><pre><span></span><code><span class="k">*</span><span class="w"> </span>Sed sagittis eleifend rutrum
+<span class="k">*</span><span class="w"> </span>Donec vitae suscipit est
+<span class="k">*</span><span class="w"> </span>Nulla tempor lobortis orci
+</code></pre></div>
+<p><em>Result</em>:</p>
+<ul>
+<li>Sed sagittis eleifend rutrum</li>
+<li>Donec vitae suscipit est</li>
+<li>Nulla tempor lobortis orci</li>
+</ul>
+</div>
+<input id="demo_content-__tabbed_3_2" name="demo_content-__tabbed_3" type="radio" /><label for="demo_content-__tabbed_3_2">Ordered List</label><div class="tabbed-content">
+<p><em>Example</em>:</p>
+<div class="highlight" id="demo_content-__highlight_8"><pre><span></span><code><span class="k">1.</span> Sed sagittis eleifend rutrum
+<span class="k">2.</span> Donec vitae suscipit est
+<span class="k">3.</span> Nulla tempor lobortis orci
+</code></pre></div>
+<p><em>Result</em>:</p>
+<ol>
+<li>Sed sagittis eleifend rutrum</li>
+<li>Donec vitae suscipit est</li>
+<li>Nulla tempor lobortis orci</li>
+</ol>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></svg></span>     Fetch resource</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M.41 13.41 6 19l1.41-1.42L1.83 12m20.41-6.42L11.66 16.17 7.5 12l-1.43 1.41L11.66 19l12-12M18 7l-1.41-1.42-6.35 6.35 1.42 1.41z"/></svg></span> Update resource</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></span>     Delete resource</td>
+</tr>
+</tbody>
+</table>
+<p>Footnotes in a text: Lorem ipsum<sup id="demo_content-fnref:1"><a class="footnote-ref" href="#demo_content-fn:1">1</a></sup> dolor sit amet, consectetur adipiscing elit.<sup id="demo_content-fnref:2"><a class="footnote-ref" href="#demo_content-fn:2">2</a></sup></p>
+<ul>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 19.2c-2.5 0-4.71-1.28-6-3.2.03-2 4-3.1 6-3.1s5.97 1.1 6 3.1a7.23 7.23 0 0 1-6 3.2M12 5a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-3A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg></span> – <code>.icons/material/account-circle.svg</code></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M464 256a208 208 0 1 0-416 0 208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0m118.3 58.2c-4.2-13.7 7.1-26.2 21.4-26.2h232.6c14.3 0 25.6 12.5 21.4 26.2C375.7 373.1 320.8 416 256 416s-119.7-42.9-137.7-101.8M144 192a32 32 0 1 1 64 0 32 32 0 1 1-64 0m164 8c0 11-9 20-20 20s-20-9-20-20c0-33.1 26.9-60 60-60h16c33.1 0 60 26.9 60 60 0 11-9 20-20 20s-20-9-20-20-9-20-20-20h-16c-11 0-20 9-20 20"/></svg></span> – <code>.icons/fontawesome/regular/laugh-wink.svg</code></li>
+<li>:octicons-octoface-16: – <code>.icons/octicons/octoface-16.svg</code></li>
+<li><span class="twemoji medium"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M369.4 32c43.4 0 78.6 35.2 78.6 78.6v83.8c-1.9-.1-3.8-.2-5.7-.2h-.4c-10 0-22.3 2.4-31.1 6.8-10 4.6-18.7 11.5-26 20.6-11.8 14.6-18.9 34.3-20.6 56.4-.1.7-.1 1.3-.2 2s-.1 1.2-.1 1.9c-.1 1.2-.1 2.4-.1 3.6 0 1.9-.1 3.8 0 5.8 1.2 50.1 28.2 90.2 76.3 90.2 2.7 0 5.3-.1 7.9-.4v20.4c0 43.4-35.2 78.6-78.6 78.6L78.6 480C35.2 480 0 444.8 0 401.4V110.6C0 67.2 35.2 32 78.6 32zM82.3 138.9l.3.1c13.2 3 19.8 7.4 19.8 23.4v187.2c0 16-6.7 20.4-19.9 23.4l-.3.1v2.8H135v-2.8l-.3-.1c-13.2-3-19.9-7.4-19.9-23.4V173.3l86.1 202.5h4.9l88.6-208.2v186.6c-1.1 12.6-7.8 16.5-19.7 19.2l-.3.1v2.7h91.9v-2.7l-.3-.1c-11.9-2.7-18.7-6.6-19.9-19.2l-.1-191.8h.1c0-16 6.7-20.4 19.9-23.4l.3-.1v-2.7h-72.2l-67 157.4-67-157.4H82.3zM448 340.3c-25.1-7.4-43-35.1-41.2-67.8h41.1v67.8zm-6.4-135.6c2.3 0 4.4.3 6.4.9V263h-40.2c1.5-33.6 13.6-57.9 33.8-58.3"/></svg></span> – Medium</li>
+<li><span class="twemoji twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg></span> – Twitter</li>
+<li><span class="twemoji facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></span> – Facebook</li>
+</ul>
+<p><img alt="😄" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f604.svg" title=":smile:" /> </p>
+<h3 id="demo_content-images">Images<a class="headerlink" href="#demo_content-images" title="Permanent link">↵</a></h3>
+<p><code>mkdocs-print-site-plugin</code> supports enumerating figure captions (which can be added easily using the <a href="https://github.com/stuebersystems/mkdocs-img2fig-plugin">img2fig</a> plugin):</p>
+<figure>
+  <img src="https://dummyimage.com/600x400/eee/aaa" width="300" />
+  <figcaption>Image caption</figcaption>
+</figure>
+
+<figure>
+  <img src="https://dummyimage.com/600x400/eee/aaa" width="300" />
+  <figcaption>Another image caption</figcaption>
+</figure>
+
+<p><img alt="" src="https://play-lh.googleusercontent.com/JHDqEqU0QNC8vsa5_UsPAws5X1OvTVPcfDVLnV1WXhoYrEX81sE6fL7cmamStPrK_A=w1440-h620-rw" title="A cat playing" /></p>
+<p><img alt="" src="https://play-lh.googleusercontent.com/tKuOgQBwDTjhZg3DjCdZVTSVa9X9iMrtrM_1JDH6Ky_YyQeKw_bnFDy0tj1aZ39TDnI=w1440-h620-r" title="Another cat playing" /></p>
+<p><img alt="" src="https://play-lh.googleusercontent.com/4CPahw1_E0b61tZKq4QI1bw_dqR6bYy0aDiNWrn-MCoz9Wq5bNyhKywfVlK01nNKR-A=w1440-h620-r" title="More cats that play" /></p>
+<p><img alt="" src="https://play-lh.googleusercontent.com/5DeXBFITrh81XB68XxvJGvat5bwVj2ELVdSXNb6mGdvohZtnUoUl5kkPLPSrgtN9XHk=w1440-h620-r" title="The internet loves cats" /></p>
+<h3 id="demo_content-lists">Lists<a class="headerlink" href="#demo_content-lists" title="Permanent link">↵</a></h3>
+<ol>
+<li>
+<p>Vivamus id mi enim. Integer id turpis sapien. Ut condimentum lobortis
+  sagittis. Aliquam purus tellus, faucibus eget urna at, iaculis venenatis
+  nulla. Vivamus a pharetra leo.</p>
+<ol>
+<li>
+<p>Vivamus venenatis porttitor tortor sit amet rutrum. Pellentesque aliquet
+  quam enim, eu volutpat urna rutrum a. Nam vehicula nunc mauris, a
+  ultricies libero efficitur sed.</p>
+</li>
+<li>
+<p>Morbi eget dapibus felis. Vivamus venenatis porttitor tortor sit amet
+  rutrum. Pellentesque aliquet quam enim, eu volutpat urna rutrum a.</p>
+<ol>
+<li>Mauris dictum mi lacus</li>
+<li>Ut sit amet placerat ante</li>
+<li>Suspendisse ac eros arcu</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<dl>
+<dt><code>Lorem ipsum dolor sit amet</code></dt>
+<dd>Sed sagittis eleifend rutrum. Donec vitae suscipit est. Nullam tempus
+tellus non sem sollicitudin, quis rutrum leo facilisis.</dd>
+<dt><code>Cras arcu libero</code></dt>
+<dd>
+<p>Aliquam metus eros, pretium sed nulla venenatis, faucibus auctor ex. Proin
+ut eros sed sapien ullamcorper consequat. Nunc ligula ante.</p>
+<p>Duis mollis est eget nibh volutpat, fermentum aliquet dui mollis.
+Nam vulputate tincidunt fringilla.
+Nullam dignissim ultrices urna non auctor.</p>
+</dd>
+</dl>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" checked/> Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+<li class="task-list-item"><input type="checkbox"/> Vestibulum convallis sit amet nisi a tincidunt<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" checked/> In hac habitasse platea dictumst</li>
+<li class="task-list-item"><input type="checkbox" checked/> In scelerisque nibh non dolor mollis congue sed et metus</li>
+<li class="task-list-item"><input type="checkbox"/> Praesent sed risus massa</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Aenean pretium efficitur erat, donec pharetra, ligula non scelerisque</li>
+</ul>
+<div class="arithmatex">\[
+\operatorname{ker} f=\{g\in G:f(g)=e_{H}\}{\mbox{.}}
+\]</div>
+<p>The homomorphism <span class="arithmatex">\(f\)</span> is injective if and only if its kernel is only the 
+singleton set <span class="arithmatex">\(e_G\)</span>, because otherwise <span class="arithmatex">\(\exists a,b\in G\)</span> with <span class="arithmatex">\(a\neq b\)</span> such 
+that <span class="arithmatex">\(f(a)=f(b)\)</span>00.</p>
+<h2 id="demo_content-dummy-section">Dummy section<a class="headerlink" href="#demo_content-dummy-section" title="Permanent link">↵</a></h2>
+<p>This section has an incoming anchor link, at the top of this page</p>
+<h2 id="demo_content-some-lorem-ipsum">Some <a href="https://www.lipsum.com/">lorem ipsum</a><a class="headerlink" href="#demo_content-some-lorem-ipsum" title="Permanent link">↵</a></h2>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut eget mi lacinia arcu ultrices rutrum eget a lacus. Etiam erat mi, sodales at nisl vel, bibendum tempor nunc. Cras in ultrices augue. Cras aliquam in mauris et semper. In hac habitasse platea dictumst. Proin dignissim scelerisque risus, consectetur ornare justo ultrices eu. Quisque tempus, elit eu ullamcorper interdum, metus augue pulvinar lectus, nec dictum mi dolor non turpis. Sed condimentum vulputate pretium.</p>
+<p>Nulla at nisl tortor. Praesent vitae turpis sit amet sem condimentum fermentum eget nec dolor. Maecenas et imperdiet ante, at ultrices orci. Nunc ornare sodales enim. Sed tempor vitae mi et faucibus. Nunc aliquam est sit amet mauris tempus varius. Aenean blandit vel nibh nec sagittis. Sed vehicula nunc a nunc vehicula viverra. Proin risus justo, ullamcorper ac sem a, vulputate ornare justo. Sed facilisis pharetra elit, vitae dignissim nibh iaculis eu. Suspendisse potenti. Curabitur quis arcu ac est faucibus suscipit vel non lacus.</p>
+<p>Ut tincidunt sapien sed sem auctor, et pellentesque erat tristique. Nunc porttitor lacus diam, eu malesuada nibh venenatis in. Donec sit amet enim eget enim facilisis placerat nec eget tortor. Etiam imperdiet, felis ac posuere dignissim, nulla sapien auctor mauris, ac aliquam orci leo nec dui. Donec efficitur turpis quis enim efficitur, eu ornare nisi consectetur. Sed ac arcu at orci pretium lobortis luctus non augue. Duis posuere purus at semper fringilla. Pellentesque facilisis libero vestibulum elit varius iaculis. Donec dapibus pretium scelerisque.</p>
+<p>Suspendisse non orci vitae lorem placerat pretium vitae a ex. Nunc facilisis aliquam risus in vehicula. Fusce sodales bibendum lectus id ultricies. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In cursus blandit quam ac bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Ut commodo tellus vel interdum vulputate. Nulla in turpis tellus. Mauris at semper ex. Nulla varius leo eu libero placerat, quis euismod orci euismod. Phasellus pulvinar ut sapien nec elementum. Maecenas vel mi eros. Interdum et malesuada fames ac ante ipsum primis in faucibus. Phasellus volutpat massa vel purus interdum imperdiet. Curabitur congue turpis eget faucibus varius. Aenean eleifend placerat lorem vel vestibulum.</p>
+<p>Nullam in posuere urna. Sed cursus est porta maximus dignissim. Etiam id ante libero. Curabitur ac rhoncus turpis. Cras eu ipsum lacus. Aliquam ac rutrum elit. Donec pharetra in arcu feugiat interdum. Nam sed libero semper, sollicitudin urna vel, tincidunt nulla. Curabitur dapibus massa lectus, vulputate fermentum est finibus et. Ut efficitur velit nec justo varius tempor. Nullam aliquet commodo enim eget lobortis. Nullam sit amet nunc viverra, iaculis sem non, scelerisque mauris. Vivamus eu finibus lacus, dignissim luctus elit.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="demo_content-fn:1">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.&#160;<a class="footnote-backref" href="#demo_content-fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="demo_content-fn:2">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+massa, nec semper lorem quam in massa.&#160;<a class="footnote-backref" href="#demo_content-fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></section><section class="print-page" id="contributing" heading-number="5"><h1 id="contributing-contribution-guidelines">Contribution Guidelines<a class="headerlink" href="#contributing-contribution-guidelines" title="Permanent link">↵</a></h1>
+<p>Thanks for considering to contribute to this project! Some guidelines:</p>
+<ul>
+<li>Go through the issue list and if needed create a relevant issue to discuss the change design. On disagreements, maintainer(s) will have the final word.</li>
+<li>You can expect a response from a maintainer within 7 days. If you haven’t heard anything by then, feel free to ping the thread.</li>
+<li>This package tries to be as simple as possible for the user (hide any complexity from the user). Options are only added when there is clear value to the majority of users.</li>
+<li>When issues or pull requests are not going to be resolved or merged, they should be closed as soon as possible. This is kinder than deciding this after a long period. Our issue tracker should reflect work to be done.</li>
+</ul>
+<h2 id="contributing-unit-tests">Unit Tests<a class="headerlink" href="#contributing-unit-tests" title="Permanent link">↵</a></h2>
+<p>We use <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> to manage python:</p>
+<div class="highlight" id="contributing-__highlight_1"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--cov<span class="o">=</span>mkdocs_print_site_plugin<span class="w"> </span>--cov-report<span class="w"> </span>term-missing<span class="w"> </span>tests/
+</code></pre></div>
+<p>If it makes sense, writing tests for your PRs is always appreciated and will help get them merged.</p>
+<p>Lint with:</p>
+<div class="highlight" id="contributing-__highlight_2"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>src/<span class="w"> </span>tests/
+</code></pre></div>
+<h2 id="contributing-manual-testing">Manual testing<a class="headerlink" href="#contributing-manual-testing" title="Permanent link">↵</a></h2>
+<p>To quickly serve a website with your latest changes to the plugin use the sites in our tests suite. For example:</p>
+<div class="highlight" id="contributing-__highlight_3"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>-f<span class="w"> </span>tests/fixtures/projects/basic/mkdocs.yml
+</code></pre></div>
+<p>Tip: If you use google chrome, you can also view the print version of a page inside the browser <a href="https://www.smashingmagazine.com/2018/05/print-stylesheets-in-2018/">by setting the renderer</a>.</p>
+<h2 id="contributing-code-style">Code Style<a class="headerlink" href="#contributing-code-style" title="Permanent link">↵</a></h2>
+<p>Make sure your code <em>roughly</em> follows <a href="https://www.python.org/dev/peps/pep-0008/">PEP-8</a> and keeps things consistent with the rest of the code. I recommended using <a href="https://github.com/astral-sh/ruff">Ruff</a> to automatically format your code.</p>
+<p>We use google-style docstrings.</p>
+<h2 id="contributing-documentation">Documentation<a class="headerlink" href="#contributing-documentation" title="Permanent link">↵</a></h2>
+<p>Is in <code>docs/</code>. Preview it with <code>make serve</code>. Build the site and its PDF (<code>site/assets/site.pdf</code>, printed with headless Chrome) with:</p>
+<div class="highlight" id="contributing-__highlight_4"><pre><span></span><code>make<span class="w"> </span>docs
+</code></pre></div>
+<p>Set <code>CHROME=/path/to/chrome</code> if Chrome is not in its default location.</p>
+<p>The docs deploy automatically to GitHub Pages on every push to <code>master</code> (see <code>.github/workflows/docs.yml</code>).</p></section></div><style>.print-site-enumerate-headings [id="index"] h2:before { content: '1.' counter(counter-1-h2) ' ' }
+.print-site-enumerate-headings [id="index"] h2 { counter-reset: counter-1-h3 counter-1-h4 counter-1-h5 counter-1-h6; counter-increment: counter-1-h2 }
+.print-site-enumerate-headings [id="index"] h3:before { content: '1.' counter(counter-1-h2) '.' counter(counter-1-h3) ' ' }
+.print-site-enumerate-headings [id="index"] h3 { counter-reset: counter-1-h4 counter-1-h5 counter-1-h6; counter-increment: counter-1-h3 }
+.print-site-enumerate-headings [id="index"] h4:before { content: '1.' counter(counter-1-h2) '.' counter(counter-1-h3) '.' counter(counter-1-h4) ' ' }
+.print-site-enumerate-headings [id="index"] h4 { counter-reset: counter-1-h5 counter-1-h6; counter-increment: counter-1-h4 }
+.print-site-enumerate-headings [id="index"] h5:before { content: '1.' counter(counter-1-h2) '.' counter(counter-1-h3) '.' counter(counter-1-h4) '.' counter(counter-1-h5) ' ' }
+.print-site-enumerate-headings [id="index"] h5 { counter-reset: counter-1-h6; counter-increment: counter-1-h5 }
+.print-site-enumerate-headings [id="index"] h6:before { content: '1.' counter(counter-1-h2) '.' counter(counter-1-h3) '.' counter(counter-1-h4) '.' counter(counter-1-h5) '.' counter(counter-1-h6) ' ' }
+.print-site-enumerate-headings [id="index"] h6 { counter-increment: counter-1-h6 }
+.print-site-enumerate-headings [id="index"] > h1:before { content: '1 ' }
+.print-site-enumerate-headings [id="options"] h2:before { content: '2.' counter(counter-2-h2) ' ' }
+.print-site-enumerate-headings [id="options"] h2 { counter-reset: counter-2-h3 counter-2-h4 counter-2-h5 counter-2-h6; counter-increment: counter-2-h2 }
+.print-site-enumerate-headings [id="options"] h3:before { content: '2.' counter(counter-2-h2) '.' counter(counter-2-h3) ' ' }
+.print-site-enumerate-headings [id="options"] h3 { counter-reset: counter-2-h4 counter-2-h5 counter-2-h6; counter-increment: counter-2-h3 }
+.print-site-enumerate-headings [id="options"] h4:before { content: '2.' counter(counter-2-h2) '.' counter(counter-2-h3) '.' counter(counter-2-h4) ' ' }
+.print-site-enumerate-headings [id="options"] h4 { counter-reset: counter-2-h5 counter-2-h6; counter-increment: counter-2-h4 }
+.print-site-enumerate-headings [id="options"] h5:before { content: '2.' counter(counter-2-h2) '.' counter(counter-2-h3) '.' counter(counter-2-h4) '.' counter(counter-2-h5) ' ' }
+.print-site-enumerate-headings [id="options"] h5 { counter-reset: counter-2-h6; counter-increment: counter-2-h5 }
+.print-site-enumerate-headings [id="options"] h6:before { content: '2.' counter(counter-2-h2) '.' counter(counter-2-h3) '.' counter(counter-2-h4) '.' counter(counter-2-h5) '.' counter(counter-2-h6) ' ' }
+.print-site-enumerate-headings [id="options"] h6 { counter-increment: counter-2-h6 }
+.print-site-enumerate-headings [id="options"] > h1:before { content: '2 ' }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h2:before { content: '3.1.' counter(counter-3-1-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h2 { counter-reset: counter-3-1-h3 counter-3-1-h4 counter-3-1-h5; counter-increment: counter-3-1-h2 }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h3:before { content: '3.1.' counter(counter-3-1-h2) '.' counter(counter-3-1-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h3 { counter-reset: counter-3-1-h4 counter-3-1-h5; counter-increment: counter-3-1-h3 }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h4:before { content: '3.1.' counter(counter-3-1-h2) '.' counter(counter-3-1-h3) '.' counter(counter-3-1-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h4 { counter-reset: counter-3-1-h5; counter-increment: counter-3-1-h4 }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h5:before { content: '3.1.' counter(counter-3-1-h2) '.' counter(counter-3-1-h3) '.' counter(counter-3-1-h4) '.' counter(counter-3-1-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-export-pdf"] h5 { counter-increment: counter-3-1-h5 }
+.print-site-enumerate-headings [id="how-to-export-pdf"] > h1:before { content: '3.1 ' }
+.print-site-enumerate-headings [id="how-to-export-html"] h2:before { content: '3.2.' counter(counter-3-2-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-export-html"] h2 { counter-reset: counter-3-2-h3 counter-3-2-h4 counter-3-2-h5; counter-increment: counter-3-2-h2 }
+.print-site-enumerate-headings [id="how-to-export-html"] h3:before { content: '3.2.' counter(counter-3-2-h2) '.' counter(counter-3-2-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-export-html"] h3 { counter-reset: counter-3-2-h4 counter-3-2-h5; counter-increment: counter-3-2-h3 }
+.print-site-enumerate-headings [id="how-to-export-html"] h4:before { content: '3.2.' counter(counter-3-2-h2) '.' counter(counter-3-2-h3) '.' counter(counter-3-2-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-export-html"] h4 { counter-reset: counter-3-2-h5; counter-increment: counter-3-2-h4 }
+.print-site-enumerate-headings [id="how-to-export-html"] h5:before { content: '3.2.' counter(counter-3-2-h2) '.' counter(counter-3-2-h3) '.' counter(counter-3-2-h4) '.' counter(counter-3-2-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-export-html"] h5 { counter-increment: counter-3-2-h5 }
+.print-site-enumerate-headings [id="how-to-export-html"] > h1:before { content: '3.2 ' }
+.print-site-enumerate-headings [id="how-to-print_button"] h2:before { content: '3.3.' counter(counter-3-3-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-print_button"] h2 { counter-reset: counter-3-3-h3 counter-3-3-h4 counter-3-3-h5; counter-increment: counter-3-3-h2 }
+.print-site-enumerate-headings [id="how-to-print_button"] h3:before { content: '3.3.' counter(counter-3-3-h2) '.' counter(counter-3-3-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-print_button"] h3 { counter-reset: counter-3-3-h4 counter-3-3-h5; counter-increment: counter-3-3-h3 }
+.print-site-enumerate-headings [id="how-to-print_button"] h4:before { content: '3.3.' counter(counter-3-3-h2) '.' counter(counter-3-3-h3) '.' counter(counter-3-3-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-print_button"] h4 { counter-reset: counter-3-3-h5; counter-increment: counter-3-3-h4 }
+.print-site-enumerate-headings [id="how-to-print_button"] h5:before { content: '3.3.' counter(counter-3-3-h2) '.' counter(counter-3-3-h3) '.' counter(counter-3-3-h4) '.' counter(counter-3-3-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-print_button"] h5 { counter-increment: counter-3-3-h5 }
+.print-site-enumerate-headings [id="how-to-print_button"] > h1:before { content: '3.3 ' }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h2:before { content: '3.4.' counter(counter-3-4-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h2 { counter-reset: counter-3-4-h3 counter-3-4-h4 counter-3-4-h5; counter-increment: counter-3-4-h2 }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h3:before { content: '3.4.' counter(counter-3-4-h2) '.' counter(counter-3-4-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h3 { counter-reset: counter-3-4-h4 counter-3-4-h5; counter-increment: counter-3-4-h3 }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h4:before { content: '3.4.' counter(counter-3-4-h2) '.' counter(counter-3-4-h3) '.' counter(counter-3-4-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h4 { counter-reset: counter-3-4-h5; counter-increment: counter-3-4-h4 }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h5:before { content: '3.4.' counter(counter-3-4-h2) '.' counter(counter-3-4-h3) '.' counter(counter-3-4-h4) '.' counter(counter-3-4-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_button"] h5 { counter-increment: counter-3-4-h5 }
+.print-site-enumerate-headings [id="how-to-pdf_button"] > h1:before { content: '3.4 ' }
+.print-site-enumerate-headings [id="how-to-cover_page"] h2:before { content: '3.5.' counter(counter-3-5-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-cover_page"] h2 { counter-reset: counter-3-5-h3 counter-3-5-h4 counter-3-5-h5; counter-increment: counter-3-5-h2 }
+.print-site-enumerate-headings [id="how-to-cover_page"] h3:before { content: '3.5.' counter(counter-3-5-h2) '.' counter(counter-3-5-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-cover_page"] h3 { counter-reset: counter-3-5-h4 counter-3-5-h5; counter-increment: counter-3-5-h3 }
+.print-site-enumerate-headings [id="how-to-cover_page"] h4:before { content: '3.5.' counter(counter-3-5-h2) '.' counter(counter-3-5-h3) '.' counter(counter-3-5-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-cover_page"] h4 { counter-reset: counter-3-5-h5; counter-increment: counter-3-5-h4 }
+.print-site-enumerate-headings [id="how-to-cover_page"] h5:before { content: '3.5.' counter(counter-3-5-h2) '.' counter(counter-3-5-h3) '.' counter(counter-3-5-h4) '.' counter(counter-3-5-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-cover_page"] h5 { counter-increment: counter-3-5-h5 }
+.print-site-enumerate-headings [id="how-to-cover_page"] > h1:before { content: '3.5 ' }
+.print-site-enumerate-headings [id="how-to-banner"] h2:before { content: '3.6.' counter(counter-3-6-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-banner"] h2 { counter-reset: counter-3-6-h3 counter-3-6-h4 counter-3-6-h5; counter-increment: counter-3-6-h2 }
+.print-site-enumerate-headings [id="how-to-banner"] h3:before { content: '3.6.' counter(counter-3-6-h2) '.' counter(counter-3-6-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-banner"] h3 { counter-reset: counter-3-6-h4 counter-3-6-h5; counter-increment: counter-3-6-h3 }
+.print-site-enumerate-headings [id="how-to-banner"] h4:before { content: '3.6.' counter(counter-3-6-h2) '.' counter(counter-3-6-h3) '.' counter(counter-3-6-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-banner"] h4 { counter-reset: counter-3-6-h5; counter-increment: counter-3-6-h4 }
+.print-site-enumerate-headings [id="how-to-banner"] h5:before { content: '3.6.' counter(counter-3-6-h2) '.' counter(counter-3-6-h3) '.' counter(counter-3-6-h4) '.' counter(counter-3-6-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-banner"] h5 { counter-increment: counter-3-6-h5 }
+.print-site-enumerate-headings [id="how-to-banner"] > h1:before { content: '3.6 ' }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h2:before { content: '3.7.' counter(counter-3-7-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h2 { counter-reset: counter-3-7-h3 counter-3-7-h4 counter-3-7-h5; counter-increment: counter-3-7-h2 }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h3:before { content: '3.7.' counter(counter-3-7-h2) '.' counter(counter-3-7-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h3 { counter-reset: counter-3-7-h4 counter-3-7-h5; counter-increment: counter-3-7-h3 }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h4:before { content: '3.7.' counter(counter-3-7-h2) '.' counter(counter-3-7-h3) '.' counter(counter-3-7-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h4 { counter-reset: counter-3-7-h5; counter-increment: counter-3-7-h4 }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h5:before { content: '3.7.' counter(counter-3-7-h2) '.' counter(counter-3-7-h3) '.' counter(counter-3-7-h4) '.' counter(counter-3-7-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-do_not_print"] h5 { counter-increment: counter-3-7-h5 }
+.print-site-enumerate-headings [id="how-to-do_not_print"] > h1:before { content: '3.7 ' }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h2:before { content: '3.8.' counter(counter-3-8-h2) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h2 { counter-reset: counter-3-8-h3 counter-3-8-h4 counter-3-8-h5; counter-increment: counter-3-8-h2 }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h3:before { content: '3.8.' counter(counter-3-8-h2) '.' counter(counter-3-8-h3) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h3 { counter-reset: counter-3-8-h4 counter-3-8-h5; counter-increment: counter-3-8-h3 }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h4:before { content: '3.8.' counter(counter-3-8-h2) '.' counter(counter-3-8-h3) '.' counter(counter-3-8-h4) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h4 { counter-reset: counter-3-8-h5; counter-increment: counter-3-8-h4 }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h5:before { content: '3.8.' counter(counter-3-8-h2) '.' counter(counter-3-8-h3) '.' counter(counter-3-8-h4) '.' counter(counter-3-8-h5) ' ' }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] h5 { counter-increment: counter-3-8-h5 }
+.print-site-enumerate-headings [id="how-to-pdf_layout"] > h1:before { content: '3.8 ' }
+.print-site-enumerate-headings [id="section-3"] > h1:before { content: '3 ' }
+.print-site-enumerate-headings [id="demo_content"] h2:before { content: '4.' counter(counter-4-h2) ' ' }
+.print-site-enumerate-headings [id="demo_content"] h2 { counter-reset: counter-4-h3 counter-4-h4 counter-4-h5 counter-4-h6; counter-increment: counter-4-h2 }
+.print-site-enumerate-headings [id="demo_content"] h3:before { content: '4.' counter(counter-4-h2) '.' counter(counter-4-h3) ' ' }
+.print-site-enumerate-headings [id="demo_content"] h3 { counter-reset: counter-4-h4 counter-4-h5 counter-4-h6; counter-increment: counter-4-h3 }
+.print-site-enumerate-headings [id="demo_content"] h4:before { content: '4.' counter(counter-4-h2) '.' counter(counter-4-h3) '.' counter(counter-4-h4) ' ' }
+.print-site-enumerate-headings [id="demo_content"] h4 { counter-reset: counter-4-h5 counter-4-h6; counter-increment: counter-4-h4 }
+.print-site-enumerate-headings [id="demo_content"] h5:before { content: '4.' counter(counter-4-h2) '.' counter(counter-4-h3) '.' counter(counter-4-h4) '.' counter(counter-4-h5) ' ' }
+.print-site-enumerate-headings [id="demo_content"] h5 { counter-reset: counter-4-h6; counter-increment: counter-4-h5 }
+.print-site-enumerate-headings [id="demo_content"] h6:before { content: '4.' counter(counter-4-h2) '.' counter(counter-4-h3) '.' counter(counter-4-h4) '.' counter(counter-4-h5) '.' counter(counter-4-h6) ' ' }
+.print-site-enumerate-headings [id="demo_content"] h6 { counter-increment: counter-4-h6 }
+.print-site-enumerate-headings [id="demo_content"] > h1:before { content: '4 ' }
+.print-site-enumerate-headings [id="contributing"] h2:before { content: '5.' counter(counter-5-h2) ' ' }
+.print-site-enumerate-headings [id="contributing"] h2 { counter-reset: counter-5-h3 counter-5-h4 counter-5-h5 counter-5-h6; counter-increment: counter-5-h2 }
+.print-site-enumerate-headings [id="contributing"] h3:before { content: '5.' counter(counter-5-h2) '.' counter(counter-5-h3) ' ' }
+.print-site-enumerate-headings [id="contributing"] h3 { counter-reset: counter-5-h4 counter-5-h5 counter-5-h6; counter-increment: counter-5-h3 }
+.print-site-enumerate-headings [id="contributing"] h4:before { content: '5.' counter(counter-5-h2) '.' counter(counter-5-h3) '.' counter(counter-5-h4) ' ' }
+.print-site-enumerate-headings [id="contributing"] h4 { counter-reset: counter-5-h5 counter-5-h6; counter-increment: counter-5-h4 }
+.print-site-enumerate-headings [id="contributing"] h5:before { content: '5.' counter(counter-5-h2) '.' counter(counter-5-h3) '.' counter(counter-5-h4) '.' counter(counter-5-h5) ' ' }
+.print-site-enumerate-headings [id="contributing"] h5 { counter-reset: counter-5-h6; counter-increment: counter-5-h5 }
+.print-site-enumerate-headings [id="contributing"] h6:before { content: '5.' counter(counter-5-h2) '.' counter(counter-5-h3) '.' counter(counter-5-h4) '.' counter(counter-5-h5) '.' counter(counter-5-h6) ' ' }
+.print-site-enumerate-headings [id="contributing"] h6 { counter-increment: counter-5-h6 }
+.print-site-enumerate-headings [id="contributing"] > h1:before { content: '5 ' }</style><style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024 Maintained by <a href="https://github.com/timvink">Tim Vink</a>.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="js/timeago.min.js"></script>
+      
+        <script src="js/timeago_mkdocs_material.js"></script>
+      
+        <script src="js/mkdocs-charts-plugin.js"></script>
+      
+        <script src="javascripts/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+      
+    
+  
+        <script>
+        var mkdocs_chart_plugin = {'data_path': '', 'use_data_path': 'True', 'vega_theme': 'deprecated', 'vega_theme_light': 'default', 'vega_theme_dark': 'dark', 'vega_renderer': 'svg', 'vega_width': 'container', 'fallback_width': '800', 'integrations': {'mkdocs_material': {'themes_light': ['default'], 'themes_dark': ['slate']}}, 'path_to_homepage': '.'}
+        </script>
+        </body>
+</html>
