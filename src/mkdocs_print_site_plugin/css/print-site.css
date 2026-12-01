@@ -72,7 +72,7 @@ Print site table of contents styling
     margin-top: 0.4em;
 }
 #print-site-page #print-page-toc ul ul {
-    padding-left: 1.5em;
+    padding-inline-start: 1.5em;
 }
 #print-site-page #print-page-toc a {
     text-decoration: none;

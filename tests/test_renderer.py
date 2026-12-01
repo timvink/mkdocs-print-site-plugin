@@ -85,7 +85,7 @@ def test_toc_depth():
 
 
 def test_toc_html():
-    items = [page("a", "<h1>A</h1>", title="A & B"), section("S", [section("T", [page("b", "<h1>B</h1>")])])]
+    items = [page("a", "<h1>A</h1>", title="A &amp; B"), section("S", [section("T", [page("b", "<h1>B</h1>")])])]
     html, _ = render(items, toc_depth=2, toc_title="Contents")
     assert (
         '<h1 class="print-page-toc-title">Contents</h1>'

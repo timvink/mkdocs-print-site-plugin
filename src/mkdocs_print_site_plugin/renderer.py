@@ -1,4 +1,3 @@
-import html
 import logging
 import re
 
@@ -266,10 +265,11 @@ class Renderer:
 
     @staticmethod
     def _toc_list(anchor_links: list[AnchorLink]) -> str:
+        # Titles are inserted as is, like themes render page titles: a title from a heading is already HTML-escaped
         if not anchor_links:
             return ""
         items = "".join(
-            f'<li><a href="#{link.id}">{html.escape(link.title, quote=False)}</a>{Renderer._toc_list(link.children)}</li>'
+            f'<li><a href="#{link.id}">{link.title}</a>{Renderer._toc_list(link.children)}</li>'
             for link in anchor_links
         )
         return f"<ul>{items}</ul>"
