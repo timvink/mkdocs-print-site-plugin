@@ -419,12 +419,19 @@ def test_material_blog(tmp_path):
     assert broken_anchor_links(page) == []
 
 
-def test_material_group_plugin_does_not_trigger_order_warning(tmp_path):
-    """
-    mkdocs-material's group plugin adds the plugins it enables after all other plugins.
-    """
-    _, result = build(tmp_path, "basic/mkdocs_material_group.yml")
-    assert "last* plugin" not in result.output
+@pytest.mark.parametrize(
+    "mkdocs_yml, warns",
+    [
+        ("basic/mkdocs_print_site_not_last.yml", True),
+        # mkdocs-material's group plugin adds the plugins it enables after all other plugins
+        ("basic/mkdocs_material_group.yml", False),
+        ("basic/mkdocs_material_group_print_site.yml", False),
+    ],
+)
+def test_plugin_order_warning(tmp_path, mkdocs_yml, warns):
+    project, result = build(tmp_path, mkdocs_yml)
+    assert ("last* plugin" in result.output) == warns
+    assert 'id="index-homepage"' in read(project, "print_page/index.html")
 
 
 def test_material_reference(tmp_path):
