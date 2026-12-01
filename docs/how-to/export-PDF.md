@@ -2,9 +2,22 @@
 
 After enabling the `print-site` plugin in your `mkdocs.yml`, exporting to PDF is as simple as browsing to `/print_page` or `/print_page.html` (url depends on your mkdocs setting `use_directory_urls`). From your browser you can use *File > Print > Save as PDF*.
 
-If you want to automatically create PDFs of your mkdocs website, you can automate the process using a headless chrome plugin.
+If you want to automatically create PDFs of your mkdocs website, you can automate the process using headless chrome (see below).
 
-If you need more control over the PDF layout, I recommend the [mkdocs-with-pdf](https://github.com/orzih/mkdocs-with-pdf) plugin.
+To change page numbers, page size or page breaks, see [customize the PDF layout](pdf_layout.md). If you need even more control over the PDF layout, have a look at [mkdocs-exporter](https://github.com/adrienbrignon/mkdocs-exporter) or [mkdocs-to-pdf](https://github.com/domWalters/mkdocs-to-pdf).
+
+## PDF bookmarks
+
+A PDF can have bookmarks (also called an outline): a clickable table of contents that PDF viewers show in their sidebar. The print page sets the heading levels so the bookmarks follow your site navigation, with each page nested under its section.
+
+Whether the PDF gets bookmarks depends on the tool that creates it. With Chrome on the command line, add `--generate-pdf-document-outline`:
+
+```shell
+google-chrome --headless --no-pdf-header-footer --generate-pdf-document-outline \
+    --print-to-pdf=out.pdf http://localhost:8000/print_page.html
+```
+
+With puppeteer, use the `outline: true` option (see the script below).
 
 ??? warning "Avoid creating PDFs with Firefox"
     Firefox has some issues with print margins cutting off content, and anchors links not working properly.
@@ -65,6 +78,7 @@ node export_to_pdf.js http://localhost:8000/print_page.html out.pdf 'title'
             format: 'A4', // page format
             displayHeaderFooter: true, // display header and footer (in this example, required!)
             printBackground: true, // print background
+            outline: true, // add PDF bookmarks from the headings
             landscape: false, // use horizontal page layout
             headerTemplate: headerHtml, // indicate html template for header
             footerTemplate: footerHtml,

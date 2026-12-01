@@ -122,3 +122,11 @@ def test_inner_heading_styles():
 def test_tags():
     html, _ = render([page("a", "<h1>A</h1>", tags=["one", "two"])])
     assert "<nav class='md-tags'><span class='md-tag'>one</span><span class='md-tag'>two</span></nav><h1" in html
+
+
+def test_headings_nest_under_sections():
+    html, _ = render([page("a", "<h1>A</h1>"), section("S", [page("b", '<h1>B</h1><h2 id="x">X</h2>')])])
+    assert "<h1>A</h1>" in html
+    assert "<h1 aria-level=\"2\">B</h1><h2 aria-level=\"3\" id=\"b-x\">X</h2>" in html
+    # Section titles are not nested at the top level
+    assert "id='section-2' heading-number='2'><h1>S" in html

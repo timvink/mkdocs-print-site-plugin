@@ -10,10 +10,23 @@ from mkdocs_print_site_plugin.urls import fix_internal_links, get_page_key
 logger = logging.getLogger("mkdocs.plugins")
 
 FIRST_HEADING = re.compile(r"<h[1-6]", flags=re.IGNORECASE)
+HEADING_TAG = re.compile(r"<h([1-6])\b(?![^>]*\saria-level=)", flags=re.IGNORECASE)
 
 
 def get_section_id(section_number: str) -> str:
     return f"section-{section_number.replace('.', '-')}"
+
+
+def nest_headings(html: str, level: int) -> str:
+    """
+    Set 'aria-level' on headings to their depth in the print page, `level` levels deeper than their tag.
+
+    Every page in the print page starts with a h1, also pages inside sections. With 'aria-level'
+    a page's headings nest under its section, for screen readers and for the outline (bookmarks) of PDFs.
+    """
+    if level == 0:
+        return html
+    return HEADING_TAG.sub(lambda m: f'{m.group(0)} aria-level="{int(m.group(1)) + level}"', html)
 
 
 class Renderer:
@@ -129,14 +142,14 @@ class Renderer:
                 item_id = get_section_id(number)
                 items_html += (
                     f"<section class='print-page md-section' id='{item_id}' heading-number='{number}'>"
-                    f"<h1>{item.title}<a class='headerlink' href='#{item_id}' title='Permanent link'></a></h1>"
+                    f"{nest_headings('<h1>', level)}{item.title}<a class='headerlink' href='#{item_id}' title='Permanent link'></a></h1>"
                 )
                 children_html, children_links = self._render_items(children, heading_styles, level + 1, number + ".")
                 items_html += children_html + "</section>"
             else:
                 item_id = get_page_key(item.url)
                 items_html += fix_internal_links(
-                    self._page_html(item, item_id), item.url, print_page_url=self.print_page.url, heading_number=number
+                    nest_headings(self._page_html(item, item_id), level), item.url, print_page_url=self.print_page.url, heading_number=number
                 )
                 heading_styles.append(self._inner_heading_styles(item_id, number, level))
                 children_html, children_links = self._render_items(children, heading_styles, level + 1, number + ".")

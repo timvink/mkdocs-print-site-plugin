@@ -102,6 +102,11 @@ Print site table of contents styling
     /* display the table of contents in print version */
     #print-page-toc { display: block }
 
+    /* Force a page break, see docs/how-to/pdf_layout.md */
+    .print-site-plugin-page-break {
+        break-after: page;
+    }
+
     /* PDF page breaks on each MkDocs page, except the first one */
     #print-site-page section.print-page {
         page-break-before: always;

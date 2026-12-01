@@ -39,6 +39,7 @@ nav:
         - Add a cover page: how-to/cover_page.md
         - Add a banner: how-to/banner.md
         - Exclude content: how-to/do_not_print.md
+        - Customize the PDF layout: how-to/pdf_layout.md
     - Demo Content: demo_content.md
     - Contributing: contributing.md
 
