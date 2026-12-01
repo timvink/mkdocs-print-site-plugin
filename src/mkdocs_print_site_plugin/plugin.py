@@ -244,6 +244,12 @@ class PrintSitePlugin(BasePlugin):
         if not self.config.get("enabled"):
             return
 
+        # Plugins can still change page content after on_page_content: mkdocs-material's
+        # tags plugin fills in tag listings during on_env, so save the latest version.
+        # See https://github.com/timvink/mkdocs-print-site-plugin/issues/130
+        if page != self.print_page:
+            page.html = page.content
+
         # Save relative link to print page
         # This can be used to customize a theme and add a print button to each page
         page.url_to_print_page = self.print_file.url_relative_to(page.file)

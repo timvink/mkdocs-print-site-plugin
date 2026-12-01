@@ -280,7 +280,13 @@ def test_build_with_material_tags(tmp_path):
     """
     Test support with tags.
     """
-    check_build(tmp_path, "mkdocs_material_tags/mkdocs.yml", exit_code=0)
+    prj_path = check_build(tmp_path, "mkdocs_material_tags/mkdocs.yml", exit_code=0)
+
+    # The tags plugin fills in the tags index page after on_page_content
+    # See https://github.com/timvink/mkdocs-print-site-plugin/issues/130
+    print_page = (prj_path / "site" / "print_page" / "index.html").read_text()
+    assert print_page.count('class="md-tag"') >= 3, "Tags index listing is missing from the print page"
+    assert 'href="#."' not in print_page, "Tags index links to the homepage are broken"
 
 def test_basic_disable_plugin(tmp_path):
     """

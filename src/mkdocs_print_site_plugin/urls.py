@@ -73,15 +73,16 @@ def get_page_key(page_url):
         get_page_key('/') --> 'index'
         get_page_key('abc/') --> 'abc'
         get_page_key('abc.html') --> 'abc'
+        get_page_key('.') --> 'index'
 
     Args:
         page_url (str): The MkDocs url of the page
     """
     page_key = page_url.lower().strip().rstrip("/").replace(".html", "").replace("/", "-").lstrip("-")
-    if len(page_key) > 0:
-        return page_key
-    else:
+    # '.' is the site root, for example a '../' link from a page at 'abc/'
+    if page_key in ("", "."):
         return "index"
+    return page_key
 
 
 def fix_href_links(page_html, page_key, page_url, directory_urls=False):
