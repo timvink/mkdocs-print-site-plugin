@@ -9,30 +9,34 @@ plugins:
       print_page_title: 'Print Site'
       print_page_basename: 'print_page'
       add_print_site_banner: false
+      print_site_banner_template: ""
       # Table of contents
       add_table_of_contents: true
       toc_title: 'Table of Contents'
-      toc_depth: 6
+      toc_depth: 3
       # Content-related
       add_full_urls: false
       enumerate_headings: true
+      enumerate_headings_depth: 6
       enumerate_figures: true
-      add_cover_page: true
+      add_cover_page: false
       cover_page_template: ""
       path_to_pdf: ""
       include_css: true
       enabled: true
-      exclude:
+      exclude: []
 ```
+
+These are the default values.
 
 `add_to_navigation`
 :   Default is `false`. Adds a link 'Print Site' to your site navigation. You can also set to `false` and explicitly include the link in your navigation (`/print_page` or `/print_page.html`).
 
 `print_page_title`
-:   Default is `'Print Site'`. When `add_to_navigation` is set to `true` this setting controls the name of the print page in the navigation of the site. This setting is ignored when `add_to_navigation` is set to `false`.
+:   Default is `'Print Site'`. The title of the print page, also used for its entry in the site navigation when `add_to_navigation` is `true`. With [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n), you can translate it with `nav_translations`.
 
 `print_page_basename`
-:   Default is `'print_page'`. Can be used to cutomized the path to the print page in the URL.
+:   Default is `'print_page'`. Can be used to customize the path to the print page in the URL.
 
 `add_table_of_contents`
 :   Default is `true`. Adds a table of contents section at the beginning of the print page (in print version, the HTML version has a different sidebar ToC).
@@ -45,7 +49,7 @@ plugins:
 :   Default is `'Table of Contents'`. When `add_table_of_contents` is set to `true` this setting controls the name of the table of contents of the print version of the print page. This setting is ignored when `add_table_of_contents` is set to `false`.
 
 `toc_depth`
-:   Default is `3`. When `add_table_of_contents` is set to `true` this setting controls the depth of the table of contents in the print version of the print page. This setting is ignored when `add_table_of_contents` is set to `false`.
+:   Default is `3`, maximum `6`. When `add_table_of_contents` is set to `true` this setting controls how many levels of your `nav` are shown in the table of contents. With the default, a page in a subsection of a section (number "1.2.3") is shown, but pages nested deeper are not. This setting is ignored when `add_table_of_contents` is set to `false`.
 
 `add_full_urls`
 :   Default is `false`. When printing a page, you cannot see the target of a link. This option adds the target url in parenthesis behind a link.
@@ -58,7 +62,7 @@ plugins:
     Example "1.2 A chapter subsection".
 
 `enumerate_headings_depth`
-:   Default `6`. If `enumerate_headings`, the depth until which headings and sections are enumerated.
+:   Default `6`, maximum `6`. If `enumerate_headings`, the depth until which headings and sections are enumerated. The numbering continues from the `nav` into the headings inside a page: with a value of `3`, the first `h2` in page "1.2" is numbered "1.2.1", but the `h3` below it is not numbered.
 
 `enumerate_figures`
 :   Default `true`. This will add numbering to all figure captions (for example "Figure 1: <caption>"). Works especially well with [mkdocs-img2fig-plugin](https://github.com/stuebersystems/mkdocs-img2fig-plugin).

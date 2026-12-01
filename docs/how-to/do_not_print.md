@@ -1,6 +1,6 @@
 # Exclude content from print
 
-You might want to exclude certain parts of you website from the print site page. This can be useful when you don't want to include certain page, large images, tables, certain [admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions) or appendixes to your site exports.
+You might want to exclude certain parts of your website from the print site page. This can be useful when you don't want to include certain pages, large images, tables, certain [admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions) or appendixes to your site exports.
 
 ## Ignoring elements in a page
 
@@ -36,7 +36,7 @@ _Example_:
     <span class="print-site-plugin-ignore">hello</span>
     ```
 
-As another example, this paragraph will not be printed. Go have a look at the [print site page](/print_page.html) and you'll find it missing.
+As another example, this paragraph will not be printed. Go have a look at the [print site page](https://timvink.github.io/mkdocs-print-site-plugin/print_page.html) and you'll find it missing.
 {: .print-site-plugin-ignore }
 
 ## Ignoring admonitions
@@ -48,19 +48,19 @@ _Example_:
 ```markdown
 !!! info print-site-plugin-ignore
 
-    As an example, this admonition will not be printed. Go have a look at the [print site page](/print_page.html) and you'll find it missing.
+    As an example, this admonition will not be printed. Go have a look at the [print site page](https://timvink.github.io/mkdocs-print-site-plugin/print_page.html) and you'll find it missing.
 ```
 
 Which renders as:
 
 !!! info print-site-plugin-ignore
 
-    As an example, this admonition will not be printed. Go have a look at the [print site page](/print_page.html) and you'll find it missing.
+    As an example, this admonition will not be printed. Go have a look at the [print site page](https://timvink.github.io/mkdocs-print-site-plugin/print_page.html) and you'll find it missing.
 
 
 ## Ignoring an entire page
 
-In the plugin configuration in `mkdocs.yml` you can specify a list of page source paths (one per line) that should not be included in the print page (excluded from processing by this plugin). This can be useful for example to exlude large appendixes that you only want to display on the web version. The source path of a page is relative to your `docs/` folder. You can also use [globs](https://docs.python.org/3/library/glob.html) instead of full source paths. To exclude `docs/subfolder/page.md` specify in your `mkdocs.yml` a line under `exclude`: with `- subfolder/page.md`. 
+In the plugin configuration in `mkdocs.yml` you can specify a list of page source paths (one per line) that should not be included in the print page (excluded from processing by this plugin). This can be useful for example to exclude large appendixes that you only want to display on the web version. The source path of a page is relative to your `docs/` folder. You can also use [globs](https://docs.python.org/3/library/glob.html) instead of full source paths, and a path ending with `/` to exclude a folder. To exclude `docs/subfolder/page.md` specify in your `mkdocs.yml` a line under `exclude`: with `- subfolder/page.md`. 
 
 _Example_:
 
@@ -73,4 +73,7 @@ plugins:
         - subfolder/page.md
         - another_page.md
         - folder/*
+        - another_folder/
 ```
+
+Excluded pages do not get a number, so the numbering of the other pages has no gaps.

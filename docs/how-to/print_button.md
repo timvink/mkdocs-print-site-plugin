@@ -16,8 +16,8 @@ _Example_:
 
     ```yaml
     theme:
-    name: material
-    custom_dir: docs/overrides
+        name: material
+        custom_dir: docs/overrides
 
     plugins:
         - print-site

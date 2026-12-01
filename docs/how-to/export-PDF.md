@@ -7,7 +7,7 @@ If you want to automatically create PDFs of your mkdocs website, you can automat
 If you need more control over the PDF layout, I recommend the [mkdocs-with-pdf](https://github.com/orzih/mkdocs-with-pdf) plugin.
 
 ??? warning "Avoid creating PDFs with Firefox"
-    Firefox has some issues with print margins cutting of content, and anchors links not working properly.
+    Firefox has some issues with print margins cutting off content, and anchors links not working properly.
     For more details see [mkdocs-print-site-plugin#56](https://github.com/timvink/mkdocs-print-site-plugin/issues/56)
 
 ## Automated export using nodejs and chrome
