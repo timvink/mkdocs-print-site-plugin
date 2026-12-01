@@ -41,7 +41,9 @@ We use google-style docstrings.
 
 ## Documentation
 
-Is in `docs/`. To [deploy the docs](https://www.mkdocs.org/user-guide/deploying-your-docs/), run:
+Is in `docs/`. To preview the docs locally, run `make serve`.
+
+To [deploy the docs](https://www.mkdocs.org/user-guide/deploying-your-docs/), run:
 
 ```bash
 uv run mkdocs gh-deploy

@@ -89,4 +89,4 @@ To keep an element on one page, use `break-inside: avoid` in your CSS. The plugi
 
 !!! note
     The `@page` rules apply when you print any page of your site, not only the print page.
-    Browser support for page margin boxes varies. Chrome supports them; see [export to PDF](export-PDF.md) for how to automate PDF creation with Chrome.
+    Chrome and Edge support page margin boxes. Firefox does not (see [avoid creating PDFs with Firefox](export-PDF.md)). See [export to PDF](export-PDF.md) for how to automate PDF creation with Chrome.
