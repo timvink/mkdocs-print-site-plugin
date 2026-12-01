@@ -49,6 +49,33 @@ def add_print_site_js_calls(html: str, js_calls: list[str]) -> str:
     return html.replace("</head>", script + "</head>", 1)
 
 
+def get_blog_structure(config) -> tuple[dict[int, list], set[int]]:
+    """
+    Return the posts of each mkdocs-material blog, and the blog views to leave out of the print page.
+
+    The blog renders its list of posts in a template, so the blog page itself only has its own content.
+    Its posts are not in the navigation. The archive, category and pagination views only list posts.
+
+    Pages are keyed by `id()`, because MkDocs pages are not hashable.
+    """
+    page_children: dict[int, list] = {}
+    skipped_pages: set[int] = set()
+    for name, plugin in config["plugins"].items():
+        blog = getattr(plugin, "blog", None)
+        if name.split(" #")[0] not in ("blog", "material/blog") or blog is None:
+            continue
+        page_children[id(blog)] = list(blog.posts)
+        views = [blog]
+        while views:
+            view = views.pop()
+            skipped_pages.update(id(page) for page in view.pages)
+            if view is not blog:
+                skipped_pages.add(id(view))
+            views.extend(view.views)
+        skipped_pages.discard(id(blog))
+    return page_children, skipped_pages
+
+
 class PrintSitePlugin(BasePlugin):
     """
     MkDocs Plugin class for combining all site pages into a single page.
@@ -124,8 +151,19 @@ class PrintSitePlugin(BasePlugin):
 
     def _warn_about_config(self, config) -> None:
         # Other plugins can alter the navigation and pages, so 'print-site' should be the last plugin.
-        # Hooks are added to the end of the plugins.
-        plugin_names = [name.split(" #")[0] for name in config["plugins"]]
+        # Hooks are added to the end of the plugins. mkdocs-material's group plugin adds the plugins
+        # it enables after all others, and its projects plugin adds itself to each sub-project.
+        grouped = [
+            id(grouped_plugin)
+            for name, plugin in config["plugins"].items()
+            if name.split(" #")[0] in ("group", "material/group")
+            for grouped_plugin in getattr(plugin, "plugins", {}).values()
+        ]
+        plugin_names = [
+            name.split(" #")[0]
+            for name, plugin in config["plugins"].items()
+            if id(plugin) not in grouped and name.split(" #")[0] != "material/projects"
+        ]
         hooks = config.get("hooks")
         hook_count = len(hooks) if isinstance(hooks, dict) else 0
         if plugin_names.index("print-site") != len(plugin_names) - 1 - hook_count:
@@ -231,6 +269,13 @@ class PrintSitePlugin(BasePlugin):
 
     on_nav = CombinedEvent(_on_nav_default, _on_nav_after_i18n)
 
+    # Run after other plugins (like mkdocs-material's blog and projects plugins) add filters to the environment
+    @event_priority(-100)
+    def on_env(self, env, config, files, **kwargs):
+        # The print page is rendered with the same template environment as the other pages
+        self.env = env
+        return env
+
     def on_page_content(self, html, page, config, files, **kwargs):
         if not self.config.get("enabled"):
             return html
@@ -265,13 +310,16 @@ class PrintSitePlugin(BasePlugin):
 
         self._copy_assets(config)
 
-        self.print_page.content, self.print_page.toc = self.renderer.write_combined(self.nav.items)
+        page_children, skipped_pages = get_blog_structure(config)
+        self.print_page.content, self.print_page.toc = self.renderer.write_combined(
+            self.nav.items, page_children=page_children, skipped_pages=skipped_pages
+        )
 
         # Build the template context the same way MkDocs does for a regular page
         # See https://github.com/timvink/mkdocs-print-site-plugin/issues/73
         context = get_context(self.nav, self.files, config, self.print_page)
         context = config.plugins.on_template_context(context, template_name="main.html", config=config)
-        template = config["theme"].get_env().get_template("main.html")
+        template = self.env.get_template("main.html")
         with self._print_page_alternates(config):
             html = template.render(context)
 

@@ -1,6 +1,7 @@
 import pytest
 
 from mkdocs_print_site_plugin.urls import (
+    add_code_block_ids,
     fix_href_links,
     fix_image_src,
     fix_tabbed_content,
@@ -94,8 +95,6 @@ def test_update_anchor_ids_noupdate():
         '<li><a class = "bla" href="z/">page z</a></li>',
         "<td>Wraps the hero teaser (if available)</td>\n</tr>\n<tr>\n<td><code>htmltitle</code></td>\n<td>Wraps the <code><title></code> tag</td>\n</tr>\n<tr>\n<td><code>libs</code></td>\n<td>Wraps",  # noqa
         '<h1>no "id" here</h1>',
-        '<input id="hello">blabla</input>',
-        '<input class="something" id="hello">blabla</input>',
     ]
 
     for html in htmls:
@@ -103,7 +102,7 @@ def test_update_anchor_ids_noupdate():
 
 
 @pytest.mark.parametrize(
-    "html_element", ["h1", "h2", "h3", "h4", "h5", "h6", "li", "sup"]
+    "html_element", ["h1", "h2", "h6", "li", "sup", "a", "span", "input", "div"]
 )
 def test_update_anchor_ids(html_element):
     """
@@ -179,14 +178,14 @@ def test_update_anchor_ids_only_changes_the_id_attribute():
 
 
 def test_update_anchor_ids_does_not_cross_tags():
-    html = '<h2 class="a">T</h2><div id="d">'
-    assert update_anchor_ids(html, "k") == html
+    assert update_anchor_ids('<h2 class="a">T</h2><div id="d">', "k") == '<h2 class="a">T</h2><div id="k-d">'
 
 
 def test_fix_tabbed_content():
+    # The id of the <input> is prefixed by update_anchor_ids, like all ids
     html = '<input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><label for="__tabbed_1_1">C</label>'
     assert fix_tabbed_content(html, "k") == (
-        '<input checked="checked" id="k-__tabbed_1_1" name="k-__tabbed_1" type="radio">'
+        '<input checked="checked" id="__tabbed_1_1" name="k-__tabbed_1" type="radio">'
         '<label for="k-__tabbed_1_1">C</label>'
     )
     # Attributes of other tags are left alone
@@ -205,3 +204,11 @@ def test_is_external_relative_paths_starting_with_scheme_like_words():
 
 def test_fix_href_links_keeps_empty_anchor():
     assert fix_href_links('<a href="#">top</a>', "p", "/") == '<a href="#">top</a>'
+
+
+def test_add_code_block_ids():
+    html = '<div class="language-python highlight"><pre></pre></div><div class="highlight"><pre></pre></div>'
+    assert add_code_block_ids(html, "p") == (
+        '<div class="language-python highlight" id="p-__highlight_1"><pre></pre></div>'
+        '<div class="highlight" id="p-__highlight_2"><pre></pre></div>'
+    )

@@ -43,6 +43,10 @@ page breaks might be off. Feel free to
 [open an issue](https://github.com/timvink/mkdocs-print-site-plugin/issues) to request support
 for your theme, or write your own stylesheet using the [`include_css`](options.md) option.
 
+## mkdocs-material plugins
+
+The print page works with the built-in [mkdocs-material plugins](https://squidfunk.github.io/mkdocs-material/plugins/), except the [social](https://squidfunk.github.io/mkdocs-material/plugins/social/) plugin, which does not add social cards to the print page. With the [blog](https://squidfunk.github.io/mkdocs-material/plugins/blog/) plugin, the posts follow the blog page, newest first, like on the blog. The archive and category pages are left out, because they only list posts.
+
 ## Usage
 
 - Navigate to `/print_page/` or `print_page.html`

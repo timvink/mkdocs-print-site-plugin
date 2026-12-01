@@ -35,10 +35,17 @@ class Renderer:
         self.banner_template_path = banner_template_path
         self.print_page = print_page
 
-    def write_combined(self, nav_items: list) -> tuple[str, TableOfContents]:
+    def write_combined(
+        self, nav_items: list, page_children: dict[int, list] | None = None, skipped_pages: set[int] | None = None
+    ) -> tuple[str, TableOfContents]:
         """
         Combine the HTML of all pages in the navigation into one, and build its table of contents.
+
+        `page_children` adds pages after a page that are not in the navigation (keyed by `id()` of the page),
+        and `skipped_pages` leaves pages out (by `id()`). See `get_blog_structure`.
         """
+        self.page_children = page_children or {}
+        self.skipped_pages = skipped_pages or set()
         enabled_classes = []
         if self.plugin_config.get("add_full_urls"):
             enabled_classes.append("print-site-add-full-url")
@@ -83,7 +90,7 @@ class Renderer:
                 if children:
                     printable.append((item, children))
                 continue
-            if not item.is_page or item is self.print_page:
+            if not item.is_page or item is self.print_page or id(item) in self.skipped_pages:
                 continue
 
             src_path = item.file.src_path.replace("\\", "/")
@@ -99,7 +106,7 @@ class Renderer:
             elif item.html == "":
                 logger.warning(f"[mkdocs-print-site] {src_path} is empty and will be ignored")
             else:
-                printable.append((item, []))
+                printable.append((item, self._printable(self.page_children.get(id(item), []))))
         return printable
 
     def _render_items(
@@ -131,8 +138,9 @@ class Renderer:
                 items_html += fix_internal_links(
                     self._page_html(item, item_id), item.url, print_page_url=self.print_page.url, heading_number=number
                 )
-                children_links = []
                 heading_styles.append(self._inner_heading_styles(item_id, number, level))
+                children_html, children_links = self._render_items(children, heading_styles, level + 1, number + ".")
+                items_html += children_html
 
             if enumerate_item:
                 heading_styles.append(f".print-site-enumerate-headings #{item_id} > h1:before {{ content: '{number} ' }}")

@@ -1,0 +1,10 @@
+site_name: Test blog
+theme:
+  name: material
+plugins:
+  - blog
+  - print-site
+nav:
+  - Home: index.md
+  - Blog:
+    - blog/index.md
