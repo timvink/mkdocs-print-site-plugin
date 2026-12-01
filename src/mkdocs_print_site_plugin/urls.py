@@ -5,8 +5,8 @@ Within the HTML of a page with page key 'pagename':
     id="anchor"       --> id="pagename-anchor"
     href="#anchor"    --> href="#pagename-anchor"
     href="a/"         --> href="#a"
-    href="a/#anchor"  --> href="#a-anchor"
-    src="img.png"     --> src relative to the print page
+    href="a/#anchor"  --> href="#a-anchor", or relative to the print page if page 'a' is not on it
+    src="img.png"     --> src relative to the print page, also for srcset and of video and audio
 
 MkDocs page URLs have no leading slash, for example 'a/' or 'a.html' (see 'use_directory_urls').
 """
@@ -29,7 +29,11 @@ ELEMENT_ID = re.compile(r"(<[a-z][a-z0-9-]*\b[^>]*?\sid=\")([^\"]*)(\")", flags=
 INPUT_NAME = re.compile(r"(<input\b[^>]*?\sname=\")([^\"]*)(\")", flags=re.IGNORECASE)
 CODE_BLOCK_WITHOUT_ID = re.compile(r"<div class=\"([^\"]*\bhighlight\b[^\"]*)\">", flags=re.IGNORECASE)
 LABEL_FOR = re.compile(r"(<label\b[^>]*?\sfor=\")([^\"]*)(\")", flags=re.IGNORECASE)
-IMG_SRC = re.compile(r"(<img\b[^>]*?\ssrc=\")([^\">]+)(\")", flags=re.IGNORECASE)
+MEDIA_TAG = re.compile(r"<(?:img|video|audio|source)\b[^>]*>", flags=re.IGNORECASE)
+MEDIA_URL_ATTRIBUTE = re.compile(r"(\s(src|srcset|poster)=\")([^\"]*)(\")", flags=re.IGNORECASE)
+# A candidate URL in a srcset: it does not start or end with a comma, which separate the candidates.
+# See https://html.spec.whatwg.org/multipage/images.html#srcset-attributes
+SRCSET_URL = re.compile(r"(^|,)(\s*)([^\s,](?:\S*[^\s,])?)")
 
 
 def is_external(url: str) -> bool:
@@ -207,18 +211,25 @@ def fix_tabbed_content(page_html: str, page_key: str) -> str:
 
 def fix_image_src(page_html: str, page_url: str, print_page_url: str) -> str:
     """
-    Update img src path for images displayed in print page.
+    Update the src, srcset and poster URLs of images, video and audio to be relative to the print page.
 
     This is because flattening all pages into 1 print page will break any relative links.
     """
 
-    def replace(m: re.Match) -> str:
-        img_src = m.group(2)
-        if not is_external(img_src):
-            img_src = get_url_from_print_page(get_url_from_root(img_src, page_url), print_page_url)
-        return f"{m.group(1)}{img_src}{m.group(3)}"
+    def fix_url(url: str) -> str:
+        if not url or is_external(url):
+            return url
+        return get_url_from_print_page(get_url_from_root(url, page_url), print_page_url)
 
-    return IMG_SRC.sub(replace, page_html)
+    def fix_attribute(m: re.Match) -> str:
+        value = m.group(3)
+        if m.group(2).lower() == "srcset":
+            value = SRCSET_URL.sub(lambda c: f"{c.group(1)}{c.group(2)}{fix_url(c.group(3))}", value)
+        else:
+            value = fix_url(value)
+        return f"{m.group(1)}{value}{m.group(4)}"
+
+    return MEDIA_TAG.sub(lambda m: MEDIA_URL_ATTRIBUTE.sub(fix_attribute, m.group()), page_html)
 
 
 def fix_internal_links(

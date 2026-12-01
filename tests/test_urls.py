@@ -163,6 +163,23 @@ def test_fix_image_src():
     assert fix_image_src('<img src="../img.png">', "fr/a.html", "fr/print_page.html") == '<img src="../img.png">'
 
 
+def test_fix_image_src_of_video_audio_and_srcset():
+    html = (
+        '<video poster="p.png" src="v.mp4" controls><source src="v.webm" type="video/webm"></video>'
+        '<audio src="a.mp3"></audio>'
+        '<picture><source srcset="s.png 1x,s2.png 2x"><img src="i.png" srcset="i.png, i2.png 2x, data:image/png;base64,AA 3x"></picture>'
+        '<a src="x.png">'
+    )
+    assert fix_image_src(html, "sub/page/", "print_page/") == (
+        '<video poster="../sub/page/p.png" src="../sub/page/v.mp4" controls>'
+        '<source src="../sub/page/v.webm" type="video/webm"></video>'
+        '<audio src="../sub/page/a.mp3"></audio>'
+        '<picture><source srcset="../sub/page/s.png 1x,../sub/page/s2.png 2x">'
+        '<img src="../sub/page/i.png" srcset="../sub/page/i.png, ../sub/page/i2.png 2x, data:image/png;base64,AA 3x"></picture>'
+        '<a src="x.png">'
+    )
+
+
 def test_fix_href_links_does_not_rewrite_already_fixed_links():
     # 'a/' becomes '#a', which must not then be treated as the in-page anchor '#a'
     html = '<a href="a/">x</a><a href="#a">y</a>'
