@@ -55,3 +55,7 @@ The print page combines the Markdown pages in your navigation, in navigation ord
 HTML files in the navigation are left out, because they bring their own layout, styles and scripts.
 This includes API docs generated as an HTML site, such as by [mkdocs-typedoc](https://github.com/JakubAndrysek/mkdocs-typedoc).
 To get those into the print page, generate Markdown instead (for TypeDoc, use [typedoc-plugin-markdown](https://typedoc-plugin-markdown.org/)) and write it to your `docs/` folder.
+
+## Multiple languages
+
+With [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n), every language gets its own print page: `/print_page/` for the default language and `/<language>/print_page/` for the others, such as `/fr/print_page/`. With the mkdocs-material theme, the language selector on a print page links to the print pages of the other languages.

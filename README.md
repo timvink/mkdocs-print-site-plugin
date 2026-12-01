@@ -20,6 +20,7 @@
 - Option to add a cover page
 - Lightweight, `mkdocs` is the only dependency
 - Support for the [autorefs plugin](https://github.com/mkdocstrings/autorefs)
+- Support for multiple languages with [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n)
 
 ## Setup
 

@@ -1,0 +1,17 @@
+site_name: Test
+site_url: https://example.com/docs/
+
+theme:
+    name: material
+
+plugins:
+    - i18n:
+        docs_structure: suffix
+        languages:
+          - locale: en
+            default: true
+            name: English
+          - locale: fr
+            name: Français
+            site_url: https://example.fr/docs/
+    - print-site

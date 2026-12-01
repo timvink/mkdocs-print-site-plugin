@@ -6,14 +6,20 @@ import sys
 
 from mkdocs.commands.build import get_context
 from mkdocs.config import config_options
-from mkdocs.plugins import BasePlugin, event_priority
+from mkdocs.plugins import BasePlugin, CombinedEvent, event_priority
 from mkdocs.structure.files import File
 from mkdocs.structure.pages import Page
 from mkdocs.utils import copy_file, get_relative_url, write_file
 
 from mkdocs_print_site_plugin.renderer import Renderer
 from mkdocs_print_site_plugin.urls import is_external
-from mkdocs_print_site_plugin.utils import get_theme_name
+from mkdocs_print_site_plugin.utils import (
+    get_i18n_locale_dir,
+    get_i18n_plugin,
+    get_print_page_alternates,
+    get_theme_name,
+    prepend_once,
+)
 
 logger = logging.getLogger("mkdocs.plugins")
 
@@ -135,13 +141,13 @@ class PrintSitePlugin(BasePlugin):
                 raise FileNotFoundError("File not found: %s" % self.banner_template_path)
 
         # Add pointer to print-site javascript
-        config["extra_javascript"] = ["js/print-site.js"] + config["extra_javascript"]
+        prepend_once(config["extra_javascript"], ["js/print-site.js"])
 
         # Add pointer to theme specific css files
         if self.config.get("include_css"):
             file = "print-site-%s.css" % get_theme_name(config)
             if file in os.listdir(os.path.join(HERE, "css")):
-                config["extra_css"] = ["css/%s" % file] + config["extra_css"]
+                prepend_once(config["extra_css"], ["css/%s" % file])
             else:
                 msg = f"[mkdocs-print-site] Theme '{get_theme_name(config)}' not yet supported\n"
                 msg += "which means print margins and page breaks might be off. Feel free to open an issue!\n"
@@ -150,16 +156,30 @@ class PrintSitePlugin(BasePlugin):
                 logger.warning(msg)
 
             # Add pointer to print-site css files
-            config["extra_css"] = ["css/print-site.css"] + config["extra_css"]
+            prepend_once(config["extra_css"], ["css/print-site.css"])
 
-            # Enumeration CSS files
-            self.enum_css_files = []
+        return config
 
-            config["extra_css"] = self.enum_css_files + config["extra_css"]
+    def on_files(self, files, config, **kwargs):
+        """
+        The files event is called after the files collection is populated from the docs_dir.
+
+        The print page is created here instead of in on_config, so that other plugins
+        (like mkdocs-static-i18n) have finished changing the config.
+        See https://www.mkdocs.org/user-guide/plugins/#on_files.
+        """
+        if not self.config.get("enabled"):
+            return files
 
         # Create MkDocs Page and File instances
+        # mkdocs-static-i18n builds each language again with the same config,
+        # writing the pages of non-default languages to a '<locale>/' subfolder.
+        print_file_path = self.config.get("print_page_basename") + ".md"
+        i18n_locale_dir = get_i18n_locale_dir(config)
+        if i18n_locale_dir:
+            print_file_path = f"{i18n_locale_dir}/{print_file_path}"
         self.print_file = File(
-            path=self.config.get("print_page_basename") + ".md",
+            path=print_file_path,
             src_dir="",
             dest_dir=config["site_dir"],
             use_directory_urls=config.get("use_directory_urls"),
@@ -185,18 +205,15 @@ class PrintSitePlugin(BasePlugin):
         # template context
         self.context = {}
 
-        return config
+        return files
 
-    def on_nav(self, nav, config, files, **kwargs):
+    def _on_nav(self, nav, config, files):
         """
         The nav event is called after the site navigation is created.
 
         Can be used to alter the site navigation.
         See https://www.mkdocs.org/user-guide/plugins/#on_nav.
         """
-        if not self.config.get("enabled"):
-            return nav
-
         # Save the (order of) pages and sections in the navigation before adding the print page
         self.renderer.items = nav.items
         # Needed to build a template context for themes without a 404.html (see on_post_build)
@@ -209,6 +226,23 @@ class PrintSitePlugin(BasePlugin):
             nav.pages.append(self.print_page)
 
         return nav
+
+    def _on_nav_default(self, nav, config, files, **kwargs):
+        if not self.config.get("enabled") or get_i18n_plugin(config):
+            return nav
+        return self._on_nav(nav, config, files)
+
+    # mkdocs-static-i18n (priority -100) replaces and translates the navigation
+    @event_priority(-110)
+    def _on_nav_after_i18n(self, nav, config, files, **kwargs):
+        i18n = get_i18n_plugin(config)
+        if not self.config.get("enabled") or not i18n:
+            return nav
+        nav_translations = i18n.current_language_config.nav_translations or {}
+        self.print_page.title = nav_translations.get(self.print_page.title, self.print_page.title)
+        return self._on_nav(nav, config, files)
+
+    on_nav = CombinedEvent(_on_nav_default, _on_nav_after_i18n)
 
     def on_page_content(self, html, page, config, files, **kwargs):
         """
@@ -316,12 +350,6 @@ class PrintSitePlugin(BasePlugin):
             css_file_path = os.path.join(css_output_base_path, "print-site.css")
             copy_file(os.path.join(os.path.join(HERE, "css"), "print-site.css"), css_file_path)
 
-            # Add enumeration css
-            for f in self.enum_css_files:
-                f = f.replace("/", os.sep)
-                css_file_path = os.path.join(config["site_dir"], f)
-                copy_file(os.path.join(HERE, f), css_file_path)
-
             # Add theme CSS file
             css_file = "print-site-%s.css" % get_theme_name(config)
             if css_file in os.listdir(os.path.join(HERE, "css")):
@@ -336,8 +364,26 @@ class PrintSitePlugin(BasePlugin):
         # env.list_templates()
         template = env.get_template("main.html")
         self.context["page"] = self.print_page
+
+        # mkdocs-static-i18n points the mkdocs-material language selector to the
+        # last rendered page. Point it to the print page of each language instead.
+        # i18n sets 'alternate' as an attribute, which jinja reads before the dict item.
+        i18n = get_i18n_plugin(config)
+        alternates = getattr(i18n, "extra_alternate", None)
+        if alternates:
+            page_alternates = config.extra.__dict__.get("alternate")
+            print_page_url = self.print_file.url.removeprefix(get_i18n_locale_dir(config) + "/")
+            locales = {lang.locale for lang in i18n.config.languages if lang.build and not lang.fixed_link}
+            config.extra.alternate = get_print_page_alternates(alternates, print_page_url, locales)
+
         # Render the theme template for the print page
         html = template.render(self.context)
+
+        if alternates:
+            if page_alternates is None:
+                del config.extra.alternate
+            else:
+                config.extra.alternate = page_alternates
 
         # Remove lazy loading attributes from images
         # https://regex101.com/r/HVpKPs/1

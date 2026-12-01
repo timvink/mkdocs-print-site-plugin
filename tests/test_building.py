@@ -390,3 +390,81 @@ def test_material_privacy_plugin(tmp_path):
     assert text_in_page(prj_path, "index.html", "assets/external/fonts.googleapis.com")
     assert not text_in_page(prj_path, "print_page/index.html", "https://fonts.googleapis.com")
     assert text_in_page(prj_path, "print_page/index.html", r'href="\.\./assets/external/fonts\.googleapis\.com')
+
+
+def test_i18n_print_page_per_language(tmp_path):
+    """
+    mkdocs-static-i18n builds every language, each should get its own print page.
+
+    See https://github.com/timvink/mkdocs-print-site-plugin/issues/70
+    """
+    prj_path = check_build(tmp_path, "i18n/mkdocs.yml")
+
+    assert text_in_page(prj_path, "print_page/index.html", "English page A")
+    assert not text_in_page(prj_path, "print_page/index.html", "en français")
+    assert text_in_page(prj_path, "fr/print_page/index.html", "Page A en français")
+    assert not text_in_page(prj_path, "fr/print_page/index.html", "English page A")
+
+    # The language selector links to the print page of each language
+    for page in ["print_page/index.html", "fr/print_page/index.html"]:
+        assert text_in_page(prj_path, page, 'href="/print_page/" hreflang="en"')
+        assert text_in_page(prj_path, page, 'href="/fr/print_page/" hreflang="fr"')
+
+    # Relative images resolve from each print page
+    assert text_in_page(prj_path, "print_page/index.html", 'src="../img/logo.png"')
+    assert text_in_page(prj_path, "fr/print_page/index.html", 'src="../../img/logo.png"')
+
+    # Building each language runs on_config again, which should not add the assets twice
+    page = (prj_path / "site" / "fr" / "print_page" / "index.html").read_text(encoding="utf-8")
+    assert page.count("print-site.js") == 1
+    assert page.count("print-site.css") == 1
+
+
+def test_i18n_add_to_navigation(tmp_path):
+    prj_path = check_build(tmp_path, "i18n/mkdocs_addtonav.yml")
+
+    assert text_in_page(prj_path, "index.html", 'href="print_page/"')
+    assert text_in_page(prj_path, "fr/index.html", 'href="print_page/"')
+    assert text_in_page(prj_path, "fr/print_page/index.html", "Page A en français")
+    # The print page title follows the 'nav_translations' of mkdocs-static-i18n
+    assert text_in_page(prj_path, "fr/index.html", "Imprimer")
+    assert not text_in_page(prj_path, "index.html", "Imprimer")
+
+
+def test_i18n_no_directory_urls(tmp_path):
+    prj_path = check_build(tmp_path, "i18n/mkdocs_no_directory_urls.yml")
+
+    assert text_in_page(prj_path, "print_page.html", "English page A")
+    assert text_in_page(prj_path, "fr/print_page.html", "Page A en français")
+    assert text_in_page(prj_path, "fr/print_page.html", 'href="/print_page.html" hreflang="en"')
+
+
+def test_i18n_folder_structure(tmp_path):
+    prj_path = check_build(tmp_path, "i18n/folder/mkdocs.yml")
+
+    assert text_in_page(prj_path, "print_page/index.html", "English page A")
+    assert text_in_page(prj_path, "fr/print_page/index.html", "Page A en français")
+    assert text_in_page(prj_path, "fr/print_page/index.html", 'src="../../img/logo.png"')
+
+
+def test_i18n_folder_structure_add_to_navigation(tmp_path):
+    """
+    mkdocs-static-i18n replaces the navigation, the print page should be added after that.
+    """
+    prj_path = check_build(tmp_path, "i18n/folder/mkdocs_addtonav.yml")
+
+    assert text_in_page(prj_path, "index.html", 'href="print_page/"')
+    assert text_in_page(prj_path, "fr/index.html", 'href="print_page/"')
+    # The language folders are not sections in the print page
+    assert not text_in_page(prj_path, "print_page/index.html", "md-section")
+
+
+def test_i18n_site_url_per_language(tmp_path):
+    prj_path = check_build(tmp_path, "i18n/mkdocs_site_url.yml")
+
+    assert text_in_page(
+        prj_path, "print_page/index.html", '<link rel="canonical" href="https://example.com/docs/print_page/">'
+    )
+    assert text_in_page(
+        prj_path, "fr/print_page/index.html", '<link rel="canonical" href="https://example.fr/docs/fr/print_page/">'
+    )
