@@ -13,7 +13,13 @@ from mkdocs.utils import copy_file, get_relative_url, write_file
 
 from mkdocs_print_site_plugin.renderer import Renderer
 from mkdocs_print_site_plugin.urls import is_external
-from mkdocs_print_site_plugin.utils import get_theme_name
+from mkdocs_print_site_plugin.utils import (
+    get_i18n_locale_dir,
+    get_i18n_plugin,
+    get_print_page_alternates,
+    get_theme_name,
+    prepend_once,
+)
 
 logger = logging.getLogger("mkdocs.plugins")
 
@@ -135,13 +141,13 @@ class PrintSitePlugin(BasePlugin):
                 raise FileNotFoundError("File not found: %s" % self.banner_template_path)
 
         # Add pointer to print-site javascript
-        config["extra_javascript"] = ["js/print-site.js"] + config["extra_javascript"]
+        prepend_once(config["extra_javascript"], ["js/print-site.js"])
 
         # Add pointer to theme specific css files
         if self.config.get("include_css"):
             file = "print-site-%s.css" % get_theme_name(config)
             if file in os.listdir(os.path.join(HERE, "css")):
-                config["extra_css"] = ["css/%s" % file] + config["extra_css"]
+                prepend_once(config["extra_css"], ["css/%s" % file])
             else:
                 msg = f"[mkdocs-print-site] Theme '{get_theme_name(config)}' not yet supported\n"
                 msg += "which means print margins and page breaks might be off. Feel free to open an issue!\n"
@@ -150,16 +156,17 @@ class PrintSitePlugin(BasePlugin):
                 logger.warning(msg)
 
             # Add pointer to print-site css files
-            config["extra_css"] = ["css/print-site.css"] + config["extra_css"]
-
-            # Enumeration CSS files
-            self.enum_css_files = []
-
-            config["extra_css"] = self.enum_css_files + config["extra_css"]
+            prepend_once(config["extra_css"], ["css/print-site.css"])
 
         # Create MkDocs Page and File instances
+        # mkdocs-static-i18n builds each language again with the same config,
+        # writing the pages of non-default languages to a '<locale>/' subfolder.
+        print_file_path = self.config.get("print_page_basename") + ".md"
+        i18n_locale_dir = get_i18n_locale_dir(config)
+        if i18n_locale_dir:
+            print_file_path = f"{i18n_locale_dir}/{print_file_path}"
         self.print_file = File(
-            path=self.config.get("print_page_basename") + ".md",
+            path=print_file_path,
             src_dir="",
             dest_dir=config["site_dir"],
             use_directory_urls=config.get("use_directory_urls"),
@@ -310,12 +317,6 @@ class PrintSitePlugin(BasePlugin):
             css_file_path = os.path.join(css_output_base_path, "print-site.css")
             copy_file(os.path.join(os.path.join(HERE, "css"), "print-site.css"), css_file_path)
 
-            # Add enumeration css
-            for f in self.enum_css_files:
-                f = f.replace("/", os.sep)
-                css_file_path = os.path.join(config["site_dir"], f)
-                copy_file(os.path.join(HERE, f), css_file_path)
-
             # Add theme CSS file
             css_file = "print-site-%s.css" % get_theme_name(config)
             if css_file in os.listdir(os.path.join(HERE, "css")):
@@ -330,6 +331,16 @@ class PrintSitePlugin(BasePlugin):
         # env.list_templates()
         template = env.get_template("main.html")
         self.context["page"] = self.print_page
+
+        # mkdocs-static-i18n points the mkdocs-material language selector to the
+        # last rendered page. Point it to the print page of each language instead.
+        # i18n sets 'alternate' as an attribute, which jinja reads before the dict item.
+        i18n = get_i18n_plugin(config)
+        alternates = getattr(i18n, "extra_alternate", None)
+        if alternates:
+            print_page_url = self.print_file.url.removeprefix(get_i18n_locale_dir(config) + "/")
+            config.extra.alternate = get_print_page_alternates(alternates, print_page_url)
+
         # Render the theme template for the print page
         html = template.render(self.context)
 

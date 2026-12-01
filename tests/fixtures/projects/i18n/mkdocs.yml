@@ -1,0 +1,17 @@
+site_name: Test
+use_directory_urls: true
+
+theme:
+    name: material
+
+plugins:
+    - i18n:
+        docs_structure: suffix
+        languages:
+          - locale: en
+            default: true
+            name: English
+          - locale: fr
+            name: Français
+    - print-site:
+        add_to_navigation: false
