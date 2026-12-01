@@ -102,6 +102,39 @@ def test_disabled(tmp_path):
     assert not (project / "site" / "print_page" / "index.html").exists()
 
 
+@pytest.mark.parametrize(
+    "mkdocs_yml, page, print_page, index_href, page_href",
+    [
+        ("mkdocs.yml", "section/page/index.html", "print_page/index.html", "print_page/", "../../print_page/"),
+        (
+            "mkdocs_no_directory_urls.yml",
+            "section/page.html",
+            "print_page.html",
+            "print_page.html",
+            "../print_page.html",
+        ),
+    ],
+)
+def test_link_to_print_page(tmp_path, mkdocs_yml, page, print_page, index_href, page_href):
+    """
+    A Markdown link to 'print_page.md' resolves without a warning, which would fail the 'strict: true' build.
+    """
+    project, _ = build(tmp_path, f"print_page_link/{mkdocs_yml}")
+    index = read(project, "index.html")
+    assert f'href="{index_href}"' in index
+    assert f'href="{page_href}"' in read(project, page)
+
+    # Not in the navigation, sitemap or search index
+    assert "Print Site" not in index
+    assert "print_page" not in read(project, "sitemap.xml")
+    assert "print_page" not in read(project, "search/search_index.json")
+
+    # Within the print page, the links go to the start of its content
+    content = read(project, print_page)
+    assert content.count('href="#print-site-page"') == 2
+    assert broken_anchor_links(content) == []
+
+
 def test_numbering_skips_left_out_pages(tmp_path):
     """
     empty.md is left out of the print page, and should not leave a gap in the numbering.
@@ -298,6 +331,10 @@ def test_i18n_print_page_per_language(tmp_path):
     assert "Page A en français" in fr
     assert "English page A" not in fr
 
+    # A link to 'print_page.md' goes to the print page of the same language
+    assert 'href="../print_page/"' in read(project, "a/index.html")
+    assert 'href="../print_page/"' in read(project, "fr/a/index.html")
+
     # The language selector links to the print page of each language
     for page in [en, fr]:
         assert 'href="/print_page/" hreflang="en"' in page
@@ -330,6 +367,7 @@ def test_i18n_no_directory_urls(tmp_path):
     fr = read(project, "fr/print_page.html")
     assert "Page A en français" in fr
     assert 'href="/print_page.html" hreflang="en"' in fr
+    assert 'href="print_page.html"' in read(project, "fr/a.html")
 
 
 def test_i18n_folder_structure(tmp_path):
@@ -339,6 +377,8 @@ def test_i18n_folder_structure(tmp_path):
     fr = read(project, "fr/print_page/index.html")
     assert "Page A en français" in fr
     assert 'src="../../img/logo.png"' in fr
+    assert 'href="../print_page/"' in read(project, "a/index.html")
+    assert 'href="../print_page/"' in read(project, "fr/a/index.html")
 
 
 def test_i18n_folder_structure_add_to_navigation(tmp_path):

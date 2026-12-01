@@ -120,7 +120,10 @@ def fix_href_links(page_html: str, page_key: str, page_url: str, print_page_url:
             # url '../Section2' with page_url 'Chapter1/Section1/' becomes '#chapter1-section2'
             target_page, _, anchor = get_url_from_root(url, page_url).partition("#")
             url = "#" + get_page_key(target_page)
-            if anchor:
+            if url == "#" + get_page_key(print_page_url):
+                # A link to the print page goes to the start of its content
+                url = "#print-site-page"
+            elif anchor:
                 url += "-" + anchor
 
         # Insert back any HTML between '<a' and 'href=', like "class='id'"

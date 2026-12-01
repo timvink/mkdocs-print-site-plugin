@@ -8,7 +8,7 @@ from mkdocs.commands.build import get_context
 from mkdocs.config import config_options
 from mkdocs.exceptions import PluginError
 from mkdocs.plugins import BasePlugin, CombinedEvent, event_priority
-from mkdocs.structure.files import File
+from mkdocs.structure.files import File, InclusionLevel
 from mkdocs.structure.pages import Page
 from mkdocs.utils import copy_file, get_relative_url, write_file
 
@@ -206,28 +206,31 @@ class PrintSitePlugin(BasePlugin):
             )
         return path
 
+    # Run after mkdocs-static-i18n (priority -100), which replaces the files with those of the current language
+    @event_priority(-110)
     def on_files(self, files, config, **kwargs):
         """
         Create the print page.
 
         This happens here instead of in on_config, so that other plugins
         (like mkdocs-static-i18n) have finished changing the config.
+
+        The print page is added to the files, so links to it in Markdown resolve. It is 'excluded',
+        so MkDocs does not read or build it: the plugin writes it in on_post_build.
         """
         if not self.config.get("enabled"):
             return files
 
+        self.print_file = File.generated(
+            config, self.config.get("print_page_basename") + ".md", content="", inclusion=InclusionLevel.EXCLUDED
+        )
         # mkdocs-static-i18n builds each language again with the same config,
         # writing the pages of non-default languages to a '<locale>/' subfolder.
-        print_file_path = self.config.get("print_page_basename") + ".md"
+        # The source path stays the same, so a link to 'print_page.md' finds the print page of each language.
         i18n_locale_dir = get_i18n_locale_dir(config)
         if i18n_locale_dir:
-            print_file_path = f"{i18n_locale_dir}/{print_file_path}"
-        self.print_file = File(
-            path=print_file_path,
-            src_dir="",
-            dest_dir=config["site_dir"],
-            use_directory_urls=config.get("use_directory_urls"),
-        )
+            self.print_file.dest_uri = f"{i18n_locale_dir}/{self.print_file.dest_uri}"
+        files.append(self.print_file)
         self.print_page = Page(title=self.config.get("print_page_title"), file=self.print_file, config=config)
         self.print_page.edit_url = None
 

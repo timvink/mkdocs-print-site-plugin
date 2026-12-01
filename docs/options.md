@@ -30,13 +30,13 @@ plugins:
 These are the default values.
 
 `add_to_navigation`
-:   Default is `false`. Adds a link 'Print Site' to your site navigation. You can also set to `false` and explicitly include the link in your navigation (`/print_page` or `/print_page.html`).
+:   Default is `false`. Set to `true` to add a link 'Print Site' to your site navigation. You can also add the print page to your navigation by its URL (`/print_page/` or `/print_page.html`), or link to it from a page with `[print page](print_page.md)`.
 
 `print_page_title`
 :   Default is `'Print Site'`. The title of the print page, also used for its entry in the site navigation when `add_to_navigation` is `true`. With [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n), you can translate it with `nav_translations`.
 
 `print_page_basename`
-:   Default is `'print_page'`. Can be used to customize the path to the print page in the URL.
+:   Default is `'print_page'`. Can be used to customize the path to the print page in the URL. Links to the print page then use `<print_page_basename>.md`.
 
 `add_table_of_contents`
 :   Default is `true`. Adds a table of contents section at the beginning of the print page (in print version, the HTML version has a different sidebar ToC).
