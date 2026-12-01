@@ -64,7 +64,9 @@ class Renderer:
         html += "</div>"
         html += "<style>" + "\n".join(heading_styles) + "</style>"
 
-        return html, TableOfContents(self._limit_depth(anchor_links, self.plugin_config.get("toc_depth")))
+        if self.plugin_config.get("add_table_of_contents"):
+            anchor_links = self._limit_depth(anchor_links, self.plugin_config.get("toc_depth"))
+        return html, TableOfContents(anchor_links)
 
     def _printable(self, items: list) -> list:
         """
@@ -147,7 +149,9 @@ class Renderer:
         first_heading = FIRST_HEADING.search(page_html)
         if first_heading is None or first_heading.group().lower() != "<h1":
             page_html = f'<h1 id="{page_key}">{page.title}</h1>{page_html}'
-            logger.warning(
+            # Not a warning for pages without headings, which would fail builds with 'strict: true'
+            log = logger.info if first_heading is None else logger.warning
+            log(
                 f"[mkdocs-print-site] '{page.file.src_path}' file is missing a leading h1 tag. "
                 f"Added to the print-page with title '{page.title}'"
             )

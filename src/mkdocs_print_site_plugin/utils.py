@@ -24,16 +24,17 @@ def get_theme_name(config) -> str:
     return name
 
 
-def get_theme_css_file(config) -> str | None:
+def get_theme_css(config) -> tuple[str, str] | None:
     """
-    Return the name of the print CSS file for the theme, or None when the theme is not supported.
+    Return the print CSS file for the theme as (name in the site, path in this package),
+    or None when the theme is not supported.
     """
     theme_name = get_theme_name(config)
     # mkdocs-materialx is a fork of mkdocs-material with the same templates and md-* classes
-    theme_name = {"materialx": "material"}.get(theme_name, theme_name)
-    css_file = f"print-site-{theme_name}.css"
-    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "css", css_file)):
-        return css_file
+    source_theme = {"materialx": "material"}.get(theme_name, theme_name)
+    source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "css", f"print-site-{source_theme}.css")
+    if os.path.exists(source):
+        return f"print-site-{theme_name}.css", source
     return None
 
 

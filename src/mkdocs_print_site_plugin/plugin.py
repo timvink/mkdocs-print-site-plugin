@@ -18,7 +18,7 @@ from mkdocs_print_site_plugin.utils import (
     get_i18n_locale_dir,
     get_i18n_plugin,
     get_print_page_alternates,
-    get_theme_css_file,
+    get_theme_css,
     get_theme_name,
     prepend_once,
 )
@@ -108,9 +108,9 @@ class PrintSitePlugin(BasePlugin):
         prepend_once(config["extra_javascript"], ["js/print-site.js"])
 
         if self.config.get("include_css"):
-            theme_css_file = get_theme_css_file(config)
-            if theme_css_file:
-                prepend_once(config["extra_css"], [f"css/{theme_css_file}"])
+            theme_css = get_theme_css(config)
+            if theme_css:
+                prepend_once(config["extra_css"], [f"css/{theme_css[0]}"])
             else:
                 logger.warning(
                     f"[mkdocs-print-site] Theme '{get_theme_name(config)}' not yet supported\n"
@@ -286,14 +286,15 @@ class PrintSitePlugin(BasePlugin):
         write_file(html.encode("utf-8", errors="xmlcharrefreplace"), self.print_page.file.abs_dest_path)
 
     def _copy_assets(self, config) -> None:
-        assets = ["js/print-site.js"]
+        assets = {"js/print-site.js": os.path.join(HERE, "js", "print-site.js")}
         if self.config.get("include_css"):
-            assets.append("css/print-site.css")
-            theme_css_file = get_theme_css_file(config)
-            if theme_css_file:
-                assets.append(f"css/{theme_css_file}")
-        for asset in assets:
-            copy_file(os.path.join(HERE, asset), os.path.join(config["site_dir"], asset))
+            assets["css/print-site.css"] = os.path.join(HERE, "css", "print-site.css")
+            theme_css = get_theme_css(config)
+            if theme_css:
+                name, source = theme_css
+                assets[f"css/{name}"] = source
+        for destination, source in assets.items():
+            copy_file(source, os.path.join(config["site_dir"], destination))
 
     @contextlib.contextmanager
     def _print_page_alternates(self, config):

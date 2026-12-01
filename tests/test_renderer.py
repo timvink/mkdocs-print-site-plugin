@@ -35,6 +35,7 @@ def render(items, **options):
         "enumerate_headings_depth": 6,
         "toc_depth": 6,
         "exclude": [],
+        "add_table_of_contents": True,
         **options,
     }
     print_page = SimpleNamespace(url="print_page/", is_page=True, is_section=False)
@@ -79,6 +80,8 @@ def test_toc_depth():
     items = [section("S", [section("T", [page("a", "<h1>A</h1>")])])]
     assert toc_titles(render(items, toc_depth=2)[1]) == ["1 S", "1.1 T"]
     assert toc_titles(render(items, toc_depth=3)[1]) == ["1 S", "1.1 T", "1.1.1 A"]
+    # toc_depth only applies to the table of contents of the print page
+    assert len(toc_titles(render(items, toc_depth=1, add_table_of_contents=False)[1])) == 3
 
 
 def test_enumerate_headings_disabled():

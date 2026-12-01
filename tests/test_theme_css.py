@@ -2,12 +2,13 @@
 Tests on the theme-specific print CSS files that are shipped with this plugin.
 """
 
+import os
 import re
 from types import SimpleNamespace
 
 import pytest
 
-from mkdocs_print_site_plugin.utils import get_theme_css_file
+from mkdocs_print_site_plugin.utils import get_theme_css
 
 
 def theme_config(name, dirs=()):
@@ -15,19 +16,24 @@ def theme_config(name, dirs=()):
 
 
 @pytest.mark.parametrize(
-    "config, css_file",
+    "config, name, source",
     [
-        (theme_config("material"), "print-site-material.css"),
+        (theme_config("material"), "print-site-material.css", "print-site-material.css"),
         # mkdocs-materialx is a fork of mkdocs-material with the same templates and md-* classes
-        (theme_config("materialx"), "print-site-material.css"),
-        (theme_config("readthedocs"), "print-site-readthedocs.css"),
+        (theme_config("materialx"), "print-site-materialx.css", "print-site-material.css"),
+        (theme_config("readthedocs"), "print-site-readthedocs.css", "print-site-readthedocs.css"),
         # 'theme.name: null' with a custom_dir that overrides material
-        (theme_config(None, ["/site/overrides", "/venv/material"]), "print-site-material.css"),
-        (theme_config("windmill"), None),
+        (theme_config(None, ["/site/overrides", "/venv/material"]), "print-site-material.css", "print-site-material.css"),
     ],
 )
-def test_get_theme_css_file(config, css_file):
-    assert get_theme_css_file(config) == css_file
+def test_get_theme_css(config, name, source):
+    site_name, source_path = get_theme_css(config)
+    assert site_name == name
+    assert os.path.basename(source_path) == source
+
+
+def test_unsupported_theme_has_no_css():
+    assert get_theme_css(theme_config("windmill")) is None
 
 
 def test_no_mkdocs_material_runtime_dependency():
