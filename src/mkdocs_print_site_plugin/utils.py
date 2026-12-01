@@ -18,16 +18,23 @@ def get_theme_name(config) -> str:
 
     if name:
         return name
-    elif "material" in custom_dirs:
-        return "material"
-    elif "mkdocs" in custom_dirs:
-        return "mkdocs"
-    else:
-        return name
+    for theme_dir in ("material", "mkdocs"):
+        if theme_dir in custom_dirs:
+            return theme_dir
+    return name
 
 
-def get_section_id(section_number: str) -> str:
-    return f"section-{section_number.replace('.', '-')}"
+def get_theme_css_file(config) -> str | None:
+    """
+    Return the name of the print CSS file for the theme, or None when the theme is not supported.
+    """
+    theme_name = get_theme_name(config)
+    # mkdocs-materialx is a fork of mkdocs-material with the same templates and md-* classes
+    theme_name = {"materialx": "material"}.get(theme_name, theme_name)
+    css_file = f"print-site-{theme_name}.css"
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "css", css_file)):
+        return css_file
+    return None
 
 
 def prepend_once(items: list, new_items: list) -> None:

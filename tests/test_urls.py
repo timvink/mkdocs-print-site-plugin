@@ -24,9 +24,6 @@ def test_get_page_key():
 
 
 def test_is_external():
-    """
-    Test.
-    """
     assert is_external("https://www.google.com")
     assert is_external("mailto:me@abc.com")
     assert not is_external("/index.html")
@@ -34,9 +31,6 @@ def test_is_external():
 
 
 def test_is_attachment():
-    """
-    Test.
-    """
     assert is_attachment("/file.py")
     assert is_attachment("../files/file.xlsx")
     assert not is_attachment("https://www.google.com")
@@ -45,9 +39,6 @@ def test_is_attachment():
 
 
 def test_fix_href_links():
-    """
-    Test.
-    """
     html = '<h1><a href="page.html#anchor-link">the link</a></h1>'
     result = '<h1><a href="#page-anchor-link">the link</a></h1>'
     assert fix_href_links(html, "this_page", "/") == result
@@ -95,9 +86,6 @@ def test_fix_href_links():
 
 
 def test_update_anchor_ids_noupdate():
-    """
-    Test.
-    """
     # Make sure no changes are made
     htmls = [
         '<h1><a href="page.html#anchor-link">the link</a></h1>',
@@ -121,28 +109,15 @@ def test_update_anchor_ids(html_element):
     """
     Test changing ids.
     """
-    html = '<%s id="a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
-    result = '<%s id="this_page-a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
+    html = f'<{html_element} id="a-section-on-something">A Section on something</{html_element}>'
+    result = f'<{html_element} id="this_page-a-section-on-something">A Section on something</{html_element}>'
     assert update_anchor_ids(html, "this_page") == result
 
     # Make sure changes are made
     html = (
-        '<%s class="something" id="a-section-on-something">A Section on something</%s>'
-        % (
-            html_element,
-            html_element,
-        )
+        f'<{html_element} class="something" id="a-section-on-something">A Section on something</{html_element}>'
     )
-    result = '<%s class="something" id="this_page-a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
+    result = f'<{html_element} class="something" id="this_page-a-section-on-something">A Section on something</{html_element}>'
     assert update_anchor_ids(html, "this_page") == result
 
 

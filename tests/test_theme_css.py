@@ -2,35 +2,32 @@
 Tests on the theme-specific print CSS files that are shipped with this plugin.
 """
 
-import os
 import re
+from types import SimpleNamespace
 
-CSS_DIR = os.path.join("src", "mkdocs_print_site_plugin", "css")
+import pytest
 
-
-def read_css(theme_name):
-    path = os.path.join(CSS_DIR, "print-site-%s.css" % theme_name)
-    assert os.path.exists(path), "%s does not exist" % path
-    with open(path, encoding="utf-8") as f:
-        return f.read()
+from mkdocs_print_site_plugin.utils import get_theme_css_file
 
 
-def strip_leading_comment(css):
-    """
-    Remove the header comment, so two CSS files can be compared on their rules only.
-    """
-    return re.sub(r"\A\s*/\*.*?\*/", "", css, count=1, flags=re.DOTALL).strip()
+def theme_config(name, dirs=()):
+    return {"theme": SimpleNamespace(name=name, dirs=list(dirs))}
 
 
-def test_materialx_css_matches_material():
-    """
-    mkdocs-materialx is a fork of mkdocs-material that registers itself under a
-    different theme name, but ships the same templates and md-* classes.
-
-    Because the print CSS is looked up by theme name, it needs its own copy.
-    Keep the two files in sync.
-    """
-    assert strip_leading_comment(read_css("materialx")) == strip_leading_comment(read_css("material"))
+@pytest.mark.parametrize(
+    "config, css_file",
+    [
+        (theme_config("material"), "print-site-material.css"),
+        # mkdocs-materialx is a fork of mkdocs-material with the same templates and md-* classes
+        (theme_config("materialx"), "print-site-material.css"),
+        (theme_config("readthedocs"), "print-site-readthedocs.css"),
+        # 'theme.name: null' with a custom_dir that overrides material
+        (theme_config(None, ["/site/overrides", "/venv/material"]), "print-site-material.css"),
+        (theme_config("windmill"), None),
+    ],
+)
+def test_get_theme_css_file(config, css_file):
+    assert get_theme_css_file(config) == css_file
 
 
 def test_no_mkdocs_material_runtime_dependency():
