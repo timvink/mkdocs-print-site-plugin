@@ -198,6 +198,7 @@ def test_fix_href_links_url_with_two_hashes():
         ("../", "a/", "print_page/", ".."),
         ("z.html#x", "a.html", "print_page.html", "z.html#x"),
         ("../z/", "fr/a/", "fr/print_page/", "../z/"),
+        ("/docs/z/#x", "a/", "print_page/", "/docs/z/#x"),
     ],
 )
 def test_fix_href_links_to_pages_not_on_the_print_page(href, page_url, print_page_url, result):

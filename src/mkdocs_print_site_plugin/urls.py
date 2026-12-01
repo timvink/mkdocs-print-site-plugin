@@ -113,6 +113,8 @@ def get_page_url_from_print_page(url: str, page_url: str, print_page_url: str) -
         get_page_url_from_print_page('../z/#x', 'a/', 'print_page/') --> '../z/#x'
         get_page_url_from_print_page('../', 'a/', 'print_page/') --> '..'
     """
+    if url.startswith("/"):
+        return url
     path, hash_sign, anchor = url.partition("#")
     target = get_url_from_root(path, page_url)
     if target == ".":
