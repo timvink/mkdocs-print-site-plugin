@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=70.0", "setuptools-scm>=8.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project.entry-points."mkdocs.plugins"]
@@ -11,7 +11,8 @@ keywords = ["mkdocs", "plugin","print","pdf"]
 authors = [
     { name = "Tim Vink", email = "vinktim@gmail.com" }
 ]
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 
 description="MkDocs plugin that combines all pages into one, allowing for easy export to PDF and standalone HTML."
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -19,6 +20,8 @@ readme = { file = "README.md", content-type = "text/markdown" }
 requires-python=">=3.11"
 
 classifiers=[
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: MkDocs",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
@@ -27,21 +30,26 @@ classifiers=[
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Documentation",
     "Topic :: Text Processing",
 ]
 
 dynamic = ["version"]
 dependencies = [
-    "mkdocs>=1.6,<=1.6.1",
+    "mkdocs>=1.6,<2",
 ]
 
 [project.urls]
 "Homepage" = "https://github.com/timvink/mkdocs-print-site-plugin"
+"Documentation" = "https://timvink.github.io/mkdocs-print-site-plugin/"
+"Changelog" = "https://github.com/timvink/mkdocs-print-site-plugin/releases"
+"Issues" = "https://github.com/timvink/mkdocs-print-site-plugin/issues"
 
 [tool.setuptools.dynamic]
 version = {attr = "mkdocs_print_site_plugin.__version__"}
+
+[tool.setuptools.package-data]
+mkdocs_print_site_plugin = ["css/*.css", "js/*.js", "templates/*.tpl"]
 
 [tool.pytest.ini_options]
 markers = [
@@ -66,7 +74,6 @@ lint.ignore = ['D104'
         ,'E722'
         ,'D104'
         ,'E402'
-        ,"UP038" # UP038 Use `X | Y` in `isinstance` call instead of `(X, Y)`
 ]
 
 # Exclude files in tests dir

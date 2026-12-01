@@ -1,11 +1,31 @@
-name: Unit tests
-on: [pull_request]
+name: pytest
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
 permissions:
   contents: read
 
 jobs:
-  run:
-    name: Run unit tests
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+    - name: Ruff
+      run: uv run ruff check --no-fix .
+
+  test:
+    name: Unit tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     env:
       USING_COVERAGE: '3.13'
@@ -28,3 +48,36 @@ jobs:
         git config --global user.name "Github Action"
         git config --global user.email "githubaction@gmail.com"
         uv run pytest --cov=mkdocs_print_site_plugin --cov-report=xml
+
+    # Only USING_COVERAGE uploads, so one report per OS. Keep
+    # `after_n_builds` in .codecov.yml equal to the number of uploads.
+    - name: Upload coverage to Codecov
+      if: matrix.python-version == env.USING_COVERAGE
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      with:
+        files: ./coverage.xml
+        flags: unittests
+        fail_ci_if_error: false
+      env:
+        CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  minimum-mkdocs:
+    # Keeps the `mkdocs>=1.6` floor in pyproject.toml honest.
+    name: Unit tests (mkdocs 1.6.0)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Install uv and set the python version
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        python-version: '3.11'
+
+    - name: Run unit tests
+      run: |
+        git config --global user.name "Github Action"
+        git config --global user.email "githubaction@gmail.com"
+        uv run --with mkdocs==1.6.0 python -c "import mkdocs, sys; sys.exit(mkdocs.__version__ != '1.6.0')"
+        uv run --with mkdocs==1.6.0 pytest
