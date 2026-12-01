@@ -201,3 +201,7 @@ def test_is_external_relative_paths_starting_with_scheme_like_words():
     assert not is_external("http-status-codes/")
     assert not is_external("www-setup/")
 
+
+
+def test_fix_href_links_keeps_empty_anchor():
+    assert fix_href_links('<a href="#">top</a>', "p", "/") == '<a href="#">top</a>'

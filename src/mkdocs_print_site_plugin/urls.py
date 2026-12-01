@@ -106,7 +106,7 @@ def fix_href_links(page_html: str, page_key: str, page_url: str, print_page_url:
     def replace(m: re.Match) -> str:
         url = html.unescape(m.group(2))
 
-        if is_external(url):
+        if is_external(url) or url == "#":
             return m.group()
         elif is_attachment(url):
             url = get_url_from_print_page(get_url_from_root(url, page_url), print_page_url)
