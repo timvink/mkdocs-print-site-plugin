@@ -5,8 +5,8 @@ Within the HTML of a page with page key 'pagename':
     id="anchor"       --> id="pagename-anchor"
     href="#anchor"    --> href="#pagename-anchor"
     href="a/"         --> href="#a"
-    href="a/#anchor"  --> href="#a-anchor"
-    src="img.png"     --> src relative to the print page
+    href="a/#anchor"  --> href="#a-anchor", or relative to the print page if page 'a' is not on it
+    src="img.png"     --> src relative to the print page, also for srcset and of video and audio
 
 MkDocs page URLs have no leading slash, for example 'a/' or 'a.html' (see 'use_directory_urls').
 """
@@ -18,6 +18,8 @@ import re
 from os.path import splitext
 from urllib.parse import urlparse
 
+from mkdocs.utils import get_relative_url
+
 # A URL scheme (like 'https:', 'mailto:' or 'data:'), a protocol-relative URL, or a bare domain
 EXTERNAL_URL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|www\.)", flags=re.IGNORECASE)
 
@@ -27,7 +29,11 @@ ELEMENT_ID = re.compile(r"(<[a-z][a-z0-9-]*\b[^>]*?\sid=\")([^\"]*)(\")", flags=
 INPUT_NAME = re.compile(r"(<input\b[^>]*?\sname=\")([^\"]*)(\")", flags=re.IGNORECASE)
 CODE_BLOCK_WITHOUT_ID = re.compile(r"<div class=\"([^\"]*\bhighlight\b[^\"]*)\">", flags=re.IGNORECASE)
 LABEL_FOR = re.compile(r"(<label\b[^>]*?\sfor=\")([^\"]*)(\")", flags=re.IGNORECASE)
-IMG_SRC = re.compile(r"(<img\b[^>]*?\ssrc=\")([^\">]+)(\")", flags=re.IGNORECASE)
+MEDIA_TAG = re.compile(r"<(?:img|video|audio|source)\b[^>]*>", flags=re.IGNORECASE)
+MEDIA_URL_ATTRIBUTE = re.compile(r"(\s(src|srcset|poster)=\")([^\"]*)(\")", flags=re.IGNORECASE)
+# A candidate URL in a srcset: it does not start or end with a comma, which separate the candidates.
+# See https://html.spec.whatwg.org/multipage/images.html#srcset-attributes
+SRCSET_URL = re.compile(r"(^|,)(\s*)([^\s,](?:\S*[^\s,])?)")
 
 
 def is_external(url: str) -> bool:
@@ -99,9 +105,37 @@ def _prefix_attribute_value(regex: re.Pattern, page_html: str, prefix: str) -> s
     return regex.sub(lambda m: f"{m.group(1)}{prefix}{m.group(2)}{m.group(3)}", page_html)
 
 
-def fix_href_links(page_html: str, page_key: str, page_url: str, print_page_url: str = "print_page.html") -> str:
+def get_page_url_from_print_page(url: str, page_url: str, print_page_url: str) -> str:
+    """
+    Updates a link to another page, relative to the current page, to be relative to the print page instead.
+
+    Examples
+        get_page_url_from_print_page('../z/#x', 'a/', 'print_page/') --> '../z/#x'
+        get_page_url_from_print_page('../', 'a/', 'print_page/') --> '..'
+    """
+    if url.startswith("/"):
+        return url
+    path, hash_sign, anchor = url.partition("#")
+    target = get_url_from_root(path, page_url)
+    if target == ".":
+        target = ""
+    elif path.endswith("/"):
+        target += "/"
+    return get_relative_url(target, print_page_url) + hash_sign + anchor
+
+
+def fix_href_links(
+    page_html: str,
+    page_key: str,
+    page_url: str,
+    print_page_url: str = "print_page.html",
+    printed_keys: set[str] | None = None,
+) -> str:
     """
     Changes internal href HTML links to (anchor) links within the print page.
+
+    Links to pages that are not on the print page (see `printed_keys`, by default all pages are)
+    keep pointing to that page.
     """
 
     def replace(m: re.Match) -> str:
@@ -119,12 +153,14 @@ def fix_href_links(page_html: str, page_key: str, page_url: str, print_page_url:
             # url 'a/#anchor-link' becomes '#a-anchor-link'
             # url '../Section2' with page_url 'Chapter1/Section1/' becomes '#chapter1-section2'
             target_page, _, anchor = get_url_from_root(url, page_url).partition("#")
-            url = "#" + get_page_key(target_page)
-            if url == "#" + get_page_key(print_page_url):
+            target_key = get_page_key(target_page)
+            if target_key == get_page_key(print_page_url):
                 # A link to the print page goes to the start of its content
                 url = "#print-site-page"
-            elif anchor:
-                url += "-" + anchor
+            elif printed_keys is not None and target_key not in printed_keys:
+                url = get_page_url_from_print_page(url, page_url, print_page_url)
+            else:
+                url = f"#{target_key}-{anchor}" if anchor else f"#{target_key}"
 
         # Insert back any HTML between '<a' and 'href=', like "class='id'"
         other_html = m.group(1)
@@ -177,30 +213,41 @@ def fix_tabbed_content(page_html: str, page_key: str) -> str:
 
 def fix_image_src(page_html: str, page_url: str, print_page_url: str) -> str:
     """
-    Update img src path for images displayed in print page.
+    Update the src, srcset and poster URLs of images, video and audio to be relative to the print page.
 
     This is because flattening all pages into 1 print page will break any relative links.
     """
 
-    def replace(m: re.Match) -> str:
-        img_src = m.group(2)
-        if not is_external(img_src):
-            img_src = get_url_from_print_page(get_url_from_root(img_src, page_url), print_page_url)
-        return f"{m.group(1)}{img_src}{m.group(3)}"
+    def fix_url(url: str) -> str:
+        if not url or is_external(url):
+            return url
+        return get_url_from_print_page(get_url_from_root(url, page_url), print_page_url)
 
-    return IMG_SRC.sub(replace, page_html)
+    def fix_attribute(m: re.Match) -> str:
+        value = m.group(3)
+        if m.group(2).lower() == "srcset":
+            value = SRCSET_URL.sub(lambda c: f"{c.group(1)}{c.group(2)}{fix_url(c.group(3))}", value)
+        else:
+            value = fix_url(value)
+        return f"{m.group(1)}{value}{m.group(4)}"
+
+    return MEDIA_TAG.sub(lambda m: MEDIA_URL_ATTRIBUTE.sub(fix_attribute, m.group()), page_html)
 
 
-def fix_internal_links(page_html: str, page_url: str, print_page_url: str, heading_number: str) -> str:
+def fix_internal_links(
+    page_html: str, page_url: str, print_page_url: str, heading_number: str, printed_keys: set[str] | None = None
+) -> str:
     """
     Make the HTML of a page work inside the print page, and wrap it in a section with the page key as id.
+
+    `printed_keys` are the keys of the pages on the print page (see `fix_href_links`).
 
     This ensures internal links all point to locations inside the print page.
     See also https://www.mkdocs.org/user-guide/configuration/?#use_directory_urls
     """
     page_key = get_page_key(page_url)
 
-    page_html = fix_href_links(page_html, page_key, page_url, print_page_url)
+    page_html = fix_href_links(page_html, page_key, page_url, print_page_url, printed_keys)
     page_html = update_anchor_ids(page_html, page_key)
     page_html = fix_tabbed_content(page_html, page_key)
     page_html = add_code_block_ids(page_html, page_key)

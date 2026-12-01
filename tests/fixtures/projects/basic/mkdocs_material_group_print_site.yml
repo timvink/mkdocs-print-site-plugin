@@ -1,0 +1,8 @@
+site_name: Test
+theme:
+  name: material
+plugins:
+  - group:
+      enabled: true
+      plugins:
+        - print-site

@@ -17,6 +17,14 @@ def get_section_id(section_number: str) -> str:
     return f"section-{section_number.replace('.', '-')}"
 
 
+def id_selector(element_id: str) -> str:
+    """
+    CSS selector for an element id. Page keys like '01-intro' or 'v1.0' are not valid in an '#id' selector.
+    """
+    escaped = element_id.replace("\\", "\\\\").replace('"', '\\"')
+    return f'[id="{escaped}"]'
+
+
 def nest_headings(html: str, level: int) -> str:
     """
     Set 'aria-level' on headings to their depth in the print page, `level` levels deeper than their tag.
@@ -78,7 +86,9 @@ class Renderer:
             html += self._toc()
 
         heading_styles: list[str] = []
-        items_html, anchor_links = self._render_items(self._printable(nav_items), heading_styles)
+        printable = self._printable(nav_items)
+        self.printed_keys = self._page_keys(printable)
+        items_html, anchor_links = self._render_items(printable, heading_styles)
 
         html += items_html
         html += "</div>"
@@ -122,6 +132,18 @@ class Renderer:
                 printable.append((item, self._printable(self.page_children.get(id(item), []))))
         return printable
 
+    @staticmethod
+    def _page_keys(items: list) -> set[str]:
+        """
+        Return the page keys of the pages in (item, children) pairs from `_printable`.
+        """
+        keys = set()
+        for item, children in items:
+            if item.is_page:
+                keys.add(get_page_key(item.url))
+            keys |= Renderer._page_keys(children)
+        return keys
+
     def _render_items(
         self, items: list, heading_styles: list[str], level: int = 0, prefix: str = ""
     ) -> tuple[str, list[AnchorLink]]:
@@ -149,14 +171,18 @@ class Renderer:
             else:
                 item_id = get_page_key(item.url)
                 items_html += fix_internal_links(
-                    nest_headings(self._page_html(item, item_id), level), item.url, print_page_url=self.print_page.url, heading_number=number
+                    nest_headings(self._page_html(item, item_id), level),
+                    item.url,
+                    print_page_url=self.print_page.url,
+                    heading_number=number,
+                    printed_keys=self.printed_keys,
                 )
                 heading_styles.append(self._inner_heading_styles(item_id, number, level))
                 children_html, children_links = self._render_items(children, heading_styles, level + 1, number + ".")
                 items_html += children_html
 
             if enumerate_item:
-                heading_styles.append(f".print-site-enumerate-headings #{item_id} > h1:before {{ content: '{number} ' }}")
+                heading_styles.append(f".print-site-enumerate-headings {id_selector(item_id)} > h1:before {{ content: '{number} ' }}")
             link = AnchorLink(title, item_id, level)
             link.children = children_links
             anchor_links.append(link)
@@ -196,14 +222,17 @@ class Renderer:
         Headings are numbered as long as their number has at most 'enumerate_headings_depth' parts.
         """
         deepest = self._enum_depth() - level
+        selector = f".print-site-enumerate-headings {id_selector(page_id)}"
+        # The page number is unique and, unlike the page key, always valid in a counter name
+        counter = f"counter-{number.replace('.', '-')}-h"
         styles = []
         for h in range(2, deepest + 1):
-            counters = " '.' ".join(f"counter(counter-{page_id}-{k})" for k in range(2, h + 1))
-            deeper_counters = " ".join(f"counter-{page_id}-{k}" for k in range(h + 1, deepest + 1))
+            counters = " '.' ".join(f"counter({counter}{k})" for k in range(2, h + 1))
+            deeper_counters = " ".join(f"{counter}{k}" for k in range(h + 1, deepest + 1))
             counter_reset = f"counter-reset: {deeper_counters}; " if deeper_counters else ""
             styles.append(
-                f".print-site-enumerate-headings #{page_id} h{h}:before {{ content: '{number}.' {counters} ' ' }}\n"
-                f".print-site-enumerate-headings #{page_id} h{h} {{ {counter_reset}counter-increment: counter-{page_id}-{h} }}"
+                f"{selector} h{h}:before {{ content: '{number}.' {counters} ' ' }}\n"
+                f"{selector} h{h} {{ {counter_reset}counter-increment: {counter}{h} }}"
             )
         return "\n".join(styles)
 
@@ -227,7 +256,7 @@ class Renderer:
     def _toc(self) -> str:
         return f"""
         <section class="print-page">
-            <div id="print-page-toc" data-toc-depth="{self.plugin_config.get("toc_depth")}">
+            <div id="print-page-toc">
                 <nav role='navigation' class='print-page-toc-nav'>
                 <h1 class='print-page-toc-title'>{self.plugin_config.get("toc_title")}</h1>
                 </nav>

@@ -166,7 +166,8 @@ class PrintSitePlugin(BasePlugin):
         ]
         hooks = config.get("hooks")
         hook_count = len(hooks) if isinstance(hooks, dict) else 0
-        if plugin_names.index("print-site") != len(plugin_names) - 1 - hook_count:
+        # 'print-site' is not in the list when the group plugin enables it, which also puts it last
+        if "print-site" in plugin_names and plugin_names.index("print-site") != len(plugin_names) - 1 - hook_count:
             logger.warning(
                 "[mkdocs-print-site] 'print-site' should be defined as the *last* plugin, "
                 "to ensure the print page has any changes other plugins make. "
