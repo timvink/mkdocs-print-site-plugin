@@ -1,0 +1,10 @@
+site_name: Test
+
+theme:
+    name: material
+    features:
+        - toc.integrate
+
+plugins:
+    - print-site:
+        add_to_navigation: false
