@@ -3,6 +3,7 @@ import pytest
 from mkdocs_print_site_plugin.urls import (
     fix_href_links,
     fix_image_src,
+    fix_tabbed_content,
     get_page_key,
     is_attachment,
     is_external,
@@ -23,9 +24,6 @@ def test_get_page_key():
 
 
 def test_is_external():
-    """
-    Test.
-    """
     assert is_external("https://www.google.com")
     assert is_external("mailto:me@abc.com")
     assert not is_external("/index.html")
@@ -33,9 +31,6 @@ def test_is_external():
 
 
 def test_is_attachment():
-    """
-    Test.
-    """
     assert is_attachment("/file.py")
     assert is_attachment("../files/file.xlsx")
     assert not is_attachment("https://www.google.com")
@@ -44,9 +39,6 @@ def test_is_attachment():
 
 
 def test_fix_href_links():
-    """
-    Test.
-    """
     html = '<h1><a href="page.html#anchor-link">the link</a></h1>'
     result = '<h1><a href="#page-anchor-link">the link</a></h1>'
     assert fix_href_links(html, "this_page", "/") == result
@@ -94,9 +86,6 @@ def test_fix_href_links():
 
 
 def test_update_anchor_ids_noupdate():
-    """
-    Test.
-    """
     # Make sure no changes are made
     htmls = [
         '<h1><a href="page.html#anchor-link">the link</a></h1>',
@@ -120,28 +109,15 @@ def test_update_anchor_ids(html_element):
     """
     Test changing ids.
     """
-    html = '<%s id="a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
-    result = '<%s id="this_page-a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
+    html = f'<{html_element} id="a-section-on-something">A Section on something</{html_element}>'
+    result = f'<{html_element} id="this_page-a-section-on-something">A Section on something</{html_element}>'
     assert update_anchor_ids(html, "this_page") == result
 
     # Make sure changes are made
     html = (
-        '<%s class="something" id="a-section-on-something">A Section on something</%s>'
-        % (
-            html_element,
-            html_element,
-        )
+        f'<{html_element} class="something" id="a-section-on-something">A Section on something</{html_element}>'
     )
-    result = '<%s class="something" id="this_page-a-section-on-something">A Section on something</%s>' % (
-        html_element,
-        html_element,
-    )
+    result = f'<{html_element} class="something" id="this_page-a-section-on-something">A Section on something</{html_element}>'
     assert update_anchor_ids(html, "this_page") == result
 
 
@@ -186,3 +162,46 @@ def test_fix_image_src():
     html = '<img src="../../img.png">'
     assert fix_image_src(html, "fr/a/", "fr/print_page/") == '<img src="../../img.png">'
     assert fix_image_src('<img src="../img.png">', "fr/a.html", "fr/print_page.html") == '<img src="../img.png">'
+
+
+def test_fix_href_links_does_not_rewrite_already_fixed_links():
+    # 'a/' becomes '#a', which must not then be treated as the in-page anchor '#a'
+    html = '<a href="a/">x</a><a href="#a">y</a>'
+    assert fix_href_links(html, "this_page", "/") == '<a href="#a">x</a><a href="#this_page-a">y</a>'
+
+
+def test_fix_href_links_url_with_two_hashes():
+    assert fix_href_links('<a href="a/#b#c">x</a>', "p", "/") == '<a href="#a-b#c">x</a>'
+
+
+def test_update_anchor_ids_only_changes_the_id_attribute():
+    assert update_anchor_ids('<h2 class="foo" id="foo">T</h2>', "k") == '<h2 class="foo" id="k-foo">T</h2>'
+
+
+def test_update_anchor_ids_does_not_cross_tags():
+    html = '<h2 class="a">T</h2><div id="d">'
+    assert update_anchor_ids(html, "k") == html
+
+
+def test_fix_tabbed_content():
+    html = '<input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><label for="__tabbed_1_1">C</label>'
+    assert fix_tabbed_content(html, "k") == (
+        '<input checked="checked" id="k-__tabbed_1_1" name="k-__tabbed_1" type="radio">'
+        '<label for="k-__tabbed_1_1">C</label>'
+    )
+    # Attributes of other tags are left alone
+    html = '<input type="checkbox"> <x name="y"><label>L</label><span for="z">'
+    assert fix_tabbed_content(html, "k") == html
+
+
+def test_is_external_relative_paths_starting_with_scheme_like_words():
+    assert is_external("//cdn.example.com/a.js")
+    assert is_external("www.example.com")
+    assert is_external("ftp://example.com")
+    assert not is_external("http-status-codes/")
+    assert not is_external("www-setup/")
+
+
+
+def test_fix_href_links_keeps_empty_anchor():
+    assert fix_href_links('<a href="#">top</a>', "p", "/") == '<a href="#">top</a>'

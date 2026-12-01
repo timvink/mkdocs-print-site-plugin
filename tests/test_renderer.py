@@ -1,0 +1,124 @@
+import re
+from types import SimpleNamespace
+
+import pytest
+
+from mkdocs_print_site_plugin.renderer import Renderer
+
+
+def page(name, html=None, title=None, markdown=True, tags=None):
+    src_path = f"{name}.md" if markdown else f"{name}.html"
+    item = SimpleNamespace(
+        is_page=True,
+        is_section=False,
+        title=title or name.upper(),
+        url=f"{name}/",
+        meta={"tags": tags} if tags else {},
+        file=SimpleNamespace(src_path=src_path, is_documentation_page=lambda: markdown),
+    )
+    if html is not None:
+        item.html = html
+    return item
+
+
+def section(title, children):
+    return SimpleNamespace(is_page=False, is_section=True, title=title, children=children)
+
+
+def link(title):
+    return SimpleNamespace(is_page=False, is_section=False, title=title)
+
+
+def render(items, **options):
+    plugin_config = {
+        "enumerate_headings": True,
+        "enumerate_headings_depth": 6,
+        "toc_depth": 6,
+        "exclude": [],
+        "add_table_of_contents": True,
+        **options,
+    }
+    print_page = SimpleNamespace(url="print_page/", is_page=True, is_section=False)
+    return Renderer(plugin_config, print_page=print_page).write_combined(items + [print_page])
+
+
+def toc_titles(toc):
+    def walk(links):
+        for anchor_link in links:
+            yield anchor_link.title
+            yield from walk(anchor_link.children)
+
+    return list(walk(toc.items))
+
+
+def test_numbering_skips_pages_that_are_left_out():
+    items = [
+        page("a", "<h1 id='a'>A</h1>"),
+        page("excluded", "<h1>Excluded</h1>"),
+        page("typedoc", "<p>generated</p>", markdown=False),
+        page("empty", ""),
+        page("not_rendered"),
+        link("External"),
+        section("Only excluded pages", [page("excluded2", "<h1>X</h1>")]),
+        section("S", [page("b", "<h1 id='b'>B</h1>")]),
+    ]
+    html, toc = render(items, exclude=["excluded*"])
+
+    assert toc_titles(toc) == ["1 A", "2 S", "2.1 B"]
+    assert 'id="b" heading-number="2.1"' in html
+    for left_out in ("Excluded", "generated", "Only excluded pages", "External"):
+        assert left_out not in html
+
+
+def test_adds_missing_h1():
+    html, _ = render([page("a", '<h2 id="x">Sub</h2>'), page("b", "<p>No headings</p>")])
+    assert '<h1 id="a-a">A</h1><h2 id="a-x">Sub</h2>' in html
+    assert '<h1 id="b-b">B</h1><p>No headings</p>' in html
+
+
+def test_toc_depth():
+    items = [section("S", [section("T", [page("a", "<h1>A</h1>")])])]
+    assert toc_titles(render(items, toc_depth=2)[1]) == ["1 S", "1.1 T"]
+    assert toc_titles(render(items, toc_depth=3)[1]) == ["1 S", "1.1 T", "1.1.1 A"]
+    # toc_depth only applies to the table of contents of the print page
+    assert len(toc_titles(render(items, toc_depth=1, add_table_of_contents=False)[1])) == 3
+
+
+def test_enumerate_headings_disabled():
+    html, toc = render([page("a", "<h1>A</h1>")], enumerate_headings=False)
+    assert toc_titles(toc) == ["A"]
+    assert "print-site-enumerate-headings" not in html.split("<style>")[0]
+
+
+@pytest.mark.parametrize(
+    "depth, numbered_headings",
+    [
+        (1, []),
+        (2, ["h2"]),
+        (3, ["h2", "h3"]),
+    ],
+)
+def test_enumerate_headings_depth(depth, numbered_headings):
+    html, toc = render([page("a", "<h1>A</h1>"), section("S", [page("b", "<h1>B</h1>")])], enumerate_headings_depth=depth)
+    styles = html.split("<style>")[1]
+    assert re.findall(r"#a (h\d):before", styles) == numbered_headings
+    # Page b is one level deeper
+    assert re.findall(r"#b (h\d):before", styles) == numbered_headings[:-1]
+    if depth == 1:
+        assert toc_titles(toc) == ["1 A", "2 S", "B"]
+
+
+def test_inner_heading_styles():
+    renderer = Renderer({"enumerate_headings_depth": 3})
+    assert renderer._inner_heading_styles("p", "2.1", level=1) == (
+        ".print-site-enumerate-headings #p h2:before { content: '2.1.' counter(counter-p-2) ' ' }\n"
+        ".print-site-enumerate-headings #p h2 { counter-increment: counter-p-2 }"
+    )
+    styles = Renderer({"enumerate_headings_depth": 3})._inner_heading_styles("p", "1", level=0)
+    assert "#p h2 { counter-reset: counter-p-3; counter-increment: counter-p-2 }" in styles
+    assert "#p h3:before { content: '1.' counter(counter-p-2) '.' counter(counter-p-3) ' ' }" in styles
+
+
+def test_tags():
+    html, _ = render([page("a", "<h1>A</h1>", tags=["one", "two"])])
+    assert "<nav class='md-tags'><span class='md-tag'>one</span><span class='md-tag'>two</span></nav><h1" in html
