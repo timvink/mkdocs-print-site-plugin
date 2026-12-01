@@ -48,7 +48,6 @@ div.print-site-add-full-url section.print-page a[href^="http"]::after{
 }
 @keyframes highlight {
     from { color: orange; }
-    to { color: none; }
 }
 
 
@@ -63,35 +62,26 @@ Print site table of contents styling
     padding-bottom: 2em;
 }
 
-#print-page-toc ul {
-    list-style-position: inside;
-    list-style-type: none;
+#print-site-page #print-page-toc ul,
+#print-site-page #print-page-toc li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
-
-#print-site-page ul {
-    margin-left: 0em;
+#print-site-page #print-page-toc li {
+    margin-top: 0.4em;
+}
+#print-site-page #print-page-toc ul ul {
+    padding-left: 1.5em;
+}
+#print-site-page #print-page-toc a {
+    text-decoration: none;
 }
 
 /* Be able to not print certain elements */
 #print-site-page .print-site-plugin-ignore { display: none;}
 
 @media print {    
-
-    /* included bookmarks on h1 and h2
-    Doesn't work, but included In case Chrome gets support 
-    for these experimental CSS features that define PDF bookmarks */
-    /* #print-site-page h1 {
-        bookmark-level: 1;
-        bookmark-label: content(); 
-        -ah-bookmark-level: 1;
-        -ro-pdf-bookmark-level: 1;
-    }
-    #print-site-page h2 {
-        bookmark-level: 2;
-        bookmark-label: content(); 
-        -ah-bookmark-level: 2;
-        -ro-pdf-bookmark-level: 2;
-    } */
 
     /* Be able to not print certain elements */
     .print-site-plugin-ignore { display: none; }
@@ -140,15 +130,8 @@ Print site table of contents styling
     #print-site-page h6 {
         break-after: avoid;
     }
-    /* Credits https://stackoverflow.com/a/9238898/5525118 */
     #print-site-page h1 {
         page-break-inside: avoid;
-    }
-    #print-site-page h1::after {
-        content: "";
-        /* display: block; */
-        height: 100px;
-        margin-bottom: -100px;
     }
 
     #print-site-page footer { display : none; }

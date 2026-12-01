@@ -3,7 +3,6 @@ Build the MkDocs projects in tests/fixtures/projects and check the print page.
 """
 
 import html
-import logging
 import os
 import re
 import shutil
@@ -94,7 +93,6 @@ def test_no_toc(tmp_path):
     project, _ = build(tmp_path, "basic/mkdocs_no_toc.yml")
     page = read(project, "print_page/index.html")
     assert '<div id="print-page-toc"' not in page
-    assert "generate_toc()" not in page
 
 
 def test_disabled(tmp_path):
@@ -264,18 +262,32 @@ def test_autorefs(tmp_path):
     assert broken_anchor_links(page) == []
 
 
-def test_toc_integrate_without_nav_warns(tmp_path, caplog):
+def print_toc(page_html):
     """
-    With toc.integrate, the print page TOC is empty unless the print page is in the nav.
+    Return the (href, title) pairs of the table of contents at the start of the print page.
     """
-    # mkdocs' logger does not propagate to the root logger that caplog listens on
-    mkdocs_logger = logging.getLogger("mkdocs")
-    mkdocs_logger.addHandler(caplog.handler)
-    try:
-        build(tmp_path, "basic/mkdocs_material_toc_integrate.yml")
-    finally:
-        mkdocs_logger.removeHandler(caplog.handler)
-    assert "toc.integrate" in caplog.text
+    toc = re.search(r'<div id="print-page-toc">(.*?)</div>', page_html, flags=re.DOTALL)
+    assert toc, "no table of contents"
+    return re.findall(r'<a href="#([^"]+)">([^<]+)</a>', toc.group(1))
+
+
+@pytest.mark.parametrize(
+    "mkdocs_yml",
+    [
+        "basic/mkdocs_readthedocs.yml",
+        # The theme renders the page TOC in the left navigation, which is not there for the print page
+        "basic/mkdocs_material_toc_integrate.yml",
+    ],
+)
+def test_toc_does_not_depend_on_theme(tmp_path, mkdocs_yml):
+    """
+    The table of contents is part of the HTML of the print page, for every theme and without JavaScript.
+    """
+    project, _ = build(tmp_path, mkdocs_yml)
+    page = read(project, "print_page/index.html")
+    assert len(print_toc(page)) >= 3
+    assert broken_anchor_links(page) == []
+    assert "print-site.js" not in page
 
 
 def test_custom_theme_without_404_template(tmp_path):
@@ -285,7 +297,7 @@ def test_custom_theme_without_404_template(tmp_path):
     See https://github.com/timvink/mkdocs-print-site-plugin/issues/73
     """
     project, _ = build(tmp_path, "basic/mkdocs_custom_theme.yml")
-    assert 'src="../js/print-site.js"' in read(project, "print_page/index.html")
+    assert '<div id="print-site-page"' in read(project, "print_page/index.html")
 
 
 def test_404_page_keeps_its_own_asset_urls(tmp_path):
@@ -293,7 +305,7 @@ def test_404_page_keeps_its_own_asset_urls(tmp_path):
     The print page should not change the template context of the 404 page.
     """
     project, _ = build(tmp_path, "basic/mkdocs_windmill.yml")
-    assert 'src="/js/print-site.js"' in read(project, "404.html")
+    assert 'href="/css/print-site.css"' in read(project, "404.html")
 
 
 def test_print_page_uses_relative_base_url(tmp_path):
@@ -333,6 +345,7 @@ def test_i18n_print_page_per_language(tmp_path):
     assert "en français" not in en
     assert "Page A en français" in fr
     assert "English page A" not in fr
+    assert print_toc(fr) != print_toc(en)
 
     # A link to 'print_page.md' goes to the print page of the same language
     assert 'href="../print_page/"' in read(project, "a/index.html")
@@ -348,7 +361,6 @@ def test_i18n_print_page_per_language(tmp_path):
     assert 'src="../../img/logo.png"' in fr
 
     # Building each language runs on_config again, which should not add the assets twice
-    assert fr.count("print-site.js") == 1
     assert fr.count("print-site.css") == 1
 
 

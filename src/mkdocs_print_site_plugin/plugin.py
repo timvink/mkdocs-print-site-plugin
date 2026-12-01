@@ -37,16 +37,10 @@ def remove_lazy_loading(html: str) -> str:
     return LAZY_LOADING.sub(r"\1", html)
 
 
-def add_print_site_js_calls(html: str, js_calls: list[str]) -> str:
-    """
-    Call functions from print-site.js once the print page is loaded.
-    """
-    script = (
-        "<script type=\"text/javascript\">document.addEventListener('DOMContentLoaded', function () {"
-        + "".join(f"{call}();" for call in js_calls)
-        + "})</script>"
-    )
-    return html.replace("</head>", script + "</head>", 1)
+# The print page has its own table of contents, so hide the site navigation of mkdocs-material
+# (left sidebar, tabs, search) and the MkDocs theme (top bar). It is part of the page content,
+# so it only applies to the print page, and also with 'include_css: false'.
+HIDE_NAVIGATION_STYLE = "<style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>"
 
 
 def get_blog_structure(config) -> tuple[dict[int, list], set[int]]:
@@ -82,7 +76,7 @@ class PrintSitePlugin(BasePlugin):
 
     State is built up over the events of a build:
 
-    - on_config: template paths, assets added to 'extra_css' and 'extra_javascript'
+    - on_config: template paths, assets added to 'extra_css'
     - on_files: the print page and its renderer
     - on_nav: the navigation, which determines the pages and their order
     - on_page_context: the final HTML of each page, saved as `page.html`
@@ -132,8 +126,6 @@ class PrintSitePlugin(BasePlugin):
         if self.config.get("add_print_site_banner"):
             self.banner_template_path = self._template_path(config, "print_site_banner_template", "print_site_banner.tpl")
 
-        prepend_once(config["extra_javascript"], ["js/print-site.js"])
-
         if self.config.get("include_css"):
             theme_css = get_theme_css(config)
             if theme_css:
@@ -178,19 +170,6 @@ class PrintSitePlugin(BasePlugin):
             logger.warning(
                 "[mkdocs-print-site] The print page only includes the pages that changed "
                 "when using the --dirty option."
-            )
-
-        # With mkdocs-material's 'toc.integrate', the page TOC is rendered inside the
-        # left navigation, which only happens for pages that are in the navigation.
-        if (
-            self.config.get("add_table_of_contents")
-            and not self.config.get("add_to_navigation")
-            and "toc.integrate" in (config.theme.get("features") or [])
-        ):
-            logger.warning(
-                "[mkdocs-print-site] The table of contents on the print page will be empty, "
-                "because mkdocs-material's 'toc.integrate' feature only renders a table of contents "
-                "for pages in the navigation. Set 'add_to_navigation: true' to fix this."
             )
 
     def _template_path(self, config, option: str, default_template: str) -> str:
@@ -315,9 +294,10 @@ class PrintSitePlugin(BasePlugin):
         self._copy_assets(config)
 
         page_children, skipped_pages = get_blog_structure(config)
-        self.print_page.content, self.print_page.toc = self.renderer.write_combined(
+        content, self.print_page.toc = self.renderer.write_combined(
             self.nav.items, page_children=page_children, skipped_pages=skipped_pages
         )
+        self.print_page.content = content + HIDE_NAVIGATION_STYLE
 
         # Build the template context the same way MkDocs does for a regular page
         # See https://github.com/timvink/mkdocs-print-site-plugin/issues/73
@@ -330,21 +310,16 @@ class PrintSitePlugin(BasePlugin):
         html = remove_lazy_loading(html)
         html = self._apply_plugin_compatibility(html, config)
 
-        js_calls = ["remove_material_navigation", "remove_mkdocs_theme_navigation"]
-        if self.config.get("add_table_of_contents"):
-            js_calls.append("generate_toc")
-        html = add_print_site_js_calls(html, js_calls)
-
         write_file(html.encode("utf-8", errors="xmlcharrefreplace"), self.print_page.file.abs_dest_path)
 
     def _copy_assets(self, config) -> None:
-        assets = {"js/print-site.js": os.path.join(HERE, "js", "print-site.js")}
-        if self.config.get("include_css"):
-            assets["css/print-site.css"] = os.path.join(HERE, "css", "print-site.css")
-            theme_css = get_theme_css(config)
-            if theme_css:
-                name, source = theme_css
-                assets[f"css/{name}"] = source
+        if not self.config.get("include_css"):
+            return
+        assets = {"css/print-site.css": os.path.join(HERE, "css", "print-site.css")}
+        theme_css = get_theme_css(config)
+        if theme_css:
+            name, source = theme_css
+            assets[f"css/{name}"] = source
         for destination, source in assets.items():
             copy_file(source, os.path.join(config["site_dir"], destination))
 

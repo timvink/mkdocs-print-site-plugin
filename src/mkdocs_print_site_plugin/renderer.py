@@ -1,3 +1,4 @@
+import html
 import logging
 import re
 
@@ -82,20 +83,20 @@ class Renderer:
             html += f'<section id="print-site-cover-page">{self._render_template(self.cover_page_template_path)}</section>'
         if self.plugin_config.get("add_print_site_banner"):
             html += f'<div id="print-site-banner">{self._render_template(self.banner_template_path)}</div>'
-        if self.plugin_config.get("add_table_of_contents"):
-            html += self._toc()
 
         heading_styles: list[str] = []
         printable = self._printable(nav_items)
         self.printed_keys = self._page_keys(printable)
         items_html, anchor_links = self._render_items(printable, heading_styles)
 
+        if self.plugin_config.get("add_table_of_contents"):
+            anchor_links = self._limit_depth(anchor_links, self.plugin_config.get("toc_depth"))
+            html += self._toc(anchor_links)
+
         html += items_html
         html += "</div>"
         html += "<style>" + "\n".join(heading_styles) + "</style>"
 
-        if self.plugin_config.get("add_table_of_contents"):
-            anchor_links = self._limit_depth(anchor_links, self.plugin_config.get("toc_depth"))
         return html, TableOfContents(anchor_links)
 
     def _printable(self, items: list) -> list:
@@ -253,13 +254,22 @@ class Renderer:
             template = jinja2.Environment().from_string(f.read())
         return template.render(config=self.mkdocs_config, page=self.print_page)
 
-    def _toc(self) -> str:
-        return f"""
-        <section class="print-page">
-            <div id="print-page-toc">
-                <nav role='navigation' class='print-page-toc-nav'>
-                <h1 class='print-page-toc-title'>{self.plugin_config.get("toc_title")}</h1>
-                </nav>
-            </div>
-        </section>
+    def _toc(self, anchor_links: list[AnchorLink]) -> str:
         """
+        The table of contents of the print version, at the start of the print page.
+        """
+        return (
+            '<section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav">'
+            f'<h1 class="print-page-toc-title">{self.plugin_config.get("toc_title")}</h1>'
+            f"{self._toc_list(anchor_links)}</nav></div></section>"
+        )
+
+    @staticmethod
+    def _toc_list(anchor_links: list[AnchorLink]) -> str:
+        if not anchor_links:
+            return ""
+        items = "".join(
+            f'<li><a href="#{link.id}">{html.escape(link.title, quote=False)}</a>{Renderer._toc_list(link.children)}</li>'
+            for link in anchor_links
+        )
+        return f"<ul>{items}</ul>"

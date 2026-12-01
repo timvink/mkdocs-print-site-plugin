@@ -84,6 +84,20 @@ def test_toc_depth():
     assert len(toc_titles(render(items, toc_depth=1, add_table_of_contents=False)[1])) == 3
 
 
+def test_toc_html():
+    items = [page("a", "<h1>A</h1>", title="A & B"), section("S", [section("T", [page("b", "<h1>B</h1>")])])]
+    html, _ = render(items, toc_depth=2, toc_title="Contents")
+    assert (
+        '<h1 class="print-page-toc-title">Contents</h1>'
+        '<ul><li><a href="#a">1 A &amp; B</a></li>'
+        '<li><a href="#section-2">2 S</a><ul><li><a href="#section-2-1">2.1 T</a></li></ul></li></ul>'
+    ) in html
+    # The table of contents comes before the pages
+    assert html.index('id="print-page-toc"') < html.index("<h1>A</h1>")
+
+    assert 'id="print-page-toc"' not in render(items, add_table_of_contents=False)[0]
+
+
 def test_enumerate_headings_disabled():
     html, toc = render([page("a", "<h1>A</h1>")], enumerate_headings=False)
     assert toc_titles(toc) == ["A"]
