@@ -4,8 +4,8 @@ import re
 import re as regex_module
 import sys
 
+from mkdocs.commands.build import get_context
 from mkdocs.config import config_options
-from mkdocs.exceptions import PluginError
 from mkdocs.plugins import BasePlugin
 from mkdocs.structure.files import File
 from mkdocs.structure.pages import Page
@@ -144,7 +144,9 @@ class PrintSitePlugin(BasePlugin):
                 config["extra_css"] = ["css/%s" % file] + config["extra_css"]
             else:
                 msg = f"[mkdocs-print-site] Theme '{get_theme_name(config)}' not yet supported\n"
-                msg += "which means print margins and page breaks might be off. Feel free to open an issue!"
+                msg += "which means print margins and page breaks might be off. Feel free to open an issue!\n"
+                msg += "For a custom theme, set the 'include_css: false' option and add your own CSS "
+                msg += "using 'extra_css' in mkdocs.yml."
                 logger.warning(msg)
 
             # Add pointer to print-site css files
@@ -197,6 +199,9 @@ class PrintSitePlugin(BasePlugin):
 
         # Save the (order of) pages and sections in the navigation before adding the print page
         self.renderer.items = nav.items
+        # Needed to build a template context for themes without a 404.html (see on_post_build)
+        self.nav = nav
+        self.files = files
 
         # Optionally add the print page to the site navigation
         if self.config.get("add_to_navigation"):
@@ -263,8 +268,8 @@ class PrintSitePlugin(BasePlugin):
         # has incorrect 'extra_css' and 'extra_js' paths
         # leading to breaking the print page
         # at random (when sitemap.xml was rendered last)
-        # we're assuming here all templates have a 404.html template
-        # print(f"\nName: {template_name}\nContext: {context.get('extra_css')}")
+        # Themes without a 404.html template (such as a custom theme with only
+        # a main.html) get a context built in on_post_build instead.
         if template_name == "404.html":
             self.context = context
             # Make sure paths are OK
@@ -287,10 +292,10 @@ class PrintSitePlugin(BasePlugin):
             return
 
         if len(self.context) == 0:
-            msg = "Could not find a template context.\n"
-            msg += "Report an issue at https://github.com/timvink/mkdocs-print-site-plugin\n"
-            msg += f"And mention the template you're using: {get_theme_name(config)}"
-            raise PluginError(msg)
+            # The theme has no 404.html template (e.g. a custom theme using 'theme.name: null')
+            # Build the context for the print page the same way MkDocs does for regular pages.
+            # See https://github.com/timvink/mkdocs-print-site-plugin/issues/73
+            self.context = get_context(self.nav, self.files, config, self.print_page)
 
         # Add print-site.js
         js_output_base_path = os.path.join(config["site_dir"], "js")

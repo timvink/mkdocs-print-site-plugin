@@ -360,3 +360,14 @@ def test_toc_integrate_without_nav_warns(tmp_path, caplog):
     finally:
         mkdocs_logger.removeHandler(caplog.handler)
     assert "toc.integrate" in caplog.text
+
+
+def test_custom_theme_without_404_template(tmp_path):
+    """
+    A custom theme (theme.name: null) with only a main.html has no 404.html template.
+
+    See https://github.com/timvink/mkdocs-print-site-plugin/issues/73
+    """
+    prj_path = check_build(tmp_path, "basic/mkdocs_custom_theme.yml")
+    assert text_in_page(prj_path, "print_page/index.html", 'id="index-homepage"')
+    assert text_in_page(prj_path, "print_page/index.html", 'src="../js/print-site.js"')
