@@ -331,3 +331,17 @@ def test_basic_build99(tmp_path):
     )
     assert text_in_page(prj_path, "print_page/index.html", '<h1 id="a-a">A')
     assert text_in_page(prj_path, "print_page/index.html", '<h1 id="z-z">Z')
+
+
+def test_toc_integrate_without_nav_warns(tmp_path, caplog):
+    """
+    With toc.integrate, the print page TOC is empty unless the print page is in the nav.
+    """
+    # mkdocs' logger does not propagate to the root logger that caplog listens on
+    mkdocs_logger = logging.getLogger("mkdocs")
+    mkdocs_logger.addHandler(caplog.handler)
+    try:
+        check_build(tmp_path, "basic/mkdocs_material_toc_integrate.yml")
+    finally:
+        mkdocs_logger.removeHandler(caplog.handler)
+    assert "toc.integrate" in caplog.text

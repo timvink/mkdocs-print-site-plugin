@@ -89,6 +89,19 @@ class PrintSitePlugin(BasePlugin):
             msg += "when using the --dirtyreload option."
             logger.warning(msg)
 
+        # With mkdocs-material's 'toc.integrate', the page TOC is rendered inside the
+        # left navigation, which only happens for pages that are in the navigation.
+        theme_features = config.theme.get("features") or []
+        if (
+            self.config.get("add_table_of_contents")
+            and not self.config.get("add_to_navigation")
+            and "toc.integrate" in theme_features
+        ):
+            msg = "[mkdocs-print-site] The table of contents on the print page will be empty, "
+            msg += "because mkdocs-material's 'toc.integrate' feature only renders a table of contents "
+            msg += "for pages in the navigation. Set 'add_to_navigation: true' to fix this."
+            logger.warning(msg)
+
         # Get abs path to cover_page_template
         self.cover_page_template_path = ""
         if self.config.get("add_cover_page"):
