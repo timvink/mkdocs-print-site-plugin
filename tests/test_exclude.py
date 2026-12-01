@@ -3,21 +3,22 @@ import pytest
 from mkdocs_print_site_plugin.exclude import exclude
 
 
-def test_exclude():
-
-    with pytest.raises(AssertionError):
-        exclude("fsdfs", "not a list")
-
-    globs = ["index.md"]
-    assert exclude("index.md", globs)
-
-    globs = ["*.md"]
-    assert exclude("index.md", globs)
-    assert exclude("folder/index.md", globs)
-    assert exclude("folder\\index.md", globs)
-
-    globs = ["folder/*"]
-    assert exclude("folder/index.md", globs)
-    assert exclude("folder/index.md", ["folder"])
-    assert not exclude("subfolder/index.md", globs)
-    assert not exclude("subfolder", globs)
+@pytest.mark.parametrize(
+    "path, patterns, excluded",
+    [
+        ("index.md", [], False),
+        ("index.md", ["index.md"], True),
+        ("index.md", ["*.md"], True),
+        ("folder/index.md", ["*.md"], True),
+        ("folder\\index.md", ["*.md"], True),
+        ("folder/index.md", ["folder/*"], True),
+        ("folder/index.md", ["folder"], True),
+        ("folder/index.md", ["folder/"], True),
+        ("a/folder/index.md", ["*/folder"], True),
+        ("subfolder/index.md", ["folder/*"], False),
+        ("subfolder/index.md", ["folder/"], False),
+        ("folder.md", ["folder/"], False),
+    ],
+)
+def test_exclude(path, patterns, excluded):
+    assert exclude(path, patterns) == excluded

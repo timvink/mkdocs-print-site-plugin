@@ -9,41 +9,20 @@ import fnmatch
 
 def exclude(path: str, exclude_patterns: list[str]) -> bool:
     """
-    Check if a path should be excluded based on a list of patterns.
+    Check if a path matches one of the glob patterns, or is inside a folder that does.
 
-    Args:
-        path: The path to check
-        exclude_patterns: List of glob patterns to exclude
-
-    Returns:
-        True if the path should be excluded, False otherwise
+    A pattern ending with '/' matches a folder and everything in it.
     """
-    assert isinstance(path, str)
-    assert isinstance(exclude_patterns, list)
-
-    if not exclude_patterns:
-        return False
-
-    # Normalize path separators to handle both Windows and Unix paths
     path = path.replace("\\", "/")
+    parts = path.split("/")
+    parent_folders = ["/".join(parts[:i]) for i in range(1, len(parts))]
 
     for pattern in exclude_patterns:
-        # Normalize pattern separators
         pattern = pattern.replace("\\", "/")
-
-        # Check for directory patterns (ending with /)
         if pattern.endswith("/"):
-            if path.startswith(pattern) or path.startswith(pattern[:-1] + "/"):
+            if path.startswith(pattern):
                 return True
-        # Regular glob pattern matching
-        elif fnmatch.fnmatch(path, pattern):
+        elif fnmatch.fnmatch(path, pattern) or any(fnmatch.fnmatch(folder, pattern) for folder in parent_folders):
             return True
-        # Check if path is in a directory that matches the pattern
-        elif "/" in path:
-            path_parts = path.split("/")
-            for i in range(1, len(path_parts)):
-                partial_path = "/".join(path_parts[:i])
-                if fnmatch.fnmatch(partial_path, pattern) or partial_path == pattern:
-                    return True
 
     return False
