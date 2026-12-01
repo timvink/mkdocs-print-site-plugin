@@ -14,9 +14,16 @@ The print-site banner
 }
 
 /* Enumerate figures */
+.print-site-enumerate-figures {
+    counter-reset: figurecounter;
+}
 .print-site-enumerate-figures figcaption:before {
     counter-increment: figurecounter;
     content: "Figure " counter(figurecounter) ": ";
+}
+/* Keep the number on the same line as a caption in a paragraph, like from pymdownx.blocks.caption */
+.print-site-enumerate-figures figcaption > p:first-child {
+    display: inline;
 }
 
 
@@ -115,11 +122,19 @@ Print site table of contents styling
     #print-site-page p, 
     #print-site-page pre, 
     #print-site-page blockquote, 
+    #print-site-page figure,
     #print-site-page .tabbed-set {
         page-break-inside: avoid;
     }
 
     /* Avoid a page break immediately after a heading */
+    #print-site-page h2,
+    #print-site-page h3,
+    #print-site-page h4,
+    #print-site-page h5,
+    #print-site-page h6 {
+        break-after: avoid;
+    }
     /* Credits https://stackoverflow.com/a/9238898/5525118 */
     #print-site-page h1 {
         page-break-inside: avoid;

@@ -12,6 +12,7 @@ MkDocs page URLs have no leading slash, for example 'a/' or 'a.html' (see 'use_d
 """
 
 import html
+import itertools
 import posixpath
 import re
 from os.path import splitext
@@ -22,9 +23,9 @@ EXTERNAL_URL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|www\.)", flags=re.IGNORECA
 
 # Example in https://regex101.com/r/rMAHrE/520
 HREF_LINK = re.compile(r"<a\s+([^>]*?\s+)?href=\"(.*?)\"", flags=re.IGNORECASE)
-ANCHOR_ID = re.compile(r"(<(?:h[1-6]|sup|li)\b[^>]*?\sid=\")([^\"]*)(\")", flags=re.IGNORECASE)
-INPUT_TAG = re.compile(r"<input\b[^>]*>", flags=re.IGNORECASE)
-INPUT_ID_OR_NAME = re.compile(r"(\s(?:id|name)=\")([^\"]*)(\")", flags=re.IGNORECASE)
+ELEMENT_ID = re.compile(r"(<[a-z][a-z0-9-]*\b[^>]*?\sid=\")([^\"]*)(\")", flags=re.IGNORECASE)
+INPUT_NAME = re.compile(r"(<input\b[^>]*?\sname=\")([^\"]*)(\")", flags=re.IGNORECASE)
+CODE_BLOCK_WITHOUT_ID = re.compile(r"<div class=\"([^\"]*\bhighlight\b[^\"]*)\">", flags=re.IGNORECASE)
 LABEL_FOR = re.compile(r"(<label\b[^>]*?\sfor=\")([^\"]*)(\")", flags=re.IGNORECASE)
 IMG_SRC = re.compile(r"(<img\b[^>]*?\ssrc=\")([^\">]+)(\")", flags=re.IGNORECASE)
 
@@ -133,17 +134,31 @@ def fix_href_links(page_html: str, page_key: str, page_url: str, print_page_url:
 
 def update_anchor_ids(page_html: str, page_key: str) -> str:
     """
-    Changes ids to make sure they are unique within the print page.
+    Changes ids to make sure they are unique within the print page, like links to them (see `fix_href_links`).
 
     For example, changes id="anchor" to id="pagename-anchor".
-    Only for the tags that are targets of links: headings, and footnotes (sup and li).
     """
-    return _prefix_attribute_value(ANCHOR_ID, page_html, f"{page_key}-")
+    return _prefix_attribute_value(ELEMENT_ID, page_html, f"{page_key}-")
+
+
+def add_code_block_ids(page_html: str, page_key: str) -> str:
+    """
+    Give each code block a unique id.
+
+    mkdocs-material's copy button and code annotations find a code block by the id of its closest parent,
+    which on the print page is the section of the page, shared by all code blocks of a page.
+    """
+    counter = itertools.count(1)
+    return CODE_BLOCK_WITHOUT_ID.sub(
+        lambda m: f'<div class="{m.group(1)}" id="{page_key}-__highlight_{next(counter)}">', page_html
+    )
 
 
 def fix_tabbed_content(page_html: str, page_key: str) -> str:
     """
     Make the linked <input> and <label> elements of tabbed content unique within the print page.
+
+    The id of the <input> is changed by `update_anchor_ids`.
 
     <input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio">
     <label for="__tabbed_1_1">C</label>
@@ -153,9 +168,7 @@ def fix_tabbed_content(page_html: str, page_key: str) -> str:
     <input checked="checked" id="{page_key}-__tabbed_1_1" name="{page_key}-__tabbed_1" type="radio">
     <label for="{page_key}-__tabbed_1_1">C</label>
     """
-    page_html = INPUT_TAG.sub(
-        lambda m: _prefix_attribute_value(INPUT_ID_OR_NAME, m.group(), f"{page_key}-"), page_html
-    )
+    page_html = _prefix_attribute_value(INPUT_NAME, page_html, f"{page_key}-")
     return _prefix_attribute_value(LABEL_FOR, page_html, f"{page_key}-")
 
 
@@ -187,6 +200,7 @@ def fix_internal_links(page_html: str, page_url: str, print_page_url: str, headi
     page_html = fix_href_links(page_html, page_key, page_url, print_page_url)
     page_html = update_anchor_ids(page_html, page_key)
     page_html = fix_tabbed_content(page_html, page_key)
+    page_html = add_code_block_ids(page_html, page_key)
     page_html = fix_image_src(page_html, page_url, print_page_url)
 
     return f'<section class="print-page" id="{page_key}" heading-number="{heading_number}">{page_html}</section>'

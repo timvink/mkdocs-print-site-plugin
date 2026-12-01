@@ -12,7 +12,7 @@
 
 ## Features :star2:
 
-- Support for [mkdocs-material](https://github.com/squidfunk/mkdocs-material) theme, including features like instant loading, dark color themes and certain plugins (f.e. the [tags](https://squidfunk.github.io/mkdocs-material/plugins/tags/) plugin)
+- Support for [mkdocs-material](https://github.com/squidfunk/mkdocs-material) theme, including features like instant loading, dark color themes, all the [reference](https://squidfunk.github.io/mkdocs-material/reference/) features (content tabs, annotations, diagrams, ...), and the [blog](https://squidfunk.github.io/mkdocs-material/plugins/blog/), [privacy](https://squidfunk.github.io/mkdocs-material/plugins/privacy/), [tags](https://squidfunk.github.io/mkdocs-material/plugins/tags/), [projects](https://squidfunk.github.io/mkdocs-material/plugins/projects/) and other built-in [plugins](https://squidfunk.github.io/mkdocs-material/plugins/)
 - Support for [mkdocs-materialx](https://github.com/jaywhj/mkdocs-materialx) theme
 - Support for [readthedocs](https://www.mkdocs.org/user-guide/choosing-your-theme/#readthedocs) theme
 - Support for pagination in PDFs

@@ -360,3 +360,87 @@ def test_i18n_site_url_per_language(tmp_path):
     assert '<link rel="canonical" href="https://example.fr/docs/fr/print_page/">' in read(
         project, "fr/print_page/index.html"
     )
+
+
+def test_material_blog(tmp_path):
+    """
+    Blog posts are not in the navigation, and the blog page lists them with a template.
+
+    The print page shows the posts after the blog page, like the blog: newest first.
+    The archive and category views only list posts, and are left out.
+    """
+    project, result = build(tmp_path, "material_blog/mkdocs.yml")
+    page = read(project, "print_page/index.html")
+    assert "last* plugin" not in result.output
+    assert "Rest of the first post" in page
+    assert page.index("My second post") < page.index("My first post")
+    assert 'heading-number="2.1"' in page
+    assert "Archive" not in page.split('id="print-site-page"')[1]
+    assert broken_anchor_links(page) == []
+
+
+def test_material_group_plugin_does_not_trigger_order_warning(tmp_path):
+    """
+    mkdocs-material's group plugin adds the plugins it enables after all other plugins.
+    """
+    _, result = build(tmp_path, "basic/mkdocs_material_group.yml")
+    assert "last* plugin" not in result.output
+
+
+def test_material_reference(tmp_path):
+    """
+    The features of the mkdocs-material reference end up on the print page, with unique ids per page.
+
+    See https://squidfunk.github.io/mkdocs-material/reference/
+    """
+    project, _ = build(tmp_path, "material_reference/mkdocs.yml")
+    page = read(project, "print_page/index.html")
+    features = [
+        # Admonitions, collapsible blocks
+        'class="admonition note"',
+        '<details class="warning">',
+        '<details class="tip" open="open">',
+        # Buttons, with a link to another page
+        'class="md-button md-button--primary"',
+        '<a class="md-button" href="#content"',
+        # Formatting
+        '<del class="critic">',
+        '<ins class="critic">',
+        '<mark class="critic">',
+        "<ins>inserted</ins>",
+        "<mark>marked text</mark>",
+        "<del>strikethrough</del>",
+        'class="keys"',
+        # Icons and emojis, lists, tooltips
+        'class="twemoji"',
+        'class="task-list-item"',
+        "<dl>",
+        '<abbr title="Hyper Text Markup Language">HTML</abbr>',
+        # Data tables, diagrams, grids, math
+        "<table>",
+        'class="mermaid"',
+        'class="grid cards"',
+        'class="arithmatex"',
+        # Images, relative to the print page
+        'src="../images/light.png#only-light"',
+        'src="../images/dark.png#only-dark"',
+        "<figcaption>",
+        # Code blocks
+        'class="filename"',
+        'class="linenos"',
+        'class="hll"',
+        "# (1)!",
+    ]
+    missing = [feature for feature in features if feature not in page]
+    assert missing == []
+    # Content tabs, annotations and footnotes on several pages get unique ids
+    for page_key in ["index", "content", "code"]:
+        assert f'name="{page_key}-__tabbed_1"' in page
+        assert f'id="{page_key}-fn:1"' in page
+    assert page.count('class="annotate"') == 2
+    # Code line anchors ('anchor_linenums') and the code blocks themselves, for the copy button
+    assert 'id="code-__codelineno-0-1"' in page
+    assert 'id="code-__highlight_1"' in page
+    assert broken_anchor_links(page) == []
+    ids = re.findall(r"\bid=\"([^\"]+)\"", page)
+    assert [i for i in set(ids) if ids.count(i) > 1] == []
