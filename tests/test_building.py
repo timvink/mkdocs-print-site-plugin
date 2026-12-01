@@ -506,3 +506,21 @@ def test_material_reference(tmp_path):
     assert broken_anchor_links(page) == []
     ids = re.findall(r"\sid=\"([^\"]+)\"", page)
     assert [i for i in set(ids) if ids.count(i) > 1] == []
+
+
+def test_default_cover_page_and_banner(tmp_path):
+    project, _ = build(
+        tmp_path,
+        "basic/mkdocs.yml",
+        plugin_options={"add_cover_page": "true", "add_print_site_banner": "true", "add_full_urls": "true"},
+    )
+    page = read(project, "print_page/index.html")
+    assert '<section id="print-site-cover-page">' in page
+    assert '<div id="print-site-banner">' in page
+    assert 'class="print-site-add-full-url' in page
+
+
+def test_dirty_build_warns(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr("sys.argv", ["mkdocs", "build", "--dirty"])
+    build(tmp_path, "basic/mkdocs.yml")
+    assert "only includes the pages that changed" in caplog.text

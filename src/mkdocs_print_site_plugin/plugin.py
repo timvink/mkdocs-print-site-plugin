@@ -337,6 +337,7 @@ class PrintSitePlugin(BasePlugin):
             yield
             return
 
+        # mkdocs-static-i18n sets it for every page, restore it after rendering the print page
         page_alternates = config.extra.__dict__.get("alternate")
         print_page_url = self.print_file.url.removeprefix(get_i18n_locale_dir(config) + "/")
         locales = {lang.locale for lang in i18n.config.languages if lang.build and not lang.fixed_link}
@@ -344,10 +345,7 @@ class PrintSitePlugin(BasePlugin):
         try:
             yield
         finally:
-            if page_alternates is None:
-                del config.extra.alternate
-            else:
-                config.extra.alternate = page_alternates
+            config.extra.alternate = page_alternates
 
     def _apply_plugin_compatibility(self, html: str, config) -> str:
         """
