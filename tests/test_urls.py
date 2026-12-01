@@ -173,6 +173,26 @@ def test_fix_href_links_url_with_two_hashes():
     assert fix_href_links('<a href="a/#b#c">x</a>', "p", "/") == '<a href="#a-b#c">x</a>'
 
 
+@pytest.mark.parametrize(
+    "href, page_url, print_page_url, result",
+    [
+        ("../z/#x", "a/", "print_page/", "../z/#x"),
+        ("../sub/z/", "a/", "print_page/", "../sub/z/"),
+        ("../", "a/", "print_page/", ".."),
+        ("z.html#x", "a.html", "print_page.html", "z.html#x"),
+        ("../z/", "fr/a/", "fr/print_page/", "../z/"),
+    ],
+)
+def test_fix_href_links_to_pages_not_on_the_print_page(href, page_url, print_page_url, result):
+    html = f'<a href="{href}">x</a>'
+    assert fix_href_links(html, "a", page_url, print_page_url, printed_keys={"a"}) == f'<a href="{result}">x</a>'
+
+
+def test_fix_href_links_to_pages_on_the_print_page():
+    html = '<a href="../b/#y">y</a>'
+    assert fix_href_links(html, "a", "a/", "print_page/", printed_keys={"a", "b"}) == '<a href="#b-y">y</a>'
+
+
 def test_update_anchor_ids_only_changes_the_id_attribute():
     assert update_anchor_ids('<h2 class="foo" id="foo">T</h2>', "k") == '<h2 class="foo" id="k-foo">T</h2>'
 

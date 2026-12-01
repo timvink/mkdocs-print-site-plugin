@@ -86,7 +86,9 @@ class Renderer:
             html += self._toc()
 
         heading_styles: list[str] = []
-        items_html, anchor_links = self._render_items(self._printable(nav_items), heading_styles)
+        printable = self._printable(nav_items)
+        self.printed_keys = self._page_keys(printable)
+        items_html, anchor_links = self._render_items(printable, heading_styles)
 
         html += items_html
         html += "</div>"
@@ -130,6 +132,18 @@ class Renderer:
                 printable.append((item, self._printable(self.page_children.get(id(item), []))))
         return printable
 
+    @staticmethod
+    def _page_keys(items: list) -> set[str]:
+        """
+        Return the page keys of the pages in (item, children) pairs from `_printable`.
+        """
+        keys = set()
+        for item, children in items:
+            if item.is_page:
+                keys.add(get_page_key(item.url))
+            keys |= Renderer._page_keys(children)
+        return keys
+
     def _render_items(
         self, items: list, heading_styles: list[str], level: int = 0, prefix: str = ""
     ) -> tuple[str, list[AnchorLink]]:
@@ -157,7 +171,11 @@ class Renderer:
             else:
                 item_id = get_page_key(item.url)
                 items_html += fix_internal_links(
-                    nest_headings(self._page_html(item, item_id), level), item.url, print_page_url=self.print_page.url, heading_number=number
+                    nest_headings(self._page_html(item, item_id), level),
+                    item.url,
+                    print_page_url=self.print_page.url,
+                    heading_number=number,
+                    printed_keys=self.printed_keys,
                 )
                 heading_styles.append(self._inner_heading_styles(item_id, number, level))
                 children_html, children_links = self._render_items(children, heading_styles, level + 1, number + ".")

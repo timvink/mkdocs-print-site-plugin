@@ -52,7 +52,7 @@ def broken_anchor_links(page_html):
     """
     Return the in-page links of the print page content that point to an id that does not exist.
     """
-    ids = set(re.findall(r"\bid=[\"']([^\"']+)[\"']", page_html))
+    ids = set(re.findall(r"\sid=[\"']([^\"']+)[\"']", page_html))
     content = page_html[page_html.find('id="print-site-page"') :]
     hrefs = {html.unescape(href) for href in re.findall(r"<a\b[^>]*\bhref=[\"']#([^\"']+)[\"']", content)}
     return sorted(hrefs - ids)
@@ -161,6 +161,9 @@ def test_exclude(tmp_path):
     assert "rrI1f2gYE8V4" not in page
     assert "d1231dct9dkqwn2" not in page
     assert 'id="z"' not in page
+    # Links to excluded pages go to the page itself
+    assert broken_anchor_links(page) == []
+    assert '<a href="../z/">page z</a>' in page
 
     # Elements with this class are hidden with CSS
     assert (
@@ -489,5 +492,5 @@ def test_material_reference(tmp_path):
     assert 'id="code-__codelineno-0-1"' in page
     assert 'id="code-__highlight_1"' in page
     assert broken_anchor_links(page) == []
-    ids = re.findall(r"\bid=\"([^\"]+)\"", page)
+    ids = re.findall(r"\sid=\"([^\"]+)\"", page)
     assert [i for i in set(ids) if ids.count(i) > 1] == []
