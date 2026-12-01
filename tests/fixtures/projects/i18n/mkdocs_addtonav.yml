@@ -13,5 +13,7 @@ plugins:
             name: English
           - locale: fr
             name: Français
+            nav_translations:
+              Print Site: Imprimer
     - print-site:
         add_to_navigation: true

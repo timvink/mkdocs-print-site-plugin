@@ -6,7 +6,7 @@ import sys
 
 from mkdocs.commands.build import get_context
 from mkdocs.config import config_options
-from mkdocs.plugins import BasePlugin, event_priority
+from mkdocs.plugins import BasePlugin, CombinedEvent, event_priority
 from mkdocs.structure.files import File
 from mkdocs.structure.pages import Page
 from mkdocs.utils import copy_file, get_relative_url, write_file
@@ -207,18 +207,13 @@ class PrintSitePlugin(BasePlugin):
 
         return files
 
-    # Run after mkdocs-static-i18n (priority -100) has reconfigured the navigation
-    @event_priority(-110)
-    def on_nav(self, nav, config, files, **kwargs):
+    def _on_nav(self, nav, config, files):
         """
         The nav event is called after the site navigation is created.
 
         Can be used to alter the site navigation.
         See https://www.mkdocs.org/user-guide/plugins/#on_nav.
         """
-        if not self.config.get("enabled"):
-            return nav
-
         # Save the (order of) pages and sections in the navigation before adding the print page
         self.renderer.items = nav.items
         # Needed to build a template context for themes without a 404.html (see on_post_build)
@@ -231,6 +226,23 @@ class PrintSitePlugin(BasePlugin):
             nav.pages.append(self.print_page)
 
         return nav
+
+    def _on_nav_default(self, nav, config, files, **kwargs):
+        if not self.config.get("enabled") or get_i18n_plugin(config):
+            return nav
+        return self._on_nav(nav, config, files)
+
+    # mkdocs-static-i18n (priority -100) replaces and translates the navigation
+    @event_priority(-110)
+    def _on_nav_after_i18n(self, nav, config, files, **kwargs):
+        i18n = get_i18n_plugin(config)
+        if not self.config.get("enabled") or not i18n:
+            return nav
+        nav_translations = i18n.current_language_config.nav_translations or {}
+        self.print_page.title = nav_translations.get(self.print_page.title, self.print_page.title)
+        return self._on_nav(nav, config, files)
+
+    on_nav = CombinedEvent(_on_nav_default, _on_nav_after_i18n)
 
     def on_page_content(self, html, page, config, files, **kwargs):
         """
@@ -353,7 +365,7 @@ class PrintSitePlugin(BasePlugin):
         i18n = get_i18n_plugin(config)
         alternates = getattr(i18n, "extra_alternate", None)
         if alternates:
-            page_alternates = getattr(config.extra, "alternate", None)
+            page_alternates = config.extra.__dict__.get("alternate")
             print_page_url = self.print_file.url.removeprefix(get_i18n_locale_dir(config) + "/")
             locales = {lang.locale for lang in i18n.config.languages if lang.build and not lang.fixed_link}
             config.extra.alternate = get_print_page_alternates(alternates, print_page_url, locales)
@@ -362,7 +374,10 @@ class PrintSitePlugin(BasePlugin):
         html = template.render(self.context)
 
         if alternates:
-            config.extra.alternate = page_alternates
+            if page_alternates is None:
+                del config.extra.alternate
+            else:
+                config.extra.alternate = page_alternates
 
         # Remove lazy loading attributes from images
         # https://regex101.com/r/HVpKPs/1

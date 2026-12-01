@@ -420,6 +420,9 @@ def test_i18n_add_to_navigation(tmp_path):
     assert text_in_page(prj_path, "index.html", 'href="print_page/"')
     assert text_in_page(prj_path, "fr/index.html", 'href="print_page/"')
     assert text_in_page(prj_path, "fr/print_page/index.html", "Page A en français")
+    # The print page title follows the 'nav_translations' of mkdocs-static-i18n
+    assert text_in_page(prj_path, "fr/index.html", "Imprimer")
+    assert not text_in_page(prj_path, "index.html", "Imprimer")
 
 
 def test_i18n_no_directory_urls(tmp_path):
