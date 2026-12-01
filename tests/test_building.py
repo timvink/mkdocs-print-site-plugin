@@ -371,3 +371,16 @@ def test_custom_theme_without_404_template(tmp_path):
     prj_path = check_build(tmp_path, "basic/mkdocs_custom_theme.yml")
     assert text_in_page(prj_path, "print_page/index.html", 'id="index-homepage"')
     assert text_in_page(prj_path, "print_page/index.html", 'src="../js/print-site.js"')
+
+
+def test_material_privacy_plugin(tmp_path):
+    """
+    The privacy plugin should also replace external assets on the print page.
+
+    See https://github.com/timvink/mkdocs-print-site-plugin/issues/101
+    """
+    prj_path = check_build(tmp_path, "basic/mkdocs_material_privacy.yml")
+    # Material loads Google Fonts by default, which the privacy plugin self-hosts
+    assert text_in_page(prj_path, "index.html", "assets/external/fonts.googleapis.com")
+    assert not text_in_page(prj_path, "print_page/index.html", "https://fonts.googleapis.com")
+    assert text_in_page(prj_path, "print_page/index.html", r'href="\.\./assets/external/fonts\.googleapis\.com')

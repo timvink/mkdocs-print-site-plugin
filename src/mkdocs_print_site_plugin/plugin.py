@@ -6,7 +6,7 @@ import sys
 
 from mkdocs.commands.build import get_context
 from mkdocs.config import config_options
-from mkdocs.plugins import BasePlugin
+from mkdocs.plugins import BasePlugin, event_priority
 from mkdocs.structure.files import File
 from mkdocs.structure.pages import Page
 from mkdocs.utils import copy_file, get_relative_url, write_file
@@ -282,6 +282,8 @@ class PrintSitePlugin(BasePlugin):
                     get_relative_url(str(f), self.print_page.file.url) for f in config.get("extra_javascript")
                 ]
 
+    # Run before mkdocs-material's privacy plugin (priority 50) finishes downloading external assets
+    @event_priority(60)
     def on_post_build(self, config, **kwargs):
         """
         The post_build event does not alter any variables. Use this event to call post-build scripts.
@@ -442,6 +444,14 @@ class PrintSitePlugin(BasePlugin):
         htmls[0] = htmls[0].replace('href="//', f'href="{base_url}')
         htmls[0] = htmls[0].replace('src="//', f'src="{base_url}')
         html = "</head>".join(htmls)
+
+        # Compatibility with mkdocs-material's privacy plugin
+        # It replaces external assets with local copies in the on_post_page event,
+        # which is skipped for the print page.
+        # Details https://github.com/timvink/mkdocs-print-site-plugin/issues/101
+        for name, plugin in config.get("plugins", {}).items():
+            if name.split(" #")[0] in ("privacy", "material/privacy"):
+                html = plugin.on_post_page(html, page=self.print_page, config=config) or html
 
         # Determine calls to required javascript functions
         js_calls = "remove_material_navigation();"

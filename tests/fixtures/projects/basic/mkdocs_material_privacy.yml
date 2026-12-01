@@ -1,0 +1,17 @@
+site_name: Test
+
+theme:
+    name: material
+
+plugins:
+    - privacy
+    - print-site
+
+nav:
+    - Home: index.md
+    - Page Z: z.md
+    - Page A: a.md
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
