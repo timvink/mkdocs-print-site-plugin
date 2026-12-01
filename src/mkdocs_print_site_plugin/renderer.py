@@ -256,7 +256,7 @@ class Renderer:
     def _toc(self) -> str:
         return f"""
         <section class="print-page">
-            <div id="print-page-toc" data-toc-depth="{self.plugin_config.get("toc_depth")}">
+            <div id="print-page-toc">
                 <nav role='navigation' class='print-page-toc-nav'>
                 <h1 class='print-page-toc-title'>{self.plugin_config.get("toc_title")}</h1>
                 </nav>
