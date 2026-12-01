@@ -101,9 +101,9 @@ def test_enumerate_headings_disabled():
 def test_enumerate_headings_depth(depth, numbered_headings):
     html, toc = render([page("a", "<h1>A</h1>"), section("S", [page("b", "<h1>B</h1>")])], enumerate_headings_depth=depth)
     styles = html.split("<style>")[1]
-    assert re.findall(r"#a (h\d):before", styles) == numbered_headings
+    assert re.findall(r'\[id="a"\] (h\d):before', styles) == numbered_headings
     # Page b is one level deeper
-    assert re.findall(r"#b (h\d):before", styles) == numbered_headings[:-1]
+    assert re.findall(r'\[id="b"\] (h\d):before', styles) == numbered_headings[:-1]
     if depth == 1:
         assert toc_titles(toc) == ["1 A", "2 S", "B"]
 
@@ -111,12 +111,24 @@ def test_enumerate_headings_depth(depth, numbered_headings):
 def test_inner_heading_styles():
     renderer = Renderer({"enumerate_headings_depth": 3})
     assert renderer._inner_heading_styles("p", "2.1", level=1) == (
-        ".print-site-enumerate-headings #p h2:before { content: '2.1.' counter(counter-p-2) ' ' }\n"
-        ".print-site-enumerate-headings #p h2 { counter-increment: counter-p-2 }"
+        """.print-site-enumerate-headings [id="p"] h2:before { content: '2.1.' counter(counter-2-1-h2) ' ' }\n"""
+        """.print-site-enumerate-headings [id="p"] h2 { counter-increment: counter-2-1-h2 }"""
     )
-    styles = Renderer({"enumerate_headings_depth": 3})._inner_heading_styles("p", "1", level=0)
-    assert "#p h2 { counter-reset: counter-p-3; counter-increment: counter-p-2 }" in styles
-    assert "#p h3:before { content: '1.' counter(counter-p-2) '.' counter(counter-p-3) ' ' }" in styles
+    styles = renderer._inner_heading_styles("p", "1", level=0)
+    assert """[id="p"] h2 { counter-reset: counter-1-h3; counter-increment: counter-1-h2 }""" in styles
+    assert """[id="p"] h3:before { content: '1.' counter(counter-1-h2) '.' counter(counter-1-h3) ' ' }""" in styles
+
+
+def test_heading_styles_for_page_keys_that_are_not_css_identifiers():
+    """
+    Browsers drop rules with an invalid selector, like '#01-intro' for page '01-intro.md'.
+    """
+    html, _ = render([page("01-intro", "<h1>Intro</h1><h2>Sub</h2>"), page('v1.0"', "<h1>V1</h1>")])
+    styles = html.split("<style>")[1]
+    assert """[id="01-intro"] > h1:before { content: '1 ' }""" in styles
+    assert """[id="01-intro"] h2 { counter-reset: counter-1-h3""" in styles
+    assert r"""[id="v1.0\""] > h1:before""" in styles
+    assert "#" not in styles
 
 
 def test_tags():
