@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {%- for path in extra_css %}
+    <link href="{{ path }}" rel="stylesheet">
+    {%- endfor %}
+    {%- for script in extra_javascript %}
+    <script src="{{ script }}"></script>
+    {%- endfor %}
+</head>
+<body>
+    {{ page.content }}
+</body>
+</html>
