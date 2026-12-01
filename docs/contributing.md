@@ -41,12 +41,12 @@ We use google-style docstrings.
 
 ## Documentation
 
-Is in `docs/`. To preview the docs locally, run `make serve`.
-
-To [deploy the docs](https://www.mkdocs.org/user-guide/deploying-your-docs/), run:
+Is in `docs/`. Preview it with `make serve`. Build the site and its PDF (`site/assets/site.pdf`, printed with headless Chrome) with:
 
 ```bash
-uv run mkdocs gh-deploy
+make docs
 ```
 
-Note: there is no automated github action for this currently.
+Set `CHROME=/path/to/chrome` if Chrome is not in its default location.
+
+The docs deploy automatically to GitHub Pages on every push to `master` (see `.github/workflows/docs.yml`).
