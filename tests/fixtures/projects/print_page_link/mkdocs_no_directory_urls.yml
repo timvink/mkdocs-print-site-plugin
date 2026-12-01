@@ -1,0 +1,7 @@
+site_name: Test
+use_directory_urls: false
+strict: true
+
+plugins:
+    - search
+    - print-site

@@ -34,7 +34,7 @@ classifiers=[
 
 dynamic = ["version"]
 dependencies = [
-    "mkdocs>=1.4,<=1.6.1",
+    "mkdocs>=1.6,<=1.6.1",
 ]
 
 [project.urls]

@@ -49,7 +49,7 @@ The print page works with the built-in [mkdocs-material plugins](https://squidfu
 
 ## Usage
 
-- Navigate to `/print_page/` or `print_page.html`
+- Navigate to `/print_page/` or `print_page.html`, or link to it from a page with `[print page](print_page.md)`, like any other page. With [`enabled: false`](options.md), there is no print page, and MkDocs warns about the link.
 - Export to standalone HTML (see [export to HTML](how-to/export-HTML.md))
 - Export to PDF using your browser using *File > Print > Save as PDF*  (see [export to PDF](how-to/export-PDF.md))
 
