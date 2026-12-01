@@ -49,7 +49,7 @@ dependencies = [
 version = {attr = "mkdocs_print_site_plugin.__version__"}
 
 [tool.setuptools.package-data]
-mkdocs_print_site_plugin = ["css/*.css", "js/*.js", "templates/*.tpl"]
+mkdocs_print_site_plugin = ["css/*.css", "templates/*.tpl"]
 
 [tool.pytest.ini_options]
 markers = [
