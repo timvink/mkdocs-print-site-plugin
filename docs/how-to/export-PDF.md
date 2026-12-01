@@ -6,6 +6,13 @@ If you want to automatically create PDFs of your mkdocs website, you can automat
 
 To change page numbers, page size or page breaks, see [customize the PDF layout](pdf_layout.md). If you need even more control over the PDF layout, have a look at [mkdocs-exporter](https://github.com/adrienbrignon/mkdocs-exporter) or [mkdocs-to-pdf](https://github.com/domWalters/mkdocs-to-pdf).
 
+??? warning "Avoid creating PDFs with Firefox"
+    Use Chrome or another Chromium-based browser (such as Edge) to create PDFs. Firefox has these issues:
+
+    - Print margins can cut off content, and anchor links may not work. See [mkdocs-print-site-plugin#56](https://github.com/timvink/mkdocs-print-site-plugin/issues/56).
+    - Firefox does not support CSS [page margin boxes](pdf_layout.md#page-numbers) ([bug 856371](https://bugzilla.mozilla.org/show_bug.cgi?id=856371)), so the page numbers of the plugin do not show.
+    - The headers and footers of Firefox (*Print headers and footers* in the print dialog) are drawn at the edge of the paper, and CSS cannot move them. To move them inward, open `about:config` and set `print.print_edge_top`, `print.print_edge_bottom`, `print.print_edge_left` and `print.print_edge_right`. The values are in hundredths of an inch, for example `40`.
+
 ## PDF bookmarks
 
 A PDF can have bookmarks (also called an outline): a clickable table of contents that PDF viewers show in their sidebar. The print page sets the heading levels so the bookmarks follow your site navigation, with each page nested under its section.
@@ -18,10 +25,6 @@ google-chrome --headless --no-pdf-header-footer --generate-pdf-document-outline 
 ```
 
 With puppeteer, use the `outline: true` option (see the script below).
-
-??? warning "Avoid creating PDFs with Firefox"
-    Firefox has some issues with print margins cutting off content, and anchors links not working properly.
-    For more details see [mkdocs-print-site-plugin#56](https://github.com/timvink/mkdocs-print-site-plugin/issues/56)
 
 ## Automated export using nodejs and chrome
 
