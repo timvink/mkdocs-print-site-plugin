@@ -1,0 +1,8 @@
+site_name: Test
+
+nav:
+    - Home: index.md
+    - API: typedoc/index.html
+
+plugins:
+    - print-site

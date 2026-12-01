@@ -48,3 +48,10 @@ for your theme, or write your own stylesheet using the [`include_css`](options.m
 - Navigate to `/print_page/` or `print_page.html`
 - Export to standalone HTML (see [export to HTML](how-to/export-HTML.md))
 - Export to PDF using your browser using *File > Print > Save as PDF*  (see [export to PDF](how-to/export-PDF.md))
+
+## Which pages are included
+
+The print page combines the Markdown pages in your navigation, in navigation order.
+HTML files in the navigation are left out, because they bring their own layout, styles and scripts.
+This includes API docs generated as an HTML site, such as by [mkdocs-typedoc](https://github.com/JakubAndrysek/mkdocs-typedoc).
+To get those into the print page, generate Markdown instead (for TypeDoc, use [typedoc-plugin-markdown](https://typedoc-plugin-markdown.org/)) and write it to your `docs/` folder.
