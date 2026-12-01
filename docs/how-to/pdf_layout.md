@@ -49,6 +49,12 @@ To remove the page numbers, use `content: none`. To move them, set `content: non
 }
 ```
 
+### Page numbers in the table of contents
+
+Browsers cannot show page numbers in the table of contents of the print page. That needs the CSS function `target-counter()`, which Chrome, Firefox and Safari do not support. Instead, create the PDF with [bookmarks](export-PDF.md#pdf-bookmarks), a clickable table of contents in the sidebar of the PDF viewer.
+
+If you need printed page numbers in the table of contents, use a tool that supports `target-counter()`, such as [Paged.js](https://pagedjs.org/) or [WeasyPrint](https://weasyprint.org/), or a PDF plugin such as [mkdocs-exporter](https://github.com/adrienbrignon/mkdocs-exporter).
+
 ## Page size and margins
 
 The default page size is A4 portrait. Change it with `size` and `margin`:
