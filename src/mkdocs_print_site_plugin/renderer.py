@@ -74,7 +74,6 @@ class Renderer:
 
         def get_html_and_anchor_links_from_items(
             items: list,
-            dir_urls: bool,
             excluded_pages: list,
             level: int = 0,
             prefix: str = "",
@@ -148,7 +147,7 @@ class Renderer:
 
                         # Update internal anchor links, image urls, etc
                         items_html += fix_internal_links(
-                            item_html, item.url, directory_urls=dir_urls, heading_number=my_prefix
+                            item_html, item.url, print_page_url=self.print_page.url, heading_number=my_prefix
                         )
 
                 if item.is_section:
@@ -162,7 +161,7 @@ class Renderer:
                         </h1>
                     """
                     section_html, section_links = get_html_and_anchor_links_from_items(
-                        item.children, dir_urls, excluded_pages, level + 1, my_prefix + ".", heading_styles
+                        item.children, excluded_pages, level + 1, my_prefix + ".", heading_styles
                     )
                     items_html += section_html
                     section_link = AnchorLink(title, item_id, level)
@@ -176,7 +175,6 @@ class Renderer:
         heading_styles: list[str] = []
         items_html, anchor_links = get_html_and_anchor_links_from_items(
             self._get_items(),
-            dir_urls=self.mkdocs_config.get("use_directory_urls"),
             excluded_pages=self.plugin_config.get("exclude", []),
             heading_styles=heading_styles,
         )

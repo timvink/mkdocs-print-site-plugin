@@ -146,32 +146,37 @@ def test_fix_image_src():
     # Make sure no changes are made
 
     html = '<h1><a href="page.html#anchor-link">the link</a></h1>'
-    assert fix_image_src(html, "this_page", True) == html
+    assert fix_image_src(html, "this_page", "print_page/") == html
 
     html = '<a href="test"'
-    assert fix_image_src(html, "this_page", True) == html
+    assert fix_image_src(html, "this_page", "print_page/") == html
 
     html = '<li><a href="a/">page a</a></li><li><a href="z/">page z</a></li>'
-    assert fix_image_src(html, "this_page", True) == html
+    assert fix_image_src(html, "this_page", "print_page/") == html
 
     html = '<li><a class = "bla" href="z/">page z</a></li>'
-    assert fix_image_src(html, "this_page", True) == html
+    assert fix_image_src(html, "this_page", "print_page/") == html
 
     html = "<td>Wraps the hero teaser (if available)</td>\n</tr>\n<tr>\n<td><code>htmltitle</code></td>\n<td>Wraps the <code><title></code> tag</td>\n</tr>\n<tr>\n<td><code>libs</code></td>\n<td>Wraps"  # noqa
-    assert fix_image_src(html, "this_page", True) == html
+    assert fix_image_src(html, "this_page", "print_page/") == html
 
     # Make sure absolute urls stay intact
     html = '<img src="/img.png">'
-    assert fix_image_src(html, "this_page", False) == html
+    assert fix_image_src(html, "this_page", "print_page.html") == html
 
     # Make sure base64 images stay intact
     html = '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII=">'
-    assert fix_image_src(html, "this_page", False) == html
+    assert fix_image_src(html, "this_page", "print_page.html") == html
     
     # Make sure changes are made
     html = '<img src="../appendix/table.png">'
     result = '<img src="../appendix/table.png">'
-    assert fix_image_src(html, "this_page", False) == result
+    assert fix_image_src(html, "this_page", "print_page.html") == result
 
     result = '<img src="../../appendix/table.png">'
-    assert fix_image_src(html, "this_page", True) == result
+    assert fix_image_src(html, "this_page", "print_page/") == result
+
+    # Print page of a non-default language, see mkdocs-static-i18n
+    html = '<img src="../../img.png">'
+    assert fix_image_src(html, "fr/a/", "fr/print_page/") == '<img src="../../img.png">'
+    assert fix_image_src('<img src="../img.png">', "fr/a.html", "fr/print_page.html") == '<img src="../img.png">'

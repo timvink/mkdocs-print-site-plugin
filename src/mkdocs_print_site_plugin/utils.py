@@ -65,7 +65,7 @@ def get_i18n_locale_dir(config) -> str:
     return current
 
 
-def get_print_page_alternates(alternates: list, print_page_url: str) -> list:
+def get_print_page_alternates(alternates: list, print_page_url: str, locales: set) -> list:
     """
     Point the links of the mkdocs-material language selector to the print page of each language.
 
@@ -75,13 +75,14 @@ def get_print_page_alternates(alternates: list, print_page_url: str) -> list:
     Args:
         alternates: The 'extra.alternate' entries of the mkdocs config
         print_page_url: URL of the print page relative to the root of a language, like 'print_page/'
+        locales: Languages that have a print page. Links for other languages are kept.
     """
     result = []
     for alternate in alternates:
         link = alternate.get("link", "")
-        if link.endswith("/index.html"):
-            link = link[: -len("index.html")]
-        if link.endswith("/"):
-            alternate = {**alternate, "link": link + print_page_url}
+        if alternate.get("lang") in locales:
+            link = link.removesuffix("index.html")
+            if link.endswith("/"):
+                alternate = {**alternate, "link": link + print_page_url}
         result.append(alternate)
     return result

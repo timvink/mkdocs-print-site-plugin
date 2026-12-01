@@ -158,6 +158,19 @@ class PrintSitePlugin(BasePlugin):
             # Add pointer to print-site css files
             prepend_once(config["extra_css"], ["css/print-site.css"])
 
+        return config
+
+    def on_files(self, files, config, **kwargs):
+        """
+        The files event is called after the files collection is populated from the docs_dir.
+
+        The print page is created here instead of in on_config, so that other plugins
+        (like mkdocs-static-i18n) have finished changing the config.
+        See https://www.mkdocs.org/user-guide/plugins/#on_files.
+        """
+        if not self.config.get("enabled"):
+            return files
+
         # Create MkDocs Page and File instances
         # mkdocs-static-i18n builds each language again with the same config,
         # writing the pages of non-default languages to a '<locale>/' subfolder.
@@ -192,8 +205,10 @@ class PrintSitePlugin(BasePlugin):
         # template context
         self.context = {}
 
-        return config
+        return files
 
+    # Run after mkdocs-static-i18n (priority -100) has reconfigured the navigation
+    @event_priority(-110)
     def on_nav(self, nav, config, files, **kwargs):
         """
         The nav event is called after the site navigation is created.
@@ -338,11 +353,16 @@ class PrintSitePlugin(BasePlugin):
         i18n = get_i18n_plugin(config)
         alternates = getattr(i18n, "extra_alternate", None)
         if alternates:
+            page_alternates = getattr(config.extra, "alternate", None)
             print_page_url = self.print_file.url.removeprefix(get_i18n_locale_dir(config) + "/")
-            config.extra.alternate = get_print_page_alternates(alternates, print_page_url)
+            locales = {lang.locale for lang in i18n.config.languages if lang.build and not lang.fixed_link}
+            config.extra.alternate = get_print_page_alternates(alternates, print_page_url, locales)
 
         # Render the theme template for the print page
         html = template.render(self.context)
+
+        if alternates:
+            config.extra.alternate = page_alternates
 
         # Remove lazy loading attributes from images
         # https://regex101.com/r/HVpKPs/1

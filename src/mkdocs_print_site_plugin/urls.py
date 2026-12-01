@@ -29,6 +29,7 @@ So within a page:
 
 import html
 import os
+import posixpath
 import re
 from os.path import splitext
 from urllib.parse import urlparse
@@ -84,7 +85,7 @@ def get_page_key(page_url):
         return "index"
 
 
-def fix_href_links(page_html, page_key, page_url, directory_urls=False):
+def fix_href_links(page_html, page_key, page_url, print_page_url="print_page.html"):
     """
     Changes internal href HTML links to (anchor) links within the print page.
     """
@@ -99,12 +100,7 @@ def fix_href_links(page_html, page_key, page_url, directory_urls=False):
         if is_external(url):
             continue
         elif is_attachment(url):
-            url = get_url_from_root(url, page_url)
-            if directory_urls:
-                url = os.path.join("..", url)
-            if os.sep != "/":
-                # For windows compat
-                url = url.replace(os.sep, "/")
+            url = get_url_from_print_page(get_url_from_root(url, page_url), print_page_url)
         elif url.startswith("#"):
             # This is an anchor link within a mkdocs page
             url = "#" + page_key + "-" + url[1:]
@@ -195,7 +191,7 @@ def fix_tabbed_content(page_html, page_key):
     return page_html
 
 
-def fix_image_src(page_html, page_url, directory_urls):
+def fix_image_src(page_html, page_url, print_page_url):
     """
     Update img src path for images displayed in print page.
 
@@ -215,14 +211,7 @@ def fix_image_src(page_html, page_url, directory_urls):
 
         img_text = m.group()
 
-        new_url = get_url_from_root(img_src, page_url)
-
-        if directory_urls:
-            new_url = os.path.join("..", new_url)
-
-        # For windows compat
-        if os.sep != "/":
-            new_url = new_url.replace(os.sep, "/")
+        new_url = get_url_from_print_page(get_url_from_root(img_src, page_url), print_page_url)
 
         new_text = img_text.replace(img_src, new_url)
 
@@ -233,9 +222,7 @@ def fix_image_src(page_html, page_url, directory_urls):
 
 def get_url_from_root(target_link, current_page_url):
     """
-    Updates a relative URL to be relative to the print-site page instead.
-
-    The print-site page is located at the root of the site.
+    Updates a URL relative to the current page to be relative to the root of the site instead.
     """
     current_page_rootdir = os.path.dirname(current_page_url)
     new_url = os.path.normpath(os.path.join(current_page_rootdir, target_link))
@@ -247,7 +234,7 @@ def get_url_from_root(target_link, current_page_url):
     return new_url
 
 
-def fix_internal_links(page_html, page_url, directory_urls, heading_number):
+def fix_internal_links(page_html, page_url, print_page_url, heading_number):
     """
     Updates links to internal pages to anchor links.
 
@@ -257,7 +244,7 @@ def fix_internal_links(page_html, page_url, directory_urls, heading_number):
     Args:
         page_html (str): HTML of page
         page_url (str): URL of the page
-        directory_urls (bool): Whether the mkdocs sites is using directory urls
+        print_page_url (str): URL of the print page
 
     Returns:
         html (str): HTML of part of the print page with working internal links
@@ -265,10 +252,10 @@ def fix_internal_links(page_html, page_url, directory_urls, heading_number):
     page_key = get_page_key(page_url)
 
     try:
-        page_html = fix_href_links(page_html, page_key, page_url, directory_urls)
+        page_html = fix_href_links(page_html, page_key, page_url, print_page_url)
         page_html = update_anchor_ids(page_html, page_key)
         page_html = fix_tabbed_content(page_html, page_key)
-        page_html = fix_image_src(page_html, page_url, directory_urls)
+        page_html = fix_image_src(page_html, page_url, print_page_url)
     except:
         print(f"Could not fix page '{page_url}', please report an issue on github")
         raise
@@ -281,3 +268,20 @@ def fix_internal_links(page_html, page_url, directory_urls, heading_number):
     )
 
     return page_html
+
+
+def get_url_from_print_page(url_from_root, print_page_url):
+    """
+    Updates a URL relative to the root of the site to be relative to the print page instead.
+
+    Examples
+        get_url_from_print_page('img.png', 'print_page.html') --> 'img.png'
+        get_url_from_print_page('img.png', 'print_page/') --> '../img.png'
+        get_url_from_print_page('img.png', 'fr/print_page/') --> '../../img.png'
+    """
+    if url_from_root.startswith("/"):
+        return url_from_root
+    root_from_print_page = posixpath.relpath(".", posixpath.dirname(print_page_url) or ".")
+    if root_from_print_page == ".":
+        return url_from_root
+    return posixpath.join(root_from_print_page, url_from_root)

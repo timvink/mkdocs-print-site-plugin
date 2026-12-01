@@ -404,6 +404,10 @@ def test_i18n_print_page_per_language(tmp_path):
         assert text_in_page(prj_path, page, 'href="/print_page/" hreflang="en"')
         assert text_in_page(prj_path, page, 'href="/fr/print_page/" hreflang="fr"')
 
+    # Relative images resolve from each print page
+    assert text_in_page(prj_path, "print_page/index.html", 'src="../img/logo.png"')
+    assert text_in_page(prj_path, "fr/print_page/index.html", 'src="../../img/logo.png"')
+
     # Building each language runs on_config again, which should not add the assets twice
     page = (prj_path / "site" / "fr" / "print_page" / "index.html").read_text(encoding="utf-8")
     assert page.count("print-site.js") == 1
@@ -431,3 +435,27 @@ def test_i18n_folder_structure(tmp_path):
 
     assert text_in_page(prj_path, "print_page/index.html", "English page A")
     assert text_in_page(prj_path, "fr/print_page/index.html", "Page A en français")
+    assert text_in_page(prj_path, "fr/print_page/index.html", 'src="../../img/logo.png"')
+
+
+def test_i18n_folder_structure_add_to_navigation(tmp_path):
+    """
+    mkdocs-static-i18n replaces the navigation, the print page should be added after that.
+    """
+    prj_path = check_build(tmp_path, "i18n/folder/mkdocs_addtonav.yml")
+
+    assert text_in_page(prj_path, "index.html", 'href="print_page/"')
+    assert text_in_page(prj_path, "fr/index.html", 'href="print_page/"')
+    # The language folders are not sections in the print page
+    assert not text_in_page(prj_path, "print_page/index.html", "md-section")
+
+
+def test_i18n_site_url_per_language(tmp_path):
+    prj_path = check_build(tmp_path, "i18n/mkdocs_site_url.yml")
+
+    assert text_in_page(
+        prj_path, "print_page/index.html", '<link rel="canonical" href="https://example.com/docs/print_page/">'
+    )
+    assert text_in_page(
+        prj_path, "fr/print_page/index.html", '<link rel="canonical" href="https://example.fr/docs/fr/print_page/">'
+    )
