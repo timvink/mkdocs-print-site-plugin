@@ -25,6 +25,13 @@ def section(title, children):
     return SimpleNamespace(is_page=False, is_section=True, title=title, children=children)
 
 
+def section_page(name, html, children):
+    item = page(name, html)
+    item.is_section = True
+    item.children = children
+    return item
+
+
 def link(title):
     return SimpleNamespace(is_page=False, is_section=False, title=title)
 
@@ -156,3 +163,24 @@ def test_headings_nest_under_sections():
     assert "<h1 aria-level=\"2\">B</h1><h2 aria-level=\"3\" id=\"b-x\">X</h2>" in html
     # Section titles are not nested at the top level
     assert "id='section-2' heading-number='2'><h1>S" in html
+
+
+def test_section_that_is_a_page():
+    """
+    Like a section index page of mkdocs-section-index
+    """
+    items = [
+        section_page("install", "<h1>Install</h1>", []),
+        section_page("usage", "<h1>Usage</h1>", [page("basics", "<h1>Basics</h1>")]),
+    ]
+    html, toc = render(items)
+    assert toc_titles(toc) == ["1 INSTALL", "2 USAGE", "2.1 BASICS"]
+    assert 'id="usage" heading-number="2"' in html
+    assert html.index("<h1>Usage</h1>") < html.index("Basics</h1>")
+    assert "md-section" not in html
+
+    # The section is printed as a section if its page is left out
+    html, toc = render(items, exclude=["usage.md", "install.md"])
+    assert toc_titles(toc) == ["1 USAGE", "1.1 BASICS"]
+    assert "id='section-1' heading-number='1'><h1>USAGE" in html
+    assert "<h1>Usage</h1>" not in html
