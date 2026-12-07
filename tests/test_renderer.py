@@ -184,3 +184,13 @@ def test_section_that_is_a_page():
     assert toc_titles(toc) == ["1 USAGE", "1.1 BASICS"]
     assert "id='section-1' heading-number='1'><h1>USAGE" in html
     assert "<h1>Usage</h1>" not in html
+
+
+def test_page_children_are_left_out_with_their_page():
+    blog = section_page("blog", "<h1>Blog</h1>", [page("about", "<h1>About</h1>")])
+    plugin_config = {"exclude": ["blog.md"], "toc_depth": 6}
+    print_page = SimpleNamespace(url="print_page/", is_page=True, is_section=False)
+    renderer = Renderer(plugin_config, print_page=print_page)
+    html, _ = renderer.write_combined([blog, print_page], page_children={id(blog): [page("post", "<h1>Post</h1>")]})
+    assert "About" in html
+    assert "Post" not in html

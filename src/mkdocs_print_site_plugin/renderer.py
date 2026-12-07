@@ -113,14 +113,12 @@ class Renderer:
         """
         printable = []
         for item in items:
-            children = list(self.page_children.get(id(item), []))
-            if item.is_section:
-                children += item.children
+            section_items = item.children if item.is_section else []
             if item.is_page and self._is_printable_page(item):
                 self.printed_pages[id(item)] = item
-                printable.append((item, self._printable(children)))
+                printable.append((item, self._printable([*self.page_children.get(id(item), []), *section_items])))
             elif item.is_section:
-                children = self._printable(children)
+                children = self._printable(section_items)
                 if children:
                     printable.append((item, children))
         return printable
