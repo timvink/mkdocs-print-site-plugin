@@ -192,6 +192,27 @@ def test_nested_sections(tmp_path):
     assert broken_anchor_links(page) == []
 
 
+def test_section_index_pages(tmp_path):
+    """
+    With mkdocs-section-index a section can be a page, printed with its content before the section's pages.
+    """
+    project, _ = build(tmp_path, "section_index/mkdocs.yml")
+    page = read(project, "print_page/index.html").replace("'", '"')
+    assert 'id="install" heading-number="1"' in page
+    assert 'id="usage" heading-number="2"' in page
+    assert 'id="usage-basics" heading-number="2.1"' in page
+    assert page.index("Usage text.") < page.index("Basics text")
+    assert "Install text." in page
+    assert 'href="#install"' in page
+    assert broken_anchor_links(page) == []
+
+    project, _ = build(tmp_path / "excluded", "section_index/mkdocs.yml", plugin_options={"exclude": "['usage/index.md']"})
+    page = read(project, "print_page/index.html").replace("'", '"')
+    assert 'id="section-2" heading-number="2"' in page
+    assert 'id="usage-basics" heading-number="2.1"' in page
+    assert "Usage text." not in page
+
+
 @pytest.mark.parametrize(
     "mkdocs_yml, print_page, img_prefix",
     [

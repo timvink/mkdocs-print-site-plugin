@@ -1,0 +1,12 @@
+site_name: Test
+
+nav:
+  - Install:
+      - install/index.md
+  - Usage:
+      - usage/index.md
+      - Basics: usage/basics.md
+
+plugins:
+  - section-index
+  - print-site
